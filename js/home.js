@@ -1,4 +1,4 @@
-// Nút con mắt chỉ đổi cách hiển thị, không thay đổi số dư mẫu.
+
 const nutMat = document.querySelector(".balance-eye");
 const soDu = document.querySelector(".balance-amount");
 const soDuMau = soDu.textContent;
@@ -8,7 +8,6 @@ nutMat.onclick = function () {
   nutMat.setAttribute("aria-label", dangHien ? "Hiện số dư" : "Ẩn số dư");
 };
 
-// Đổi nhãn của kỳ báo cáo. Biểu đồ bên dưới vẫn là hình minh họa.
 const cacKy = document.querySelectorAll(".period-option");
 cacKy.forEach(nut => {
   nut.onclick = function () {
@@ -19,7 +18,6 @@ cacKy.forEach(nut => {
   };
 });
 
-// Bỏ dấu chấm chưa đọc của các thông báo mẫu.
 const markReadBtn = document.getElementById("btn-mark-all-read");
 if (markReadBtn) {
   markReadBtn.addEventListener("click", () => {
