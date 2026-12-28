@@ -1,8 +1,7 @@
-/* Chạy trước khi trình duyệt vẽ trang để tránh nháy nền sáng. */
+
 (() => {
   const root = document.documentElement;
   const key = 'moni.theme';
-  // CSS đọc data-theme để chọn màu. Hàm này cập nhật cả biểu tượng và nhãn.
   function apply(theme) {
     const dark = theme === 'dark';
     root.dataset.theme = dark ? 'dark' : 'light';
@@ -18,7 +17,6 @@
       if (icon) icon.src = icon.src.replace(/(moon|sun)\.svg$/, dark ? 'moon.svg' : 'sun.svg');
     });
   }
-  // Lấy lại chế độ đã chọn khi tải trang hoặc quay lại bằng nút Back.
   function restore() {
     let theme = root.dataset.theme || 'light';
     try { theme = localStorage.getItem(key) || theme; } catch {}
