@@ -223,7 +223,6 @@
   gap: 20px;
 }
 
-/* Trên máy tính, giữ thanh tiêu đề ở mép trên khi cuộn nội dung. */
 @media (min-width: 761px) {
   .main-content > .topbar {
     position: sticky;
@@ -232,6 +231,7 @@
     background: var(--page);
   }
 }
+
 .topbar-actions {
   display: flex;
   align-items: center;
@@ -449,7 +449,6 @@
   }
 }
 
-/* Điều chỉnh kích thước và khoảng cách theo khung Desktop Light trong Figma */
 .app-shell {
   grid-template-columns: 256px minmax(0, 1fr);
 }
@@ -619,44 +618,58 @@
   }
 }
 
-/* Thanh điều hướng thu gọn chỉ áp dụng trên máy tính.
-   Checkbox giữ trạng thái, label là nút mũi tên người dùng nhìn thấy. */
 .sidebar-toggle {
   position: absolute;
   width: 1px;
   height: 1px;
   opacity: 0;
 }
-.sidebar-collapse { cursor: pointer; }
-.sidebar-toggle:focus-visible + .sidebar-collapse { outline: 2px solid var(--green); }
-@media (max-width: 760px) {
-  .sidebar-toggle { display: none; }
+
+.sidebar-collapse {
+  cursor: pointer;
 }
+
+.sidebar-toggle:focus-visible + .sidebar-collapse {
+  outline: 2px solid var(--green);
+}
+
+@media (max-width: 760px) {
+  .sidebar-toggle {
+    display: none;
+  }
+}
+
 @media (min-width: 761px) {
-  /* :has kiểm tra xem checkbox bên trong đã được chọn chưa. */
   .app-shell:has(.sidebar-toggle:checked) {
     grid-template-columns: 80px minmax(0, 1fr);
   }
+
   .app-shell .sidebar:has(.sidebar-toggle:checked) {
     padding-inline: 12px;
     min-width: 0;
   }
+
   .sidebar:has(.sidebar-toggle:checked) .sidebar-brand-row {
     flex-direction: column;
     align-items: center;
     gap: 8px;
   }
+
   .app-shell .sidebar:has(.sidebar-toggle:checked) .brand {
     width: 36px;
     height: 36px;
     flex: none;
     background: url("../assets/01%20-%20logo/Favicon.svg") center / contain no-repeat;
   }
-  .sidebar-toggle:checked + .sidebar-collapse img { transform: rotate(180deg); }
+
+  .sidebar-toggle:checked + .sidebar-collapse img {
+    transform: rotate(180deg);
+  }
+
   .sidebar:has(.sidebar-toggle:checked) :is(.nav-caption, .promo-card, .profile-copy, .profile-chevron, .theme-switch) {
     display: none;
   }
-  /* Giữ tên của các liên kết cho trình đọc màn hình khi thu gọn. */
+
   .sidebar:has(.sidebar-toggle:checked) :is(.nav-link, .primary-action, .theme-control) > span:not(.theme-switch) {
     position: absolute;
     width: 1px;
@@ -664,6 +677,7 @@
     overflow: hidden;
     clip-path: inset(50%);
   }
+
   .app-shell .sidebar:has(.sidebar-toggle:checked) :is(.nav-link, .primary-action, .profile-link, .theme-control) {
     display: flex;
     align-items: center;
@@ -672,10 +686,23 @@
     width: 100%;
     min-height: 44px;
   }
-  .sidebar:has(.sidebar-toggle:checked) .system-nav { margin-top: 12px; }
-  .app-shell .sidebar:has(.sidebar-toggle:checked) .nav-link.is-active::after { right: 4px; }
+
+  .sidebar:has(.sidebar-toggle:checked) .system-nav {
+    margin-top: 12px;
+  }
+
+  .app-shell .sidebar:has(.sidebar-toggle:checked) .nav-link.is-active::after {
+    right: 4px;
+  }
 }
 
-/* Nút đăng xuất dùng liên kết HTML để quay lại trang đăng nhập. */
-a.account-popup__logout, a#btn-confirm-logout { text-decoration: none; }
-a#btn-confirm-logout { display: inline-flex; align-items: center; justify-content: center; }
+a.account-popup__logout,
+a#btn-confirm-logout {
+  text-decoration: none;
+}
+
+a#btn-confirm-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
