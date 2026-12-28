@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="../css/common.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/settings.css">
-  <!-- MOBILE: BỔ SUNG — CSS riêng, không cần mobile.js -->
   <link rel="stylesheet" href="../css/mobile.css">
   <link rel="stylesheet" href="../css/theme.css">
   <script src="../js/theme.js"></script>
@@ -18,10 +17,13 @@
 
 <body>
   <div class="app-shell">
-    <!-- ==================== SIDEBAR CHUNG ==================== -->
-    <!-- MOBILE: BỔ SUNG — header và menu CSS thuần -->
-    <input type="checkbox" id="moni-mobile-menu" class="moni-mobile-toggle"
-           aria-label="Mở hoặc đóng menu điều hướng" aria-controls="moni-mobile-navigation">
+    <input
+      type="checkbox"
+      id="moni-mobile-menu"
+      class="moni-mobile-toggle"
+      aria-label="Mở hoặc đóng menu điều hướng"
+      aria-controls="moni-mobile-navigation"
+    >
     <header class="moni-mobile-header">
       <a class="moni-mobile-brand" href="../index.html" aria-label="MONI, trang Tổng quan"></a>
       <button class="moni-mobile-bell" type="button" data-open-popup="popup-notifications" aria-label="Thông báo">
@@ -35,12 +37,11 @@
         <span aria-hidden="true"></span>
       </label>
     </header>
-    <!-- MOBILE: KẾT THÚC phần header -->
+
     <aside class="sidebar" id="moni-mobile-navigation" aria-label="Thanh điều hướng chính">
       <div class="sidebar-brand-row">
         <a class="brand" href="../index.html" aria-label="MONI, trang Tổng quan"></a>
 
-        <!-- Checkbox và CSS điều khiển độ rộng thanh bên. -->
         <input class="sidebar-toggle" type="checkbox" id="thu-gon" aria-label="Thu gọn thanh bên">
         <label class="sidebar-collapse" for="thu-gon" title="Thu gọn hoặc mở rộng">
           <img
@@ -148,7 +149,6 @@
       </div>
     </aside>
 
-    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
     <main class="main-content">
       <header class="topbar">
         <h1>Cài đặt</h1>
@@ -197,7 +197,6 @@
 
       <section class="settings-page" aria-label="Khu vực cài đặt">
         <div class="settings-layout">
-          <!-- Menu tab cài đặt bên trái -->
           <div class="settings-tabs" role="tablist" aria-label="Danh mục cài đặt">
             <button
               class="settings-tab is-active"
@@ -268,9 +267,7 @@
             </button>
           </div>
 
-          <!-- Nội dung các tab bên phải -->
           <div class="settings-panels">
-            <!-- 1. HỒ SƠ CÁ NHÂN -->
             <section
               class="surface-card settings-panel"
               id="panel-profile"
@@ -334,7 +331,6 @@
               </form>
             </section>
 
-            <!-- 2. QUẢN LÝ VÍ -->
             <section
               class="surface-card settings-panel"
               id="panel-wallets"
@@ -452,7 +448,6 @@
               </div>
             </section>
 
-            <!-- 3. QUẢN LÝ DANH MỤC -->
             <section
               class="surface-card settings-panel"
               id="panel-categories"
@@ -475,16 +470,28 @@
               </div>
 
               <div class="settings-category-grid">
-                <!-- MOBILE: BỔ SUNG — radio và tab danh mục, CSS thuần -->
-                <input class="moni-category-radio" type="radio" name="moni-category"
-                       id="moni-category-expense" aria-label="Chi tiêu" aria-controls="expense-category-list" checked>
-                <input class="moni-category-radio" type="radio" name="moni-category"
-                       id="moni-category-income" aria-label="Thu nhập" aria-controls="income-category-list">
+                <input
+                  class="moni-category-radio"
+                  type="radio"
+                  name="moni-category"
+                  id="moni-category-expense"
+                  aria-label="Chi tiêu"
+                  aria-controls="expense-category-list"
+                  checked
+                >
+                <input
+                  class="moni-category-radio"
+                  type="radio"
+                  name="moni-category"
+                  id="moni-category-income"
+                  aria-label="Thu nhập"
+                  aria-controls="income-category-list"
+                >
                 <div class="moni-mobile-category-tabs">
                   <label for="moni-category-expense">Chi tiêu</label>
                   <label for="moni-category-income">Thu nhập</label>
                 </div>
-                <!-- MOBILE: KẾT THÚC phần tab -->
+
                 <div class="moni-category-expense-group">
                   <h3 class="settings-category-group__title">Chi tiêu</h3>
 
@@ -821,7 +828,6 @@
               </div>
             </section>
 
-            <!-- 4. TÙY CHỈNH HỆ THỐNG -->
             <section
               class="surface-card settings-panel"
               id="panel-system"
@@ -888,7 +894,6 @@
         </div>
       </section>
 
-      <!-- ==================== FOOTER CHUNG ==================== -->
       <footer class="page-footer">
         <div class="settings-footer-brand">
           <strong class="footer-brand">MONI</strong>
@@ -904,7 +909,6 @@
     </main>
   </div>
 
-  <!-- ==================== POPUP THÊM VÍ ==================== -->
   <dialog class="moni-popup settings-popup" id="popup-add-wallet" aria-labelledby="add-wallet-title">
     <form class="moni-popup__content" id="form-add-wallet">
       <div class="moni-popup__header">
@@ -933,7 +937,6 @@
     </form>
   </dialog>
 
-  <!-- ==================== POPUP SỬA VÍ ==================== -->
   <dialog class="moni-popup settings-popup" id="popup-edit-wallet" aria-labelledby="edit-wallet-title">
     <form class="moni-popup__content" id="form-edit-wallet">
       <div class="moni-popup__header">
@@ -962,7 +965,6 @@
     </form>
   </dialog>
 
-  <!-- ==================== POPUP XÓA VÍ? ==================== -->
   <dialog class="moni-popup settings-popup" id="popup-delete-wallet" aria-labelledby="delete-wallet-title">
     <div class="moni-popup__content">
       <div class="moni-popup__header">
@@ -984,7 +986,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== POPUP CHƯA THỂ XÓA VÍ ==================== -->
   <dialog class="moni-popup settings-popup" id="popup-cannot-delete-wallet" aria-labelledby="cannot-delete-wallet-title">
     <div class="moni-popup__content">
       <div class="moni-popup__header">
@@ -1004,7 +1005,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== POPUP THÊM DANH MỤC ==================== -->
   <dialog class="moni-popup settings-popup" id="popup-add-category" aria-labelledby="add-category-title">
     <form class="moni-popup__content" id="form-add-category">
       <div class="moni-popup__header">
@@ -1098,7 +1098,6 @@
     </form>
   </dialog>
 
-  <!-- ==================== POPUP SỬA DANH MỤC ==================== -->
   <dialog class="moni-popup settings-popup" id="popup-edit-category" aria-labelledby="edit-category-title">
     <form class="moni-popup__content" id="form-edit-category">
       <div class="moni-popup__header">
@@ -1127,7 +1126,6 @@
     </form>
   </dialog>
 
-  <!-- ==================== POPUP XÓA DANH MỤC? ==================== -->
   <dialog class="moni-popup settings-popup" id="popup-delete-category" aria-labelledby="delete-category-title">
     <div class="moni-popup__content">
       <div class="moni-popup__header">
@@ -1149,7 +1147,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== POPUP CHỈNH SỬA HỒ SƠ ==================== -->
   <dialog class="moni-popup settings-popup" id="popup-edit-profile" aria-labelledby="edit-profile-title">
     <form class="moni-popup__content" id="form-edit-profile">
       <div class="moni-popup__header">
@@ -1178,7 +1175,6 @@
     </form>
   </dialog>
 
-  <!-- ==================== POPUP ĐÃ CẬP NHẬT HỒ SƠ ==================== -->
   <dialog class="moni-popup settings-popup" id="popup-profile-updated" aria-labelledby="profile-updated-title">
     <div class="moni-popup__content">
       <div class="moni-popup__header">
@@ -1207,7 +1203,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== POPUP XÁC NHẬN ĐĂNG XUẤT ==================== -->
   <dialog class="moni-popup settings-popup" id="popup-logout" aria-labelledby="logout-title">
     <div class="moni-popup__content">
       <div class="moni-popup__header">
@@ -1228,7 +1223,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== POPUP CHUNG: THÊM GIAO DỊCH ==================== -->
   <dialog class="moni-popup tx-type-popup" id="popup-add-transaction" aria-labelledby="tx-type-title">
     <div class="moni-popup__header">
       <h2 id="tx-type-title">Thêm giao dịch</h2>
@@ -1252,7 +1246,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== POPUP CHUNG: MENU TÀI KHOẢN ==================== -->
   <dialog class="moni-popup account-popup" id="popup-account-menu" aria-label="Menu tài khoản">
     <div class="account-popup__profile">
       <span class="avatar" aria-hidden="true" data-user-initials>AN</span>
@@ -1279,7 +1272,6 @@
     </nav>
   </dialog>
 
-  <!-- ==================== POPUP CHUNG: THÔNG BÁO ==================== -->
   <dialog class="moni-popup notif-popup" id="popup-notifications" aria-labelledby="notif-title">
     <div class="moni-popup__header">
       <h2 id="notif-title">Thông báo</h2>
@@ -1329,8 +1321,6 @@
 
   <div class="moni-toast" id="settings-toast" role="status" aria-live="polite" hidden></div>
 
-
-  <!-- Mẫu dòng ví chỉ hiện khi người dùng bấm Tạo. -->
   <template id="mau-wallet">
     <article class="settings-item-row" data-wallet-row data-balance="0" data-icon="wallet">
       <span class="settings-item-icon">
@@ -1351,7 +1341,6 @@
     </article>
   </template>
 
-  <!-- Mẫu dòng danh mục chỉ hiện khi người dùng bấm Tạo. -->
   <template id="mau-category">
     <article class="settings-item-row" data-category-row>
       <span class="settings-item-icon">
@@ -1371,274 +1360,264 @@
       </div>
     </article>
   </template>
+
   <script src="../js/popup.js"></script>
   <script src="../js/settings.js"></script>
-  <!-- Thêm khoản chi: chỉ hiển thị một bước tại một thời điểm. -->
+
   <dialog class="ledger them-giao-dich" id="them-expense" aria-label="Thêm khoản chi">
-      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
-      <form class="nhap">
-        <header>
-          <h2>Thêm khoản chi</h2>
-          <button type="button" class="dong" data-dismiss aria-label="Đóng">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="m9 9 6 6m0-6-6 6"></path>
-            </svg>
-          </button>
-        </header>
-        <section>
-          <label>Số tiền
-            <span class="ledger-money">
-              <input name="amount" inputmode="numeric" pattern="[1-9][0-9]*([.][0-9]{3})*" title="Nhập số tiền dương, ví dụ 45000 hoặc 45.000" value="45.000" maxlength="16" required>
-              <span>VND</span>
-            </span>
-          </label>
-          <label>Ví chi
-            <select name="wallet">
-              <option>Ví cá nhân</option>
-              <option>Ngân hàng</option>
-            </select>
-          </label>
-          <label>Danh mục chi tiêu
-            <select name="category">
-              <option>Ăn uống</option>
-              <option>Di chuyển</option>
-              <option>Nhà ở</option>
-              <option>Giáo dục</option>
-              <option>Mua sắm</option>
-            </select>
-          </label>
-          <label>Tên giao dịch
-            <input name="note" maxlength="100" value="Cà phê sáng" required>
-          </label>
-          <label>Ngày giao dịch
-            <input name="date" type="date" value="2026-12-20" required>
-          </label>
-        </section>
-        <footer>
-          <button type="button" class="dong">Hủy</button>
-          <button type="submit">Tiếp tục</button>
-        </footer>
-      </form>
+    <form class="nhap">
+      <header>
+        <h2>Thêm khoản chi</h2>
+        <button type="button" class="dong" data-dismiss aria-label="Đóng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m9 9 6 6m0-6-6 6"></path>
+          </svg>
+        </button>
+      </header>
+      <section>
+        <label>Số tiền
+          <span class="ledger-money">
+            <input name="amount" inputmode="numeric" pattern="[1-9][0-9]*([.][0-9]{3})*" title="Nhập số tiền dương, ví dụ 45000 hoặc 45.000" value="45.000" maxlength="16" required>
+            <span>VND</span>
+          </span>
+        </label>
+        <label>Ví chi
+          <select name="wallet">
+            <option>Ví cá nhân</option>
+            <option>Ngân hàng</option>
+          </select>
+        </label>
+        <label>Danh mục chi tiêu
+          <select name="category">
+            <option>Ăn uống</option>
+            <option>Di chuyển</option>
+            <option>Nhà ở</option>
+            <option>Giáo dục</option>
+            <option>Mua sắm</option>
+          </select>
+        </label>
+        <label>Tên giao dịch
+          <input name="note" maxlength="100" value="Cà phê sáng" required>
+        </label>
+        <label>Ngày giao dịch
+          <input name="date" type="date" value="2026-12-20" required>
+        </label>
+      </section>
+      <footer>
+        <button type="button" class="dong">Hủy</button>
+        <button type="submit">Tiếp tục</button>
+      </footer>
+    </form>
 
-      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
-      <div class="xac-nhan" hidden>
-        <header>
-          <h2>Xác nhận khoản chi</h2>
-          <button type="button" class="dong" data-dismiss aria-label="Đóng">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="m9 9 6 6m0-6-6 6"></path>
-            </svg>
-          </button>
-        </header>
-        <div class="ledger-review">
-          <div><span>Số tiền</span><strong class="so-tien"></strong></div>
-          <div><span>Ví chi</span><strong class="vi"></strong></div>
-          <div><span>Danh mục chi tiêu</span><strong class="phan-loai"></strong></div>
-          <div><span>Ngày</span><strong class="ngay"></strong></div>
-          <div><span>Tên giao dịch</span><strong class="ghi-chu"></strong></div>
-          <p>Khoản chi sẽ được trừ từ ví đã chọn.</p>
-        </div>
-        <footer>
-          <button type="button" class="sua">Sửa</button>
-          <button type="button" class="luu">Lưu giao dịch</button>
-        </footer>
+    <div class="xac-nhan" hidden>
+      <header>
+        <h2>Xác nhận khoản chi</h2>
+        <button type="button" class="dong" data-dismiss aria-label="Đóng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m9 9 6 6m0-6-6 6"></path>
+          </svg>
+        </button>
+      </header>
+      <div class="ledger-review">
+        <div><span>Số tiền</span><strong class="so-tien"></strong></div>
+        <div><span>Ví chi</span><strong class="vi"></strong></div>
+        <div><span>Danh mục chi tiêu</span><strong class="phan-loai"></strong></div>
+        <div><span>Ngày</span><strong class="ngay"></strong></div>
+        <div><span>Tên giao dịch</span><strong class="ghi-chu"></strong></div>
+        <p>Khoản chi sẽ được trừ từ ví đã chọn.</p>
       </div>
+      <footer>
+        <button type="button" class="sua">Sửa</button>
+        <button type="button" class="luu">Lưu giao dịch</button>
+      </footer>
+    </div>
 
-      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
-      <div class="ket-qua" hidden>
-        <header>
-          <h2>Đã ghi nhận khoản chi</h2>
-          <button type="button" class="dong" data-dismiss aria-label="Đóng">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="m9 9 6 6m0-6-6 6"></path>
-            </svg>
-          </button>
-        </header>
-        <div class="ledger-review">
-          <p>Thao tác minh họa đã hoàn tất. Số dư và lịch sử mẫu được giữ nguyên.</p>
-        </div>
-        <footer><button type="button" class="dong">Đóng</button></footer>
+    <div class="ket-qua" hidden>
+      <header>
+        <h2>Đã ghi nhận khoản chi</h2>
+        <button type="button" class="dong" data-dismiss aria-label="Đóng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m9 9 6 6m0-6-6 6"></path>
+          </svg>
+        </button>
+      </header>
+      <div class="ledger-review">
+        <p>Thao tác minh họa đã hoàn tất. Số dư và lịch sử mẫu được giữ nguyên.</p>
       </div>
+      <footer><button type="button" class="dong">Đóng</button></footer>
+    </div>
   </dialog>
 
-  <!-- Thêm thu nhập: chỉ hiển thị một bước tại một thời điểm. -->
   <dialog class="ledger them-giao-dich" id="them-income" aria-label="Thêm thu nhập">
-      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
-      <form class="nhap">
-        <header>
-          <h2>Thêm thu nhập</h2>
-          <button type="button" class="dong" data-dismiss aria-label="Đóng">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="m9 9 6 6m0-6-6 6"></path>
-            </svg>
-          </button>
-        </header>
-        <section>
-          <label>Số tiền
-            <span class="ledger-money">
-              <input name="amount" inputmode="numeric" pattern="[1-9][0-9]*([.][0-9]{3})*" title="Nhập số tiền dương, ví dụ 45000 hoặc 45.000" value="2.500.000" maxlength="16" required>
-              <span>VND</span>
-            </span>
-          </label>
-          <label>Ví nhận
-            <select name="wallet">
-              <option>Ngân hàng</option>
-              <option>Ví cá nhân</option>
-            </select>
-          </label>
-          <label>Danh mục thu nhập
-            <select name="category">
-              <option>Thưởng</option>
-              <option>Lương</option>
-              <option>Lãi tiết kiệm</option>
-            </select>
-          </label>
-          <label>Ghi chú
-            <input name="note" maxlength="100" value="Thưởng dự án">
-          </label>
-          <label>Ngày giao dịch
-            <input name="date" type="date" value="2026-12-20" required>
-          </label>
-        </section>
-        <footer>
-          <button type="button" class="dong">Hủy</button>
-          <button type="submit">Tiếp tục</button>
-        </footer>
-      </form>
+    <form class="nhap">
+      <header>
+        <h2>Thêm thu nhập</h2>
+        <button type="button" class="dong" data-dismiss aria-label="Đóng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m9 9 6 6m0-6-6 6"></path>
+          </svg>
+        </button>
+      </header>
+      <section>
+        <label>Số tiền
+          <span class="ledger-money">
+            <input name="amount" inputmode="numeric" pattern="[1-9][0-9]*([.][0-9]{3})*" title="Nhập số tiền dương, ví dụ 45000 hoặc 45.000" value="2.500.000" maxlength="16" required>
+            <span>VND</span>
+          </span>
+        </label>
+        <label>Ví nhận
+          <select name="wallet">
+            <option>Ngân hàng</option>
+            <option>Ví cá nhân</option>
+          </select>
+        </label>
+        <label>Danh mục thu nhập
+          <select name="category">
+            <option>Thưởng</option>
+            <option>Lương</option>
+            <option>Lãi tiết kiệm</option>
+          </select>
+        </label>
+        <label>Ghi chú
+          <input name="note" maxlength="100" value="Thưởng dự án">
+        </label>
+        <label>Ngày giao dịch
+          <input name="date" type="date" value="2026-12-20" required>
+        </label>
+      </section>
+      <footer>
+        <button type="button" class="dong">Hủy</button>
+        <button type="submit">Tiếp tục</button>
+      </footer>
+    </form>
 
-      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
-      <div class="xac-nhan" hidden>
-        <header>
-          <h2>Xác nhận thu nhập</h2>
-          <button type="button" class="dong" data-dismiss aria-label="Đóng">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="m9 9 6 6m0-6-6 6"></path>
-            </svg>
-          </button>
-        </header>
-        <div class="ledger-review">
-          <div><span>Số tiền</span><strong class="so-tien"></strong></div>
-          <div><span>Ví nhận</span><strong class="vi"></strong></div>
-          <div><span>Danh mục thu nhập</span><strong class="phan-loai"></strong></div>
-          <div><span>Ngày</span><strong class="ngay"></strong></div>
-          <div><span>Ghi chú</span><strong class="ghi-chu"></strong></div>
-          <p>Khoản thu sẽ được cộng vào ví nhận.</p>
-        </div>
-        <footer>
-          <button type="button" class="sua">Sửa</button>
-          <button type="button" class="luu">Xác nhận</button>
-        </footer>
+    <div class="xac-nhan" hidden>
+      <header>
+        <h2>Xác nhận thu nhập</h2>
+        <button type="button" class="dong" data-dismiss aria-label="Đóng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m9 9 6 6m0-6-6 6"></path>
+          </svg>
+        </button>
+      </header>
+      <div class="ledger-review">
+        <div><span>Số tiền</span><strong class="so-tien"></strong></div>
+        <div><span>Ví nhận</span><strong class="vi"></strong></div>
+        <div><span>Danh mục thu nhập</span><strong class="phan-loai"></strong></div>
+        <div><span>Ngày</span><strong class="ngay"></strong></div>
+        <div><span>Ghi chú</span><strong class="ghi-chu"></strong></div>
+        <p>Khoản thu sẽ được cộng vào ví nhận.</p>
       </div>
+      <footer>
+        <button type="button" class="sua">Sửa</button>
+        <button type="button" class="luu">Xác nhận</button>
+      </footer>
+    </div>
 
-      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
-      <div class="ket-qua" hidden>
-        <header>
-          <h2>Đã ghi nhận thu nhập</h2>
-          <button type="button" class="dong" data-dismiss aria-label="Đóng">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="m9 9 6 6m0-6-6 6"></path>
-            </svg>
-          </button>
-        </header>
-        <div class="ledger-review">
-          <p>Thao tác minh họa đã hoàn tất. Số dư và lịch sử mẫu được giữ nguyên.</p>
-        </div>
-        <footer><button type="button" class="dong">Đóng</button></footer>
+    <div class="ket-qua" hidden>
+      <header>
+        <h2>Đã ghi nhận thu nhập</h2>
+        <button type="button" class="dong" data-dismiss aria-label="Đóng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m9 9 6 6m0-6-6 6"></path>
+          </svg>
+        </button>
+      </header>
+      <div class="ledger-review">
+        <p>Thao tác minh họa đã hoàn tất. Số dư và lịch sử mẫu được giữ nguyên.</p>
       </div>
+      <footer><button type="button" class="dong">Đóng</button></footer>
+    </div>
   </dialog>
 
-  <!-- Chuyển tiền: chỉ hiển thị một bước tại một thời điểm. -->
   <dialog class="ledger them-giao-dich" id="them-transfer" aria-label="Chuyển tiền">
-      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
-      <form class="nhap">
-        <header>
-          <h2>Chuyển tiền</h2>
-          <button type="button" class="dong" data-dismiss aria-label="Đóng">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="m9 9 6 6m0-6-6 6"></path>
-            </svg>
-          </button>
-        </header>
-        <section>
-          <label>Số tiền
-            <span class="ledger-money">
-              <input name="amount" inputmode="numeric" pattern="[1-9][0-9]*([.][0-9]{3})*" title="Nhập số tiền dương, ví dụ 45000 hoặc 45.000" value="500.000" maxlength="16" required>
-              <span>VND</span>
-            </span>
-          </label>
-          <label>Ví chuyển
-            <select name="wallet">
-              <option>Ví cá nhân</option>
-              <option>Ngân hàng</option>
-            </select>
-          </label>
-          <label>Ví nhận
-            <select name="category">
-              <option>Ngân hàng</option>
-              <option>Ví cá nhân</option>
-            </select>
-          </label>
-          <label>Ghi chú
-            <input name="note" maxlength="100" value="Chuyển sang ngân hàng">
-          </label>
-          <label>Ngày giao dịch
-            <input name="date" type="date" value="2026-12-20" required>
-          </label>
-        </section>
-        <footer>
-          <button type="button" class="dong">Hủy</button>
-          <button type="submit">Tiếp tục</button>
-        </footer>
-      </form>
+    <form class="nhap">
+      <header>
+        <h2>Chuyển tiền</h2>
+        <button type="button" class="dong" data-dismiss aria-label="Đóng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m9 9 6 6m0-6-6 6"></path>
+          </svg>
+        </button>
+      </header>
+      <section>
+        <label>Số tiền
+          <span class="ledger-money">
+            <input name="amount" inputmode="numeric" pattern="[1-9][0-9]*([.][0-9]{3})*" title="Nhập số tiền dương, ví dụ 45000 hoặc 45.000" value="500.000" maxlength="16" required>
+            <span>VND</span>
+          </span>
+        </label>
+        <label>Ví chuyển
+          <select name="wallet">
+            <option>Ví cá nhân</option>
+            <option>Ngân hàng</option>
+          </select>
+        </label>
+        <label>Ví nhận
+          <select name="category">
+            <option>Ngân hàng</option>
+            <option>Ví cá nhân</option>
+          </select>
+        </label>
+        <label>Ghi chú
+          <input name="note" maxlength="100" value="Chuyển sang ngân hàng">
+        </label>
+        <label>Ngày giao dịch
+          <input name="date" type="date" value="2026-12-20" required>
+        </label>
+      </section>
+      <footer>
+        <button type="button" class="dong">Hủy</button>
+        <button type="submit">Tiếp tục</button>
+      </footer>
+    </form>
 
-      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
-      <div class="xac-nhan" hidden>
-        <header>
-          <h2>Xác nhận chuyển tiền</h2>
-          <button type="button" class="dong" data-dismiss aria-label="Đóng">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="m9 9 6 6m0-6-6 6"></path>
-            </svg>
-          </button>
-        </header>
-        <div class="ledger-review">
-          <div><span>Số tiền</span><strong class="so-tien"></strong></div>
-          <div><span>Ví chuyển</span><strong class="vi"></strong></div>
-          <div><span>Ví nhận</span><strong class="phan-loai"></strong></div>
-          <div><span>Ngày</span><strong class="ngay"></strong></div>
-          <div><span>Ghi chú</span><strong class="ghi-chu"></strong></div>
-          <p>Chuyển giữa hai ví không làm thay đổi tổng số dư.</p>
-        </div>
-        <footer>
-          <button type="button" class="sua">Sửa</button>
-          <button type="button" class="luu">Xác nhận</button>
-        </footer>
+    <div class="xac-nhan" hidden>
+      <header>
+        <h2>Xác nhận chuyển tiền</h2>
+        <button type="button" class="dong" data-dismiss aria-label="Đóng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m9 9 6 6m0-6-6 6"></path>
+          </svg>
+        </button>
+      </header>
+      <div class="ledger-review">
+        <div><span>Số tiền</span><strong class="so-tien"></strong></div>
+        <div><span>Ví chuyển</span><strong class="vi"></strong></div>
+        <div><span>Ví nhận</span><strong class="phan-loai"></strong></div>
+        <div><span>Ngày</span><strong class="ngay"></strong></div>
+        <div><span>Ghi chú</span><strong class="ghi-chu"></strong></div>
+        <p>Chuyển giữa hai ví không làm thay đổi tổng số dư.</p>
       </div>
+      <footer>
+        <button type="button" class="sua">Sửa</button>
+        <button type="button" class="luu">Xác nhận</button>
+      </footer>
+    </div>
 
-      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
-      <div class="ket-qua" hidden>
-        <header>
-          <h2>Đã chuyển tiền</h2>
-          <button type="button" class="dong" data-dismiss aria-label="Đóng">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="m9 9 6 6m0-6-6 6"></path>
-            </svg>
-          </button>
-        </header>
-        <div class="ledger-review">
-          <p>Thao tác minh họa đã hoàn tất. Số dư và lịch sử mẫu được giữ nguyên.</p>
-        </div>
-        <footer><button type="button" class="dong">Đóng</button></footer>
+    <div class="ket-qua" hidden>
+      <header>
+        <h2>Đã chuyển tiền</h2>
+        <button type="button" class="dong" data-dismiss aria-label="Đóng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m9 9 6 6m0-6-6 6"></path>
+          </svg>
+        </button>
+      </header>
+      <div class="ledger-review">
+        <p>Thao tác minh họa đã hoàn tất. Số dư và lịch sử mẫu được giữ nguyên.</p>
       </div>
+      <footer><button type="button" class="dong">Đóng</button></footer>
+    </div>
   </dialog>
 
   <script src="../js/ledger.js"></script>
