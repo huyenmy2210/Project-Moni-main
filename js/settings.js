@@ -24,7 +24,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return parts[parts.length - 1].slice(0, 2).toUpperCase();
   }
 
-  // ==================== CHUYỂN TAB CÀI ĐẶT ====================
   const tabs = document.querySelectorAll("[data-settings-tab]");
   const panels = document.querySelectorAll("[data-settings-panel]");
 
@@ -62,7 +61,6 @@ document.addEventListener("DOMContentLoaded", () => {
     activateTab(window.location.hash.slice(1), false);
   }
 
-  // ==================== POPUP HỒ SƠ CÁ NHÂN ====================
   const nameInput = document.getElementById("profile-name");
   const emailInput = document.getElementById("profile-email");
   const btnEditProfile = document.getElementById("btn-edit-profile");
@@ -105,7 +103,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updatedProfileDialog?.showModal();
   });
 
-  // ==================== POPUP QUẢN LÝ VÍ ====================
   const walletList = document.getElementById("wallet-list");
 
   const addWalletDialog = document.getElementById("popup-add-wallet");
@@ -125,7 +122,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeWalletRow = null;
 
   function createWalletRow(name) {
-    // Sao chép mẫu HTML rồi điền thông tin người dùng vừa nhập.
     const mau = document.getElementById("mau-wallet");
     const article = mau.content.firstElementChild.cloneNode(true);
     article.dataset.name = name;
@@ -134,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return article;
   }
 
-  // Bấm "Thêm ví" -> mở popup "Thêm ví"
+
   document.getElementById("btn-add-wallet")?.addEventListener("click", () => {
     if (addWalletNameInput) addWalletNameInput.value = "";
     if (addWalletBalance) addWalletBalance.textContent = `Số dư · ${formatCurrency(0)}`;
@@ -142,7 +138,6 @@ document.addEventListener("DOMContentLoaded", () => {
     addWalletNameInput?.focus();
   });
 
-  // Bấm "Tạo" -> thêm ví mới vào danh sách
   addWalletForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = (addWalletNameInput?.value || "").trim();
@@ -152,7 +147,6 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast("Đã thêm ví mới");
   });
 
-  // Bấm icon bút / thùng rác trên từng ví
   walletList?.addEventListener("click", (e) => {
     const editBtn = e.target.closest("[data-edit-wallet]");
     if (editBtn) {
@@ -179,7 +173,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Bấm "Lưu" trong popup "Sửa ví"
   editWalletForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     const newName = (editWalletNameInput?.value || "").trim();
@@ -190,7 +183,6 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast("Đã cập nhật tên ví");
   });
 
-  // Bấm "Xóa" trong popup "Xóa ví?"
   document.getElementById("btn-confirm-delete-wallet")?.addEventListener("click", () => {
     if (activeWalletRow) {
       activeWalletRow.remove();
@@ -200,7 +192,6 @@ document.addEventListener("DOMContentLoaded", () => {
     deleteWalletDialog?.close();
   });
 
-  // ==================== POPUP QUẢN LÝ DANH MỤC ====================
   const expenseList = document.getElementById("expense-category-list");
   const incomeList = document.getElementById("income-category-list");
   const categoryPanel = document.getElementById("panel-categories");
@@ -247,7 +238,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function createCategoryRow(name, type, iconSrc) {
     const label = type === "income" ? "Thu nhập" : "Chi tiêu";
-    // Sao chép mẫu HTML rồi điền thông tin người dùng vừa nhập.
     const mau = document.getElementById("mau-category");
     const article = mau.content.firstElementChild.cloneNode(true);
     article.dataset.name = name;
@@ -258,7 +248,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return article;
   }
 
-  // Bấm "Thêm danh mục" -> mở popup "Thêm danh mục"
   document.getElementById("btn-add-category")?.addEventListener("click", () => {
     if (addCategoryNameInput) addCategoryNameInput.value = "";
     setCategoryType("expense");
@@ -268,7 +257,6 @@ document.addEventListener("DOMContentLoaded", () => {
     addCategoryNameInput?.focus();
   });
 
-  // Bấm "Tạo" -> thêm vào đúng cột Chi tiêu / Thu nhập
   addCategoryForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = (addCategoryNameInput?.value || "").trim();
@@ -279,7 +267,6 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast("Đã thêm danh mục mới");
   });
 
-  // Bấm icon bút / thùng rác trên từng danh mục
   categoryPanel?.addEventListener("click", (e) => {
     const editBtn = e.target.closest("[data-edit-category]");
     if (editBtn) {
@@ -302,7 +289,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Bấm "Lưu" trong popup "Sửa danh mục"
   editCategoryForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     const newName = (editCategoryNameInput?.value || "").trim();
@@ -312,8 +298,6 @@ document.addEventListener("DOMContentLoaded", () => {
     editCategoryDialog?.close();
     showToast("Đã cập nhật tên danh mục");
   });
-
-  // Bấm "Xóa" trong popup "Xóa danh mục?"
   document.getElementById("btn-confirm-delete-category")?.addEventListener("click", () => {
     if (activeCategoryRow) {
       activeCategoryRow.remove();
@@ -323,12 +307,10 @@ document.addEventListener("DOMContentLoaded", () => {
     deleteCategoryDialog?.close();
   });
 
-  // ==================== ĐỒNG BỘ CHẾ ĐỘ SÁNG / TỐI ====================
   document.addEventListener("moni:theme", ({ detail }) => {
     showToast(detail === "dark" ? "Đã chọn chế độ tối" : "Đã chọn chế độ sáng");
   });
 
-  // ==================== ĐƠN VỊ TIỀN TỆ & NGÔN NGỮ ====================
   document.getElementById("system-currency")?.addEventListener("change", (e) => {
     document.querySelectorAll("[data-wallet-row]").forEach((row) => {
       row.querySelector(".settings-item-copy span").textContent = formatCurrency(row.dataset.balance);
@@ -341,7 +323,6 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast(`Đã chọn ngôn ngữ: ${label}`);
   });
 
-  // ==================== THÔNG BÁO ====================
   document.getElementById("btn-mark-all-read")?.addEventListener("click", () => {
     document.querySelectorAll(".notif-item.is-unread").forEach((item) => {
       item.classList.remove("is-unread");
