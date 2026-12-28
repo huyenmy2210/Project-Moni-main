@@ -206,7 +206,11 @@
   background: var(--surface);
 }
 
-.budget-period button { border: 0; background: transparent; cursor: pointer; }
+.budget-period button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
 
 .budget-period button:hover {
   background: var(--surface-muted);
@@ -228,7 +232,16 @@
   font-weight: 500;
 }
 
-.budget-period .budget-period-trigger { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 100%; padding: 0 18px; border-radius: inherit; color: inherit; }
+.budget-period .budget-period-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 0 18px;
+  border-radius: inherit;
+  color: inherit;
+}
 
 .budget-create-button {
   min-height: 54px;
@@ -522,7 +535,6 @@
   }
 }
 
-/* ==================== POPUP DÙNG CHUNG TRANG NGÂN SÁCH ==================== */
 .moni-popup {
   position: fixed;
   inset: 0;
@@ -650,7 +662,6 @@
   background: light-dark(#fdf2f5, #450c1b);
 }
 
-/* ==================== 1. POPUP NGÂN SÁCH THEO THÁNG ==================== */
 .budget-month-popup {
   width: min(440px, calc(100vw - 32px));
 }
@@ -688,7 +699,6 @@
   font-weight: 600;
 }
 
-/* ==================== 2 & 4. FORM TẠO / SỬA NGÂN SÁCH ==================== */
 .budget-form-popup .budget-field {
   display: grid;
   gap: 8px;
@@ -746,7 +756,6 @@
   pointer-events: none;
 }
 
-/* ==================== 3 & 5 & 6 & 7. CHI TIẾT / ĐÃ LƯU / XÓA ==================== */
 .budget-detail-list {
   display: grid;
   gap: 14px;
@@ -793,8 +802,6 @@
   font-size: var(--text-sm);
 }
 
-/* ==================== 3 POPUP DÙNG CHUNG TỪ HOME_3.CSS ==================== */
-/* Popup Thêm giao dịch */
 .tx-type-popup {
   width: min(480px, calc(100vw - 32px));
 }
@@ -829,7 +836,6 @@
   background: var(--lime-soft);
 }
 
-/* Popup Menu tài khoản */
 .account-popup {
   width: min(290px, calc(100vw - 32px));
   padding: 20px;
@@ -879,7 +885,6 @@
   height: 18px;
 }
 
-/* Popup Thông báo */
 .notif-popup {
   width: min(440px, calc(100vw - 32px));
 }
