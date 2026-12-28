@@ -24,8 +24,6 @@
   };
 
   let activeGoal = goalsData["Quỹ du lịch"];
-
-  // Bấm vào toàn bộ nút tháng đều mở popup
   document.querySelector(".goals-period")?.addEventListener("click", () => {
     document.getElementById("goals-month-popup").showModal();
   });
@@ -34,7 +32,6 @@
     document.getElementById("goal-create-popup").showModal();
   });
 
-  // Chọn tháng
   const periodLabel = document.querySelector(".goals-period strong");
   const monthButtons = document.querySelectorAll(".month-option");
   monthButtons.forEach((btn) => {
@@ -46,7 +43,6 @@
     });
   });
 
-  // Mở chi tiết mục tiêu khi bấm vào từng thẻ .goal-card
   const detailPopup = document.getElementById("goal-detail-popup");
   document.querySelectorAll(".goal-card").forEach((card) => {
     card.style.cursor = "pointer";
@@ -67,7 +63,6 @@
     });
   });
 
-  // Tạo mục tiêu
   document.getElementById("goal-create-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
     document.getElementById("created-goal-name").textContent =
@@ -78,7 +73,6 @@
     document.getElementById("goal-created-popup").showModal();
   });
 
-  // Nạp tiền
   document.getElementById("btn-open-deposit")?.addEventListener("click", () => {
     detailPopup.close();
     document.getElementById("goal-deposit-popup").showModal();
@@ -90,7 +84,6 @@
     document.getElementById("goal-deposited-popup").showModal();
   });
 
-  // Rút tiền
   document.getElementById("btn-open-withdraw")?.addEventListener("click", () => {
     detailPopup.close();
     document.getElementById("goal-withdraw-popup").showModal();
@@ -102,7 +95,6 @@
     document.getElementById("goal-withdrawn-popup").showModal();
   });
 
-  // Chỉnh sửa mục tiêu
   document.getElementById("btn-open-edit-goal")?.addEventListener("click", () => {
     detailPopup.close();
     document.getElementById("edit-goal-name").value = activeGoal.name;
@@ -122,7 +114,6 @@
     document.getElementById("goal-saved-popup").showModal();
   });
 
-  // Xóa mục tiêu
   document.getElementById("btn-open-delete-goal")?.addEventListener("click", () => {
     detailPopup.close();
     document.getElementById("delete-goal-name").textContent = activeGoal.name;
@@ -133,7 +124,6 @@
     document.getElementById("goal-delete-popup").close();
   });
 
-  // Đánh dấu đã đọc tất cả thông báo
   document.getElementById("btn-mark-all-read")?.addEventListener("click", () => {
     document.querySelectorAll("#popup-notifications .notif-item").forEach((item) => {
       item.classList.remove("is-unread");
