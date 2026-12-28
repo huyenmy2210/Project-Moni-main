@@ -1,7 +1,4 @@
-// Trang đăng nhập, đăng ký và quên mật khẩu chỉ dùng để minh họa.
-// HTML tự kiểm tra required, type="email", minlength và pattern trước khi gửi form.
 
-// 1. Đổi kiểu ô nhập để hiện hoặc che mật khẩu.
 document.querySelectorAll("[data-toggle-password]").forEach(nut => {
   nut.onclick = function () {
     const oNhap = document.getElementById(nut.dataset.togglePassword);
@@ -12,7 +9,6 @@ document.querySelectorAll("[data-toggle-password]").forEach(nut => {
   };
 });
 
-// 2. HTML không tự so sánh hai mật khẩu nên cần kiểm tra thêm bằng JavaScript.
 function kiemTraMatKhau(idMatKhau, idNhapLai) {
   const matKhau = document.getElementById(idMatKhau);
   const nhapLai = document.getElementById(idNhapLai);
@@ -28,7 +24,6 @@ function kiemTraMatKhau(idMatKhau, idNhapLai) {
 kiemTraMatKhau("register-password", "register-confirm");
 kiemTraMatKhau("reset-password", "reset-confirm");
 
-// 3. Chỉ ghi nhớ email nếu được chọn. Không lưu mật khẩu.
 const dangNhap = document.getElementById("form-login");
 if (dangNhap) {
   const email = document.getElementById("login-email");
@@ -41,7 +36,6 @@ if (dangNhap) {
   };
 }
 
-// 4. Dùng tên vừa nhập để chào người dùng trên màn hình tạo ví mẫu.
 const dangKy = document.getElementById("form-register");
 if (dangKy) {
   dangKy.onsubmit = function () {
@@ -49,7 +43,6 @@ if (dangKy) {
   };
 }
 
-// 5. Phần sau dấu # trên địa chỉ cho biết bước cần hiển thị trong verify.html.
 const quenMatKhau = document.getElementById("form-forgot");
 if (quenMatKhau) {
   const ten = document.getElementById("verify-user-name");
@@ -64,7 +57,6 @@ if (quenMatKhau) {
   hienBuocXacMinh();
   window.onhashchange = hienBuocXacMinh;
 
-  // Chuyển bước tại chỗ. Mã chỉ là ví dụ, không gửi email thật.
   document.querySelectorAll(".auth-form").forEach(form => {
     form.onsubmit = function (event) {
       event.preventDefault();
