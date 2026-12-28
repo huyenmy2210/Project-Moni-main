@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="../css/common.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/budget.css">
-  <!-- MOBILE: BỔ SUNG — CSS riêng, không cần mobile.js -->
   <link rel="stylesheet" href="../css/mobile.css">
   <link rel="stylesheet" href="../css/theme.css">
   <script src="../js/theme.js"></script>
@@ -18,7 +17,6 @@
 
 <body>
   <div class="app-shell">
-    <!-- MOBILE: BỔ SUNG — header và menu CSS thuần -->
     <input type="checkbox" id="moni-mobile-menu" class="moni-mobile-toggle"
            aria-label="Mở hoặc đóng menu điều hướng" aria-controls="moni-mobile-navigation">
     <header class="moni-mobile-header">
@@ -34,12 +32,9 @@
         <span aria-hidden="true"></span>
       </label>
     </header>
-    <!-- MOBILE: KẾT THÚC phần header -->
     <aside class="sidebar" id="moni-mobile-navigation" aria-label="Thanh điều hướng chính">
       <div class="sidebar-brand-row">
         <a class="brand" href="../index.html" aria-label="MONI, trang Tổng quan"></a>
-
-        <!-- Checkbox và CSS điều khiển độ rộng thanh bên. -->
         <input class="sidebar-toggle" type="checkbox" id="thu-gon" aria-label="Thu gọn thanh bên">
         <label class="sidebar-collapse" for="thu-gon" title="Thu gọn hoặc mở rộng">
           <img
@@ -252,21 +247,18 @@
                   class="budget-period-trigger"
                   type="button"
                   data-open-popup="popup-budget-month"
-                  aria-label="Chọn tháng"
-                >
+                  aria-label="Chọn tháng">
                   <img
                     class="ui-icon budget-calendar-icon"
                     src="../assets/Icon/Lucide/Transaction/calendar-days.svg"
-                    alt=""
-                  >
+                    alt=" >
 
                   <strong id="selected-budget-period">Tháng 12/2026</strong>
 
                   <img
                     class="ui-icon"
                     src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-down.svg"
-                    alt=""
-                  >
+                    alt="">
                 </button>
 
 
@@ -275,8 +267,7 @@
               <button
                 class="budget-create-button"
                 type="button"
-                data-open-popup="popup-create-budget"
-              >
+                data-open-popup="popup-create-budget">
                 Tạo ngân sách
               </button>
             </div>
@@ -430,7 +421,6 @@
     </main>
   </div>
 
-  <!-- ==================== 1. POPUP NGÂN SÁCH THEO THÁNG ==================== -->
   <dialog class="moni-popup budget-month-popup" id="popup-budget-month" aria-labelledby="budget-month-title">
     <div class="moni-popup__header">
       <h2 id="budget-month-title">Ngân sách theo tháng</h2>
@@ -459,7 +449,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== 2. POPUP TẠO NGÂN SÁCH ==================== -->
   <dialog class="moni-popup budget-form-popup" id="popup-create-budget" aria-labelledby="create-budget-title">
     <form id="form-create-budget">
       <div class="moni-popup__header">
@@ -513,7 +502,6 @@
     </form>
   </dialog>
 
-  <!-- ==================== 3. POPUP CHI TIẾT NGÂN SÁCH (DÙNG CHUNG ĂN UỐNG / DI CHUYỂN / NHÀ Ở) ==================== -->
   <dialog class="moni-popup budget-detail-popup" id="popup-budget-detail" aria-labelledby="detail-budget-title">
     <div class="moni-popup__header">
       <h2 id="detail-budget-title">Ăn uống</h2>
@@ -551,7 +539,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== 4. POPUP SỬA NGÂN SÁCH ==================== -->
   <dialog class="moni-popup budget-form-popup" id="popup-edit-budget" aria-labelledby="edit-budget-title">
     <form id="form-edit-budget">
       <div class="moni-popup__header">
@@ -605,7 +592,6 @@
     </form>
   </dialog>
 
-  <!-- ==================== 5. POPUP ĐÃ LƯU THAY ĐỔI ==================== -->
   <dialog class="moni-popup budget-saved-popup" id="popup-budget-saved" aria-labelledby="budget-saved-title">
     <div class="moni-popup__header">
       <h2 id="budget-saved-title">Đã lưu thay đổi</h2>
@@ -636,7 +622,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== 6. POPUP XÁC NHẬN XÓA NGÂN SÁCH ==================== -->
   <dialog class="moni-popup budget-delete-popup" id="popup-delete-budget" aria-labelledby="delete-budget-title">
     <div class="moni-popup__header">
       <h2 id="delete-budget-title">Xóa ngân sách?</h2>
@@ -663,7 +648,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== 7. POPUP ĐÃ XÓA NGÂN SÁCH ==================== -->
   <dialog class="moni-popup budget-deleted-popup" id="popup-budget-deleted" aria-labelledby="budget-deleted-title">
     <div class="moni-popup__header">
       <h2 id="budget-deleted-title">Đã xóa ngân sách</h2>
@@ -681,7 +665,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== 8. POPUP CHUNG: THÊM GIAO DỊCH (GIỐNG Y TRANG TỔNG QUAN) ==================== -->
   <dialog class="moni-popup tx-type-popup" id="popup-add-transaction" aria-labelledby="tx-type-title">
     <div class="moni-popup__header">
       <h2 id="tx-type-title">Thêm giao dịch</h2>
@@ -705,7 +688,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== 9. POPUP CHUNG: MENU TÀI KHOẢN (GIỐNG Y TRANG TỔNG QUAN) ==================== -->
   <dialog class="moni-popup account-popup" id="popup-account-menu" aria-label="Menu tài khoản">
     <div class="account-popup__profile">
       <span class="avatar" aria-hidden="true">AN</span>
@@ -732,7 +714,6 @@
     </nav>
   </dialog>
 
-  <!-- ==================== 10. POPUP CHUNG: THÔNG BÁO (GIỐNG Y TRANG TỔNG QUAN) ==================== -->
   <dialog class="moni-popup notif-popup" id="popup-notifications" aria-labelledby="notif-title">
     <div class="moni-popup__header">
       <h2 id="notif-title">Thông báo</h2>
@@ -782,10 +763,7 @@
 
   <script src="../js/popup.js"></script>
   <script src="../js/budget.js"></script>
-
-  <!-- Thêm khoản chi: chỉ hiển thị một bước tại một thời điểm. -->
   <dialog class="ledger them-giao-dich" id="them-expense" aria-label="Thêm khoản chi">
-      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
       <form class="nhap">
         <header>
           <h2>Thêm khoản chi</h2>
@@ -830,8 +808,6 @@
           <button type="submit">Tiếp tục</button>
         </footer>
       </form>
-
-      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
       <div class="xac-nhan" hidden>
         <header>
           <h2>Xác nhận khoản chi</h2>
@@ -856,7 +832,6 @@
         </footer>
       </div>
 
-      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
       <div class="ket-qua" hidden>
         <header>
           <h2>Đã ghi nhận khoản chi</h2>
@@ -873,10 +848,7 @@
         <footer><button type="button" class="dong">Đóng</button></footer>
       </div>
   </dialog>
-
-  <!-- Thêm thu nhập: chỉ hiển thị một bước tại một thời điểm. -->
   <dialog class="ledger them-giao-dich" id="them-income" aria-label="Thêm thu nhập">
-      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
       <form class="nhap">
         <header>
           <h2>Thêm thu nhập</h2>
@@ -920,7 +892,6 @@
         </footer>
       </form>
 
-      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
       <div class="xac-nhan" hidden>
         <header>
           <h2>Xác nhận thu nhập</h2>
@@ -945,7 +916,6 @@
         </footer>
       </div>
 
-      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
       <div class="ket-qua" hidden>
         <header>
           <h2>Đã ghi nhận thu nhập</h2>
@@ -963,9 +933,7 @@
       </div>
   </dialog>
 
-  <!-- Chuyển tiền: chỉ hiển thị một bước tại một thời điểm. -->
   <dialog class="ledger them-giao-dich" id="them-transfer" aria-label="Chuyển tiền">
-      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
       <form class="nhap">
         <header>
           <h2>Chuyển tiền</h2>
@@ -1007,8 +975,6 @@
           <button type="submit">Tiếp tục</button>
         </footer>
       </form>
-
-      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
       <div class="xac-nhan" hidden>
         <header>
           <h2>Xác nhận chuyển tiền</h2>
@@ -1033,7 +999,6 @@
         </footer>
       </div>
 
-      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
       <div class="ket-qua" hidden>
         <header>
           <h2>Đã chuyển tiền</h2>
