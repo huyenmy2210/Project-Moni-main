@@ -68,7 +68,6 @@
   color: var(--page);
 }
 
-
 .balance-card h3 {
   color: inherit;
   font-weight: 500;
@@ -96,7 +95,6 @@
   color: var(--lime);
   font-size: var(--text-base);
 }
-
 
 .cashflow-card {
   display: flex;
@@ -581,7 +579,6 @@
   }
 }
 
-/* ==================== POPUPS TRANG TỔNG QUAN ==================== */
 .moni-popup__close {
   display: grid;
   width: 32px;
@@ -597,7 +594,6 @@
   background: var(--surface-muted);
 }
 
-/* 1. Popup Kỳ báo cáo */
 .period-popup {
   width: min(440px, calc(100vw - 32px));
 }
@@ -647,7 +643,6 @@
   color: var(--green);
 }
 
-/* 2. Popup Thêm giao dịch */
 .tx-type-popup {
   width: min(480px, calc(100vw - 32px));
 }
@@ -682,7 +677,6 @@
   background: var(--lime-soft);
 }
 
-/* 3. Popup Menu tài khoản */
 .account-popup {
   width: min(290px, calc(100vw - 32px));
   padding: 20px;
@@ -732,7 +726,6 @@
   height: 18px;
 }
 
-/* 4. Popup Thêm ví */
 .wallet-popup {
   width: min(480px, calc(100vw - 32px));
 }
@@ -769,7 +762,6 @@
   height: 18px;
 }
 
-/* 5. Popup Thông báo */
 .notif-popup {
   width: min(440px, calc(100vw - 32px));
 }
@@ -833,10 +825,11 @@
 .notif-mark-read:hover {
   background: var(--lime-hover);
 }
+
 #ring[hidden] {
   display: none;
 }
-/* ==================== NGÂN SÁCH & MỤC TIÊU TIẾT KIỆM ==================== */
+
 .dashboard-grid .summary {
   grid-column: span 16;
   padding: 24px;
@@ -965,14 +958,12 @@ a.alert {
     padding: 10px;
   }
 }
-/* 1. Sửa thẻ "Tổng số dư": hạ đường sóng xuống dưới dòng chữ, không che chữ */
+
 .balance-card > *:not(.balance-art) {
   position: relative;
   z-index: 2;
 }
 
-
-/* 2. Sửa ô "Số dư cuối tháng": chống tràn viền */
 .chart-card {
   min-width: 0;
   overflow: hidden;
@@ -997,7 +988,6 @@ a.alert {
   text-align: center;
 }
 
-/* 3. Sửa ô "Giao dịch gần đây": căn chỉnh giống thiết kế */
 .recent-card .transaction-list {
   display: grid;
   gap: 10px;
@@ -1063,14 +1053,13 @@ a.alert {
   font-size: var(--text-sm);
   text-decoration: underline;
 }
-/* Sửa thẻ Tổng số dư: hiện lại đường sóng và icon con mắt */
+
 .balance-card {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background-color: #141713;
 }
-
 
 .balance-art {
   position: absolute;
@@ -1109,7 +1098,6 @@ a.alert {
   filter: brightness(0) invert(1);
 }
 
-/* Sửa chú thích biểu đồ Số dư cuối tháng & Cơ cấu chi tiêu */
 .chart-legend {
   display: flex;
   align-items: center;
@@ -1143,7 +1131,6 @@ a.alert {
   font-weight: 500;
 }
 
-/* Chấm tròn màu */
 .legend-dot {
   display: inline-block;
   width: 10px;
@@ -1152,12 +1139,18 @@ a.alert {
   background-color: var(--dot-color, var(--green));
   flex-shrink: 0;
 }
+
 @media (min-width: 1200px) {
-  .dashboard .card-heading h3 { font-size: 20px; line-height: 1.3; }
-  .balance-change { font-size: 16px; }
+  .dashboard .card-heading h3 {
+    font-size: 20px;
+    line-height: 1.3;
+  }
+
+  .balance-change {
+    font-size: 16px;
+  }
 }
 
-/* Ba thẻ thống kê trên cùng hàng dùng chung mép tiêu đề và dòng cuối. */
 @media (min-width: 1101px) {
   .dashboard-grid > :is(.chart-card, .spending-card, .recent-card) {
     display: flex;
@@ -1166,32 +1159,85 @@ a.alert {
     padding: 24px;
     min-width: 0;
   }
+
   :is(.chart-card, .spending-card, .recent-card) > .card-heading {
     min-height: 44px;
   }
-  :is(.chart-card, .spending-card) .card-subtitle { margin: 16px 0; line-height: 20px; }
-  .chart-card .chart-placeholder { flex: 1 0 140px; }
-  .chart-card .chart-y-labels { padding-block: 4% 1%; }
+
+  :is(.chart-card, .spending-card) .card-subtitle {
+    margin: 16px 0;
+    line-height: 20px;
+  }
+
+  .chart-card .chart-placeholder {
+    flex: 1 0 140px;
+  }
+
+  .chart-card .chart-y-labels {
+    padding-block: 4% 1%;
+  }
+
   .chart-card .chart-legend,
   .spending-card .donut-legend,
-  .recent-card .recent-more { line-height: 20px; }
-  .spending-card .donut-chart { margin-block: auto; }
-  .spending-card .donut-legend { gap: 8px; margin-top: 16px; }
+  .recent-card .recent-more {
+    line-height: 20px;
+  }
+
+  .spending-card .donut-chart {
+    margin-block: auto;
+  }
+
+  .spending-card .donut-legend {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
   .recent-card .transaction-list {
     flex: 1;
     grid-auto-rows: 1fr;
     gap: 14px;
   }
-  .recent-card .recent-more { margin-top: 16px; align-self: flex-start; }
+
+  .recent-card .recent-more {
+    margin-top: 16px;
+    align-self: flex-start;
+  }
 }
-.chart-placeholder svg :is(path, circle) { vector-effect: non-scaling-stroke; }
-.chart-placeholder > svg { color: var(--green); }
+
+.chart-placeholder svg :is(path, circle) {
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-placeholder > svg {
+  color: var(--green);
+}
+
 @media (min-width: 1101px) {
-  .recent-card .transaction-list li { padding-inline: 10px; gap: 8px; }
-  .recent-card .transaction-copy strong { white-space: normal; }
-  .recent-card .tx-right strong { font-size: 13px; }
+  .recent-card .transaction-list li {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+
+  .recent-card .transaction-copy strong {
+    white-space: normal;
+  }
+
+  .recent-card .tx-right strong {
+    font-size: 13px;
+  }
 }
+
 @media (min-width: 1101px) and (max-width: 1340px) {
-  .recent-card .transaction-list li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 4px 8px; }
-  .recent-card .tx-right { grid-column: 1/-1; display: flex; justify-content: space-between; margin: 0; }
+  .recent-card .transaction-list li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 4px 8px;
+  }
+
+  .recent-card .tx-right {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+  }
 }
