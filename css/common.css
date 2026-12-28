@@ -27,13 +27,12 @@
   --radius-md: 16px;
   --radius-lg: 24px;
   --shadow-card: 0 1px 2px rgb(20 23 19 / 3%);
-
-  /* Hệ thống cỡ chữ dùng chung */
   --text-xs: 12px;
   --text-sm: 13px;
   --text-base: 14px;
   --text-lg: 18px;
 }
+
 *,
 *::before,
 *::after {
@@ -186,7 +185,6 @@ input:focus-visible {
   }
 }
 
-/* Sidebar dùng chung cho các trang */
 .app-shell,
 .transactions-shell {
   grid-template-columns: 262px minmax(0, 1fr);
