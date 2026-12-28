@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>MONI — Đăng nhập</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/01%20-%20logo/Favicon.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/theme.js"></script>
+</head>
+
+
+<body>
+  <div class="auth-shell">
+    <!-- ==================== CỘT TRÁI: THƯƠNG HIỆU ==================== -->
+    <aside class="auth-hero" aria-label="Giới thiệu MONI">
+      <a class="auth-brand" href="../index.html" aria-label="MONI">
+        <img src="../assets/01%20-%20logo/Favicon.svg" alt="Logo MONI">
+        <span>MONI</span>
+      </a>
+
+
+      <div class="auth-hero__copy">
+        <h1>Make money<br>make sense.</h1>
+        <p>Theo dõi thu chi, lên ngân sách và dành dụm cho những điều bạn muốn.</p>
+      </div>
+
+
+      <div class="auth-hero__lines" aria-hidden="true"></div>
+    </aside>
+
+
+    <!-- ==================== CỘT PHẢI: FORM ĐĂNG NHẬP ==================== -->
+    <main class="auth-panel">
+      <section class="surface-card auth-card" aria-labelledby="login-title">
+        <h2 class="auth-card__title" id="login-title">Đăng nhập</h2>
+        <p class="auth-card__subtitle">Chào bạn trở lại với MONI.</p>
+
+
+        <!-- Trình duyệt kiểm tra các ô bắt buộc trước khi chuyển bước. -->
+        <form class="auth-form" id="form-login" action="../index.html">
+          <div class="auth-field">
+            <label for="login-email">Email</label>
+            <div class="auth-input-wrap">
+              <img
+                class="ui-icon"
+                src="../assets/Icon/Lucide/Communication/mail.svg"
+                alt=""
+              >
+              <input
+                id="login-email"
+                type="email" required pattern=".+@.+[.].+" title="Ví dụ: an@example.com"
+                placeholder="Nhập email"
+                autocomplete="email"
+              >
+            </div>
+            <p class="auth-error" id="error-login-email" hidden></p>
+          </div>
+
+
+          <div class="auth-field">
+            <label for="login-password">Mật khẩu</label>
+            <div class="auth-input-wrap">
+              <img
+                class="ui-icon"
+                src="../assets/Icon/Lucide/User%20%26%20Settings/Outline-1.svg"
+                alt=""
+              >
+              <input
+                id="login-password"
+                type="password" required minlength="6"
+                placeholder="Nhập mật khẩu"
+                autocomplete="current-password"
+              >
+              <button
+                class="auth-eye-btn"
+                type="button"
+                data-toggle-password="login-password"
+                aria-label="Hiện mật khẩu"
+                aria-pressed="false"
+              >
+                <img
+                  class="ui-icon"
+                  src="../assets/Icon/Lucide/User%20%26%20Settings/eye.svg"
+                  alt=""
+                >
+              </button>
+            </div>
+          </div>
+
+
+          <p class="auth-error" id="error-login" hidden></p>
+
+
+          <div class="auth-options-row">
+            <label class="auth-remember" for="login-remember">
+              <input id="login-remember" type="checkbox">
+              <span>Ghi nhớ đăng nhập</span>
+            </label>
+
+
+            <a class="auth-inline-link" href="verify.html#forgot">Quên mật khẩu?</a>
+          </div>
+
+
+          <button class="auth-btn-primary" type="submit">Đăng nhập</button>
+        </form>
+
+
+        <p class="auth-switch-text">
+          Chưa có tài khoản? <a href="register.html">Đăng ký</a>
+        </p>
+      </section>
+    </main>
+  </div>
+
+
+  <script src="../js/auth.js"></script>
+</body>
+</html>
+

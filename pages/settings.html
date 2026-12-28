@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>MONI — Cài đặt</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/01%20-%20logo/Favicon.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/settings.css">
+  <!-- MOBILE: BỔ SUNG — CSS riêng, không cần mobile.js -->
+  <link rel="stylesheet" href="../css/mobile.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/ledger.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR CHUNG ==================== -->
+    <!-- MOBILE: BỔ SUNG — header và menu CSS thuần -->
+    <input type="checkbox" id="moni-mobile-menu" class="moni-mobile-toggle"
+           aria-label="Mở hoặc đóng menu điều hướng" aria-controls="moni-mobile-navigation">
+    <header class="moni-mobile-header">
+      <a class="moni-mobile-brand" href="../index.html" aria-label="MONI, trang Tổng quan"></a>
+      <button class="moni-mobile-bell" type="button" data-open-popup="popup-notifications" aria-label="Thông báo">
+        <img src="../assets/Icon/Lucide/Communication/bell.svg" alt="">
+      </button>
+      <a class="moni-mobile-add" href="transactions.html" data-open-popup="popup-add-transaction">
+        <img src="../assets/Icon/Lucide/Actions/plus.svg" alt="">
+        <span>Thêm giao dịch</span>
+      </a>
+      <label for="moni-mobile-menu" class="moni-mobile-hamburger" title="Menu điều hướng">
+        <span aria-hidden="true"></span>
+      </label>
+    </header>
+    <!-- MOBILE: KẾT THÚC phần header -->
+    <aside class="sidebar" id="moni-mobile-navigation" aria-label="Thanh điều hướng chính">
+      <div class="sidebar-brand-row">
+        <a class="brand" href="../index.html" aria-label="MONI, trang Tổng quan"></a>
+
+        <!-- Checkbox và CSS điều khiển độ rộng thanh bên. -->
+        <input class="sidebar-toggle" type="checkbox" id="thu-gon" aria-label="Thu gọn thanh bên">
+        <label class="sidebar-collapse" for="thu-gon" title="Thu gọn hoặc mở rộng">
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-left.svg"
+            alt=""
+          >
+        </label>
+      </div>
+
+      <a class="primary-action" title="Thêm giao dịch" href="transactions.html" data-open-popup="popup-add-transaction">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Actions/plus.svg" alt="">
+        <span>Thêm giao dịch</span>
+      </a>
+
+      <p class="nav-caption">Quản lý tài chính</p>
+
+      <nav class="main-nav" aria-label="Quản lý tài chính">
+        <a class="nav-link" title="Tổng quan" href="../index.html">
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/Navigation/layout-dashboard.svg"
+            alt=""
+          >
+          <span>Tổng quan</span>
+        </a>
+
+        <a class="nav-link" title="Giao dịch" href="transactions.html">
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/Navigation/arrow-left-right.svg"
+            alt=""
+          >
+          <span>Giao dịch</span>
+        </a>
+
+        <a class="nav-link" title="Ngân sách" href="budget.html">
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/Navigation/chart-pie.svg"
+            alt=""
+          >
+          <span>Ngân sách</span>
+        </a>
+
+        <a class="nav-link" title="Mục tiêu tiết kiệm" href="goals.html">
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/Navigation/target.svg"
+            alt=""
+          >
+          <span>Mục tiêu tiết kiệm</span>
+        </a>
+      </nav>
+
+      <p class="nav-caption nav-caption-system">Hệ thống</p>
+
+      <nav class="system-nav" aria-label="Hệ thống">
+        <a
+          class="nav-link is-active"
+          href="settings.html"
+          aria-current="page"
+        >
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/Navigation/setting.svg"
+            alt=""
+          >
+          <span>Cài đặt</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="promo-card">
+          <p>Small steps.<br>Smart money.</p>
+          <div class="promo-lines" aria-hidden="true"></div>
+        </div>
+
+        <button class="theme-control" type="button" data-theme-toggle aria-pressed="false" aria-label="Chuyển chế độ giao diện">
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/User%20%26%20Settings/sun.svg"
+            alt=""
+          >
+          <span class="theme-switch" aria-hidden="true"></span>
+          <span data-theme-label>Chế độ sáng</span>
+        </button>
+
+        <a class="profile-link" aria-label="Tài khoản" href="settings.html#profile" data-open-popup="popup-account-menu">
+          <span class="avatar" data-user-initials>AN</span>
+
+          <span class="profile-copy">
+            <strong data-user-name>Minh An</strong>
+            <small>Tài khoản</small>
+          </span>
+
+          <span class="profile-chevron">
+            <img
+              class="ui-icon"
+              src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-down.svg"
+              alt=""
+            >
+          </span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main class="main-content">
+      <header class="topbar">
+        <h1>Cài đặt</h1>
+
+        <div class="topbar-actions">
+          <label class="search-box">
+            <img
+              class="ui-icon"
+              src="../assets/Icon/Lucide/Actions/search.svg"
+              alt=""
+            >
+            <input type="search" placeholder="Tìm kiếm..." aria-label="Tìm kiếm">
+          </label>
+
+          <button
+            class="icon-button notification-button"
+            type="button"
+            aria-label="Thông báo"
+            data-open-popup="popup-notifications"
+          >
+            <img
+              class="ui-icon"
+              src="../assets/Icon/Lucide/Communication/bell.svg"
+              alt=""
+            >
+          </button>
+
+          <a class="topbar-avatar" href="#profile" data-tab-jump="profile" aria-label="Tài khoản Minh An" data-user-initials>
+            AN
+          </a>
+
+          <button
+            class="icon-button settings-account-btn"
+            type="button"
+            aria-label="Mở menu tài khoản"
+            data-open-popup="popup-account-menu"
+          >
+            <img
+              class="ui-icon"
+              src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-down.svg"
+              alt=""
+            >
+          </button>
+        </div>
+      </header>
+
+      <section class="settings-page" aria-label="Khu vực cài đặt">
+        <div class="settings-layout">
+          <!-- Menu tab cài đặt bên trái -->
+          <div class="settings-tabs" role="tablist" aria-label="Danh mục cài đặt">
+            <button
+              class="settings-tab is-active"
+              type="button"
+              role="tab"
+              id="tab-profile"
+              aria-selected="true"
+              aria-controls="panel-profile"
+              data-settings-tab="profile"
+            >
+              <img
+                class="ui-icon"
+                src="../assets/Icon/Lucide/User%20%26%20Settings/user.svg"
+                alt=""
+              >
+              <span>Hồ sơ cá nhân</span>
+            </button>
+
+            <button
+              class="settings-tab"
+              type="button"
+              role="tab"
+              id="tab-wallets"
+              aria-selected="false"
+              aria-controls="panel-wallets"
+              data-settings-tab="wallets"
+            >
+              <img
+                class="ui-icon"
+                src="../assets/Icon/Lucide/Wallet/wallet.svg"
+                alt=""
+              >
+              <span>Quản lý ví</span>
+            </button>
+
+            <button
+              class="settings-tab"
+              type="button"
+              role="tab"
+              id="tab-categories"
+              aria-selected="false"
+              aria-controls="panel-categories"
+              data-settings-tab="categories"
+            >
+              <img
+                class="ui-icon"
+                src="../assets/Icon/Lucide/Actions/list-filter.svg"
+                alt=""
+              >
+              <span>Quản lý danh mục</span>
+            </button>
+
+            <button
+              class="settings-tab"
+              type="button"
+              role="tab"
+              id="tab-system"
+              aria-selected="false"
+              aria-controls="panel-system"
+              data-settings-tab="system"
+            >
+              <img
+                class="ui-icon"
+                src="../assets/Icon/Lucide/Navigation/setting.svg"
+                alt=""
+              >
+              <span>Tùy chỉnh hệ thống</span>
+            </button>
+          </div>
+
+          <!-- Nội dung các tab bên phải -->
+          <div class="settings-panels">
+            <!-- 1. HỒ SƠ CÁ NHÂN -->
+            <section
+              class="surface-card settings-panel"
+              id="panel-profile"
+              role="tabpanel"
+              aria-labelledby="tab-profile"
+              data-settings-panel="profile"
+            >
+              <h2 class="settings-panel__title">Hồ sơ cá nhân</h2>
+
+              <div class="settings-avatar" aria-hidden="true" data-user-initials>AN</div>
+
+              <form class="settings-form" id="form-profile">
+                <div class="settings-field">
+                  <label for="profile-name">Họ và tên</label>
+                  <div class="settings-input-wrap" data-profile-wrap>
+                    <input
+                      id="profile-name"
+                      type="text"
+                      value="Minh An"
+                      readonly
+                      required
+                    >
+                  </div>
+                </div>
+
+                <div class="settings-field">
+                  <label for="profile-email">Email</label>
+                  <div class="settings-input-wrap" data-profile-wrap>
+                    <img
+                      class="ui-icon"
+                      src="../assets/Icon/Lucide/Communication/mail.svg"
+                      alt=""
+                    >
+                    <input
+                      id="profile-email"
+                      type="email"
+                      value="an@example.com"
+                      readonly
+                      required
+                    >
+                  </div>
+                </div>
+
+                <div class="settings-profile-actions">
+                  <button
+                    class="settings-btn-primary"
+                    type="button"
+                    id="btn-edit-profile"
+                  >
+                    Sửa hồ sơ
+                  </button>
+
+                  <button
+                    class="settings-btn-danger"
+                    type="button"
+                    data-open-popup="popup-logout"
+                  >
+                    Đăng xuất
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- 2. QUẢN LÝ VÍ -->
+            <section
+              class="surface-card settings-panel"
+              id="panel-wallets"
+              role="tabpanel"
+              aria-labelledby="tab-wallets"
+              data-settings-panel="wallets"
+              hidden
+            >
+              <h2 class="settings-panel__title">Quản lý ví</h2>
+              <p class="settings-panel__desc">Chỉ xóa ví chưa có giao dịch và có số dư bằng 0.</p>
+
+              <div class="settings-wallet-action">
+                <button
+                  class="settings-btn-primary"
+                  type="button"
+                  id="btn-add-wallet"
+                >
+                  <img class="ui-icon" src="../assets/Icon/Lucide/Actions/plus.svg" alt="">
+                  <span>Thêm ví</span>
+                </button>
+              </div>
+
+              <div class="settings-item-list" id="wallet-list">
+                <article
+                  class="settings-item-row"
+                  data-wallet-row
+                  data-name="Ví cá nhân"
+                  data-balance="8200000"
+                  data-icon="wallet"
+                >
+                  <span class="settings-item-icon">
+                    <img
+                      class="ui-icon"
+                      src="../assets/Icon/Lucide/Wallet/wallet.svg"
+                      alt=""
+                    >
+                  </span>
+                  <div class="settings-item-copy">
+                    <strong>Ví cá nhân</strong>
+                    <span>8.200.000 VND</span>
+                  </div>
+                  <div class="settings-item-actions">
+                    <button
+                      class="settings-item-action"
+                      type="button"
+                      data-edit-wallet
+                      aria-label="Sửa Ví cá nhân"
+                    >
+                      <img
+                        class="ui-icon"
+                        src="../assets/Icon/Lucide/Actions/pencil.svg"
+                        alt=""
+                      >
+                    </button>
+                    <button
+                      class="settings-item-action is-danger"
+                      type="button"
+                      data-delete-wallet
+                      aria-label="Xóa Ví cá nhân"
+                    >
+                      <img
+                        class="ui-icon"
+                        src="../assets/Icon/Lucide/Actions/trash-2.svg"
+                        alt=""
+                      >
+                    </button>
+                  </div>
+                </article>
+
+                <article
+                  class="settings-item-row"
+                  data-wallet-row
+                  data-name="Ngân hàng"
+                  data-balance="16480000"
+                  data-icon="landmark"
+                >
+                  <span class="settings-item-icon">
+                    <img
+                      class="ui-icon"
+                      src="../assets/Icon/Lucide/Wallet/landmark.svg"
+                      alt=""
+                    >
+                  </span>
+                  <div class="settings-item-copy">
+                    <strong>Ngân hàng</strong>
+                    <span>16.480.000 VND</span>
+                  </div>
+                  <div class="settings-item-actions">
+                    <button
+                      class="settings-item-action"
+                      type="button"
+                      data-edit-wallet
+                      aria-label="Sửa Ngân hàng"
+                    >
+                      <img
+                        class="ui-icon"
+                        src="../assets/Icon/Lucide/Actions/pencil.svg"
+                        alt=""
+                      >
+                    </button>
+                    <button
+                      class="settings-item-action is-danger"
+                      type="button"
+                      data-delete-wallet
+                      aria-label="Xóa Ngân hàng"
+                    >
+                      <img
+                        class="ui-icon"
+                        src="../assets/Icon/Lucide/Actions/trash-2.svg"
+                        alt=""
+                      >
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- 3. QUẢN LÝ DANH MỤC -->
+            <section
+              class="surface-card settings-panel"
+              id="panel-categories"
+              role="tabpanel"
+              aria-labelledby="tab-categories"
+              data-settings-panel="categories"
+              hidden
+            >
+              <div class="settings-panel__header">
+                <h2 class="settings-panel__title">Quản lý danh mục</h2>
+
+                <button
+                  class="settings-btn-primary"
+                  type="button"
+                  id="btn-add-category"
+                >
+                  <img class="ui-icon" src="../assets/Icon/Lucide/Actions/plus.svg" alt="">
+                  <span>Thêm danh mục</span>
+                </button>
+              </div>
+
+              <div class="settings-category-grid">
+                <!-- MOBILE: BỔ SUNG — radio và tab danh mục, CSS thuần -->
+                <input class="moni-category-radio" type="radio" name="moni-category"
+                       id="moni-category-expense" aria-label="Chi tiêu" aria-controls="expense-category-list" checked>
+                <input class="moni-category-radio" type="radio" name="moni-category"
+                       id="moni-category-income" aria-label="Thu nhập" aria-controls="income-category-list">
+                <div class="moni-mobile-category-tabs">
+                  <label for="moni-category-expense">Chi tiêu</label>
+                  <label for="moni-category-income">Thu nhập</label>
+                </div>
+                <!-- MOBILE: KẾT THÚC phần tab -->
+                <div class="moni-category-expense-group">
+                  <h3 class="settings-category-group__title">Chi tiêu</h3>
+
+                  <div class="settings-item-list" id="expense-category-list">
+                    <article
+                      class="settings-item-row"
+                      data-category-row
+                      data-name="Ăn uống"
+                      data-type="expense"
+                      data-icon="food"
+                    >
+                      <span class="settings-item-icon">
+                        <img
+                          class="ui-icon"
+                          src="../assets/Icon/Lucide/Category/Outline.svg"
+                          alt=""
+                        >
+                      </span>
+                      <div class="settings-item-copy">
+                        <strong>Ăn uống</strong>
+                        <span>Chi tiêu</span>
+                      </div>
+                      <div class="settings-item-actions">
+                        <button
+                          class="settings-item-action"
+                          type="button"
+                          data-edit-category
+                          aria-label="Sửa danh mục Ăn uống"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/pencil.svg"
+                            alt=""
+                          >
+                        </button>
+                        <button
+                          class="settings-item-action is-danger"
+                          type="button"
+                          data-delete-category
+                          aria-label="Xóa danh mục Ăn uống"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/trash-2.svg"
+                            alt=""
+                          >
+                        </button>
+                      </div>
+                    </article>
+
+                    <article
+                      class="settings-item-row"
+                      data-category-row
+                      data-name="Di chuyển"
+                      data-type="expense"
+                      data-icon="car"
+                    >
+                      <span class="settings-item-icon">
+                        <img
+                          class="ui-icon"
+                          src="../assets/Icon/Lucide/Category/car.svg"
+                          alt=""
+                        >
+                      </span>
+                      <div class="settings-item-copy">
+                        <strong>Di chuyển</strong>
+                        <span>Chi tiêu</span>
+                      </div>
+                      <div class="settings-item-actions">
+                        <button
+                          class="settings-item-action"
+                          type="button"
+                          data-edit-category
+                          aria-label="Sửa danh mục Di chuyển"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/pencil.svg"
+                            alt=""
+                          >
+                        </button>
+                        <button
+                          class="settings-item-action is-danger"
+                          type="button"
+                          data-delete-category
+                          aria-label="Xóa danh mục Di chuyển"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/trash-2.svg"
+                            alt=""
+                          >
+                        </button>
+                      </div>
+                    </article>
+
+                    <article
+                      class="settings-item-row"
+                      data-category-row
+                      data-name="Nhà ở"
+                      data-type="expense"
+                      data-icon="house"
+                    >
+                      <span class="settings-item-icon">
+                        <img
+                          class="ui-icon"
+                          src="../assets/Icon/Lucide/Category/house.svg"
+                          alt=""
+                        >
+                      </span>
+                      <div class="settings-item-copy">
+                        <strong>Nhà ở</strong>
+                        <span>Chi tiêu</span>
+                      </div>
+                      <div class="settings-item-actions">
+                        <button
+                          class="settings-item-action"
+                          type="button"
+                          data-edit-category
+                          aria-label="Sửa danh mục Nhà ở"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/pencil.svg"
+                            alt=""
+                          >
+                        </button>
+                        <button
+                          class="settings-item-action is-danger"
+                          type="button"
+                          data-delete-category
+                          aria-label="Xóa danh mục Nhà ở"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/trash-2.svg"
+                            alt=""
+                          >
+                        </button>
+                      </div>
+                    </article>
+
+                    <article
+                      class="settings-item-row"
+                      data-category-row
+                      data-name="Giáo dục"
+                      data-type="expense"
+                      data-icon="education"
+                    >
+                      <span class="settings-item-icon">
+                        <img
+                          class="ui-icon"
+                          src="../assets/Icon/Lucide/Category/graduation-cap.svg"
+                          alt=""
+                        >
+                      </span>
+                      <div class="settings-item-copy">
+                        <strong>Giáo dục</strong>
+                        <span>Chi tiêu</span>
+                      </div>
+                      <div class="settings-item-actions">
+                        <button
+                          class="settings-item-action"
+                          type="button"
+                          data-edit-category
+                          aria-label="Sửa danh mục Giáo dục"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/pencil.svg"
+                            alt=""
+                          >
+                        </button>
+                        <button
+                          class="settings-item-action is-danger"
+                          type="button"
+                          data-delete-category
+                          aria-label="Xóa danh mục Giáo dục"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/trash-2.svg"
+                            alt=""
+                          >
+                        </button>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="moni-category-income-group">
+                  <h3 class="settings-category-group__title">Thu nhập</h3>
+
+                  <div class="settings-item-list" id="income-category-list">
+                    <article
+                      class="settings-item-row"
+                      data-category-row
+                      data-name="Lương"
+                      data-type="income"
+                      data-icon="banknote"
+                    >
+                      <span class="settings-item-icon">
+                        <img
+                          class="ui-icon"
+                          src="../assets/Icon/Lucide/Finance/banknote.svg"
+                          alt=""
+                        >
+                      </span>
+                      <div class="settings-item-copy">
+                        <strong>Lương</strong>
+                        <span>Thu nhập</span>
+                      </div>
+                      <div class="settings-item-actions">
+                        <button
+                          class="settings-item-action"
+                          type="button"
+                          data-edit-category
+                          aria-label="Sửa danh mục Lương"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/pencil.svg"
+                            alt=""
+                          >
+                        </button>
+                        <button
+                          class="settings-item-action is-danger"
+                          type="button"
+                          data-delete-category
+                          aria-label="Xóa danh mục Lương"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/trash-2.svg"
+                            alt=""
+                          >
+                        </button>
+                      </div>
+                    </article>
+
+                    <article
+                      class="settings-item-row"
+                      data-category-row
+                      data-name="Thưởng"
+                      data-type="income"
+                      data-icon="coins"
+                    >
+                      <span class="settings-item-icon">
+                        <img
+                          class="ui-icon"
+                          src="../assets/Icon/Lucide/Finance/coins.svg"
+                          alt=""
+                        >
+                      </span>
+                      <div class="settings-item-copy">
+                        <strong>Thưởng</strong>
+                        <span>Thu nhập</span>
+                      </div>
+                      <div class="settings-item-actions">
+                        <button
+                          class="settings-item-action"
+                          type="button"
+                          data-edit-category
+                          aria-label="Sửa danh mục Thưởng"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/pencil.svg"
+                            alt=""
+                          >
+                        </button>
+                        <button
+                          class="settings-item-action is-danger"
+                          type="button"
+                          data-delete-category
+                          aria-label="Xóa danh mục Thưởng"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/trash-2.svg"
+                            alt=""
+                          >
+                        </button>
+                      </div>
+                    </article>
+
+                    <article
+                      class="settings-item-row"
+                      data-category-row
+                      data-name="Lãi tiết kiệm"
+                      data-type="income"
+                      data-icon="piggy-bank"
+                    >
+                      <span class="settings-item-icon">
+                        <img
+                          class="ui-icon"
+                          src="../assets/Icon/Lucide/Finance/piggy-bank.svg"
+                          alt=""
+                        >
+                      </span>
+                      <div class="settings-item-copy">
+                        <strong>Lãi tiết kiệm</strong>
+                        <span>Thu nhập</span>
+                      </div>
+                      <div class="settings-item-actions">
+                        <button
+                          class="settings-item-action"
+                          type="button"
+                          data-edit-category
+                          aria-label="Sửa danh mục Lãi tiết kiệm"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/pencil.svg"
+                            alt=""
+                          >
+                        </button>
+                        <button
+                          class="settings-item-action is-danger"
+                          type="button"
+                          data-delete-category
+                          aria-label="Xóa danh mục Lãi tiết kiệm"
+                        >
+                          <img
+                            class="ui-icon"
+                            src="../assets/Icon/Lucide/Actions/trash-2.svg"
+                            alt=""
+                          >
+                        </button>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4. TÙY CHỈNH HỆ THỐNG -->
+            <section
+              class="surface-card settings-panel"
+              id="panel-system"
+              role="tabpanel"
+              aria-labelledby="tab-system"
+              data-settings-panel="system"
+              hidden
+            >
+              <h2 class="settings-panel__title">Tùy chỉnh hệ thống</h2>
+
+              <button
+                class="settings-system-toggle"
+                type="button"
+                data-theme-toggle
+                aria-pressed="false"
+                aria-label="Chuyển chế độ giao diện"
+              >
+                <span class="theme-switch" aria-hidden="true"></span>
+                <span data-theme-label>Chế độ sáng</span>
+              </button>
+
+              <div class="settings-select-grid">
+                <div class="settings-field">
+                  <label for="system-currency">Đơn vị tiền tệ</label>
+                  <div class="settings-select-wrap">
+                    <select id="system-currency">
+                      <option value="VND" selected>VND</option>
+                      <option value="USD">USD</option>
+                      <option value="EUR">EUR</option>
+                    </select>
+                    <img
+                      class="ui-icon"
+                      src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-down.svg"
+                      alt=""
+                    >
+                  </div>
+                </div>
+
+                <div class="settings-field">
+                  <label for="system-language">Ngôn ngữ</label>
+                  <div class="settings-select-wrap">
+                    <select id="system-language">
+                      <option value="vi" selected>Tiếng Việt</option>
+                      <option value="en">English</option>
+                    </select>
+                    <img
+                      class="ui-icon"
+                      src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-down.svg"
+                      alt=""
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <button
+                class="settings-btn-danger"
+                type="button"
+                data-open-popup="popup-logout"
+              >
+                Đăng xuất
+              </button>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FOOTER CHUNG ==================== -->
+      <footer class="page-footer">
+        <div class="settings-footer-brand">
+          <strong class="footer-brand">MONI</strong>
+          <span>© 2026 MONI</span>
+        </div>
+
+        <nav aria-label="Liên kết cuối trang">
+          <a href="#">Trợ giúp</a>
+          <a href="#">Chính sách bảo mật</a>
+          <a href="#">Điều khoản sử dụng</a>
+        </nav>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ==================== POPUP THÊM VÍ ==================== -->
+  <dialog class="moni-popup settings-popup" id="popup-add-wallet" aria-labelledby="add-wallet-title">
+    <form class="moni-popup__content" id="form-add-wallet">
+      <div class="moni-popup__header">
+        <h2 id="add-wallet-title">Thêm ví</h2>
+        <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+        </button>
+      </div>
+
+      <div class="moni-popup__body">
+        <label class="settings-popup__field" for="add-wallet-name">
+          <span>Tên ví</span>
+          <input id="add-wallet-name" type="text" placeholder="Ví dự phòng" required>
+        </label>
+
+        <div class="settings-popup__balance">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/wallet.svg" alt="">
+          <span id="add-wallet-balance">Số dư · 0 VND</span>
+        </div>
+      </div>
+
+      <div class="moni-popup__footer">
+        <button class="settings-popup__text-btn" type="button" data-close-popup>Hủy</button>
+        <button class="settings-popup__lime-btn" type="submit">Tạo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== POPUP SỬA VÍ ==================== -->
+  <dialog class="moni-popup settings-popup" id="popup-edit-wallet" aria-labelledby="edit-wallet-title">
+    <form class="moni-popup__content" id="form-edit-wallet">
+      <div class="moni-popup__header">
+        <h2 id="edit-wallet-title">Sửa ví</h2>
+        <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+        </button>
+      </div>
+
+      <div class="moni-popup__body">
+        <label class="settings-popup__field" for="edit-wallet-name">
+          <span>Tên ví</span>
+          <input id="edit-wallet-name" type="text" placeholder="Nhập tên ví" required>
+        </label>
+
+        <div class="settings-popup__balance">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/wallet.svg" alt="">
+          <span id="edit-wallet-balance">Số dư · 0 VND</span>
+        </div>
+      </div>
+
+      <div class="moni-popup__footer">
+        <button class="settings-popup__text-btn" type="button" data-close-popup>Hủy</button>
+        <button class="settings-popup__lime-btn" type="submit">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== POPUP XÓA VÍ? ==================== -->
+  <dialog class="moni-popup settings-popup" id="popup-delete-wallet" aria-labelledby="delete-wallet-title">
+    <div class="moni-popup__content">
+      <div class="moni-popup__header">
+        <h2 id="delete-wallet-title">Xóa ví?</h2>
+        <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+        </button>
+      </div>
+
+      <div class="moni-popup__body">
+        <p class="settings-popup__item-name" id="delete-wallet-name">Ví dự phòng</p>
+        <p class="settings-modal-note">Mục này sẽ được gỡ khỏi danh sách. Bạn có chắc muốn xóa không?</p>
+      </div>
+
+      <div class="moni-popup__footer">
+        <button class="settings-popup__text-btn" type="button" data-close-popup>Hủy</button>
+        <button class="settings-popup__danger-outline" type="button" id="btn-confirm-delete-wallet">Xóa</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== POPUP CHƯA THỂ XÓA VÍ ==================== -->
+  <dialog class="moni-popup settings-popup" id="popup-cannot-delete-wallet" aria-labelledby="cannot-delete-wallet-title">
+    <div class="moni-popup__content">
+      <div class="moni-popup__header">
+        <h2 id="cannot-delete-wallet-title">Chưa thể xóa ví</h2>
+        <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+        </button>
+      </div>
+
+      <div class="moni-popup__body">
+        <p class="settings-modal-note">Ví này vẫn còn tiền. Chỉ có thể xóa ví có số dư bằng 0 và chưa phát sinh giao dịch.</p>
+      </div>
+
+      <div class="moni-popup__footer">
+        <button class="settings-popup__text-btn" type="button" data-close-popup>Đóng</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== POPUP THÊM DANH MỤC ==================== -->
+  <dialog class="moni-popup settings-popup" id="popup-add-category" aria-labelledby="add-category-title">
+    <form class="moni-popup__content" id="form-add-category">
+      <div class="moni-popup__header">
+        <h2 id="add-category-title">Thêm danh mục</h2>
+        <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+        </button>
+      </div>
+
+      <div class="moni-popup__body">
+        <div class="settings-popup__field">
+          <span>Loại danh mục</span>
+          <div class="settings-type-toggle" role="group" aria-label="Loại danh mục">
+            <button class="settings-type-btn is-active" type="button" data-category-type="expense" aria-pressed="true">Chi tiêu</button>
+            <button class="settings-type-btn" type="button" data-category-type="income" aria-pressed="false">Thu nhập</button>
+          </div>
+        </div>
+
+        <label class="settings-popup__field" for="add-category-name">
+          <span>Tên danh mục</span>
+          <input id="add-category-name" type="text" placeholder="Mua sắm" required>
+        </label>
+
+        <div class="settings-popup__field">
+          <span>Biểu tượng</span>
+          <div class="settings-icon-grid" id="category-icon-grid" role="group" aria-label="Chọn biểu tượng">
+            <button class="settings-icon-option is-active" type="button" data-icon-src="../assets/Icon/Lucide/Category/shopping-bag.svg" aria-label="Mua sắm">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Category/shopping-bag.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Category/heart-pulse.svg" aria-label="Sức khỏe">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Category/heart-pulse.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Category/house.svg" aria-label="Nhà ở">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Category/house.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Category/car.svg" aria-label="Di chuyển">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Category/car.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Finance/banknote.svg" aria-label="Tiền mặt">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Finance/banknote.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Finance/coins.svg" aria-label="Thưởng">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Finance/coins.svg" alt="">
+            </button>
+
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Category/Outline.svg" aria-label="Ăn uống">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Category/Outline.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Category/graduation-cap.svg" aria-label="Giáo dục">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Category/graduation-cap.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Communication/Outline.svg" aria-label="Điện thoại">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Communication/Outline.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Communication/headset.svg" aria-label="Hỗ trợ">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Communication/headset.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/User%20%26%20Settings/Outline.svg" aria-label="Nhóm">
+              <img class="ui-icon" src="../assets/Icon/Lucide/User%20%26%20Settings/Outline.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Finance/piggy-bank.svg" aria-label="Tiết kiệm">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Finance/piggy-bank.svg" alt="">
+            </button>
+
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Wallet/wallet.svg" aria-label="Ví">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/wallet.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Wallet/credit-card.svg" aria-label="Thẻ">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/credit-card.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Wallet/landmark.svg" aria-label="Ngân hàng">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/landmark.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Finance/trending%20-%20up.svg" aria-label="Đầu tư">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Finance/trending%20-%20up.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Transaction/receipt-text.svg" aria-label="Hóa đơn">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Transaction/receipt-text.svg" alt="">
+            </button>
+            <button class="settings-icon-option" type="button" data-icon-src="../assets/Icon/Lucide/Wallet/hand-coins.svg" aria-label="Thu nhập khác">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/hand-coins.svg" alt="">
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="moni-popup__footer">
+        <button class="settings-popup__text-btn" type="button" data-close-popup>Hủy</button>
+        <button class="settings-popup__lime-btn" type="submit">Tạo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== POPUP SỬA DANH MỤC ==================== -->
+  <dialog class="moni-popup settings-popup" id="popup-edit-category" aria-labelledby="edit-category-title">
+    <form class="moni-popup__content" id="form-edit-category">
+      <div class="moni-popup__header">
+        <h2 id="edit-category-title">Sửa danh mục</h2>
+        <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+        </button>
+      </div>
+
+      <div class="moni-popup__body">
+        <label class="settings-popup__field" for="edit-category-name">
+          <span>Tên danh mục</span>
+          <input id="edit-category-name" type="text" placeholder="Nhập tên danh mục" required>
+        </label>
+
+        <div class="settings-popup__balance">
+          <img class="ui-icon" id="edit-category-icon" src="../assets/Icon/Lucide/Category/shopping-bag.svg" alt="">
+          <span id="edit-category-group">Nhóm chi tiêu</span>
+        </div>
+      </div>
+
+      <div class="moni-popup__footer">
+        <button class="settings-popup__text-btn" type="button" data-close-popup>Hủy</button>
+        <button class="settings-popup__lime-btn" type="submit">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== POPUP XÓA DANH MỤC? ==================== -->
+  <dialog class="moni-popup settings-popup" id="popup-delete-category" aria-labelledby="delete-category-title">
+    <div class="moni-popup__content">
+      <div class="moni-popup__header">
+        <h2 id="delete-category-title">Xóa danh mục?</h2>
+        <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+        </button>
+      </div>
+
+      <div class="moni-popup__body">
+        <p class="settings-popup__item-name" id="delete-category-name">Mua sắm</p>
+        <p class="settings-modal-note">Mục này sẽ được gỡ khỏi danh sách. Bạn có chắc muốn xóa không?</p>
+      </div>
+
+      <div class="moni-popup__footer">
+        <button class="settings-popup__text-btn" type="button" data-close-popup>Hủy</button>
+        <button class="settings-popup__danger-outline" type="button" id="btn-confirm-delete-category">Xóa</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== POPUP CHỈNH SỬA HỒ SƠ ==================== -->
+  <dialog class="moni-popup settings-popup" id="popup-edit-profile" aria-labelledby="edit-profile-title">
+    <form class="moni-popup__content" id="form-edit-profile">
+      <div class="moni-popup__header">
+        <h2 id="edit-profile-title">Chỉnh sửa hồ sơ</h2>
+        <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+        </button>
+      </div>
+
+      <div class="moni-popup__body">
+        <label class="settings-popup__field" for="edit-profile-name">
+          <span>Họ và tên</span>
+          <input id="edit-profile-name" type="text" value="Minh An" placeholder="Nhập họ và tên" required>
+        </label>
+
+        <div class="settings-popup__meta-row">
+          <span>Email</span>
+          <strong id="edit-profile-email">an@example.com</strong>
+        </div>
+      </div>
+
+      <div class="moni-popup__footer">
+        <button class="settings-popup__text-btn" type="button" data-close-popup>Hủy</button>
+        <button class="settings-popup__lime-btn" type="submit">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== POPUP ĐÃ CẬP NHẬT HỒ SƠ ==================== -->
+  <dialog class="moni-popup settings-popup" id="popup-profile-updated" aria-labelledby="profile-updated-title">
+    <div class="moni-popup__content">
+      <div class="moni-popup__header">
+        <h2 id="profile-updated-title">Đã cập nhật hồ sơ</h2>
+        <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+        </button>
+      </div>
+
+      <div class="moni-popup__body">
+        <div class="settings-popup__meta-list">
+          <div class="settings-popup__meta-row">
+            <span>Họ và tên</span>
+            <strong id="updated-profile-name">Minh An</strong>
+          </div>
+          <div class="settings-popup__meta-row">
+            <span>Email</span>
+            <strong id="updated-profile-email">an@example.com</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="moni-popup__footer">
+        <button class="settings-popup__lime-btn" type="button" data-close-popup>Đóng</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== POPUP XÁC NHẬN ĐĂNG XUẤT ==================== -->
+  <dialog class="moni-popup settings-popup" id="popup-logout" aria-labelledby="logout-title">
+    <div class="moni-popup__content">
+      <div class="moni-popup__header">
+        <h2 id="logout-title">Đăng xuất?</h2>
+        <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+        </button>
+      </div>
+
+      <div class="moni-popup__body">
+        <p class="settings-modal-note">Bạn sẽ cần đăng nhập lại để xem thông tin tài chính.</p>
+      </div>
+
+      <div class="moni-popup__footer">
+        <button class="settings-popup__text-btn" type="button" data-close-popup>Hủy</button>
+        <a class="settings-popup__danger-outline" id="btn-confirm-logout" href="login.html">Đăng xuất</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== POPUP CHUNG: THÊM GIAO DỊCH ==================== -->
+  <dialog class="moni-popup tx-type-popup" id="popup-add-transaction" aria-labelledby="tx-type-title">
+    <div class="moni-popup__header">
+      <h2 id="tx-type-title">Thêm giao dịch</h2>
+      <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+      </button>
+    </div>
+
+    <div class="moni-popup__body">
+      <p class="tx-type-popup__desc">Chọn loại giao dịch để tiếp tục.</p>
+
+      <div class="tx-type-popup__list">
+        <a class="tx-type-option" data-loai="expense" href="transactions.html?type=expense">Chi tiêu</a>
+        <a class="tx-type-option" data-loai="income" href="transactions.html?type=income">Thu nhập</a>
+        <a class="tx-type-option" data-loai="transfer" href="transactions.html?type=transfer">Chuyển tiền giữa ví</a>
+      </div>
+    </div>
+
+    <div class="moni-popup__footer">
+      <button class="moni-popup__button moni-popup__button--primary" type="button" data-close-popup>Đóng</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== POPUP CHUNG: MENU TÀI KHOẢN ==================== -->
+  <dialog class="moni-popup account-popup" id="popup-account-menu" aria-label="Menu tài khoản">
+    <div class="account-popup__profile">
+      <span class="avatar" aria-hidden="true" data-user-initials>AN</span>
+      <strong data-user-name>Minh An</strong>
+    </div>
+
+    <nav class="account-popup__nav">
+      <a class="account-popup__item" href="#profile" data-tab-jump="profile" data-close-popup>
+        <img class="ui-icon" src="../assets/Icon/Lucide/User%20%26%20Settings/user.svg" alt="">
+        <span>Hồ sơ cá nhân</span>
+      </a>
+      <a class="account-popup__item" href="#wallets" data-tab-jump="wallets" data-close-popup>
+        <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/wallet.svg" alt="">
+        <span>Quản lý ví</span>
+      </a>
+      <a class="account-popup__item" href="#system" data-tab-jump="system" data-close-popup>
+        <img class="ui-icon" src="../assets/Icon/Lucide/Navigation/setting.svg" alt="">
+        <span>Cài đặt</span>
+      </a>
+      <button class="account-popup__item" type="button" data-close-popup data-open-popup="popup-logout">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Arrows%20%26%20Direction/arrow-right.svg" alt="">
+        <span>Đăng xuất</span>
+      </button>
+    </nav>
+  </dialog>
+
+  <!-- ==================== POPUP CHUNG: THÔNG BÁO ==================== -->
+  <dialog class="moni-popup notif-popup" id="popup-notifications" aria-labelledby="notif-title">
+    <div class="moni-popup__header">
+      <h2 id="notif-title">Thông báo</h2>
+      <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+      </button>
+    </div>
+
+    <div class="moni-popup__body">
+      <ul class="notif-list">
+        <li class="notif-item is-unread">
+          <span class="notif-item__icon">
+            <img class="ui-icon" src="../assets/Icon/Lucide/Status/triangle-alert.svg" alt="">
+          </span>
+          <div class="notif-item__copy">
+            <strong>Nhà ở vượt hạn mức</strong>
+            <small>Vượt 200.000 VND trong tháng 12</small>
+          </div>
+        </li>
+
+        <li class="notif-item is-unread">
+          <span class="notif-item__icon">
+            <img class="ui-icon" src="../assets/Icon/Lucide/Navigation/target.svg" alt="">
+          </span>
+          <div class="notif-item__copy">
+            <strong>Quỹ dự phòng</strong>
+            <small>Đã đạt mục tiêu tiết kiệm</small>
+          </div>
+        </li>
+
+        <li class="notif-item is-unread">
+          <span class="notif-item__icon">
+            <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/wallet.svg" alt="">
+          </span>
+          <div class="notif-item__copy">
+            <strong>Đã nhận lương tháng 12</strong>
+            <small>+8.200.000 VND vào ví Ngân hàng</small>
+          </div>
+        </li>
+      </ul>
+
+      <button class="notif-mark-read" type="button" id="btn-mark-all-read">
+        Đánh dấu tất cả đã đọc
+      </button>
+    </div>
+  </dialog>
+
+  <div class="moni-toast" id="settings-toast" role="status" aria-live="polite" hidden></div>
+
+
+  <!-- Mẫu dòng ví chỉ hiện khi người dùng bấm Tạo. -->
+  <template id="mau-wallet">
+    <article class="settings-item-row" data-wallet-row data-balance="0" data-icon="wallet">
+      <span class="settings-item-icon">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/wallet.svg" alt="">
+      </span>
+      <div class="settings-item-copy">
+        <strong></strong>
+        <span></span>
+      </div>
+      <div class="settings-item-actions">
+        <button class="settings-item-action" type="button" data-edit-wallet aria-label="Sửa ví">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Actions/pencil.svg" alt="">
+        </button>
+        <button class="settings-item-action is-danger" type="button" data-delete-wallet aria-label="Xóa ví">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Actions/trash-2.svg" alt="">
+        </button>
+      </div>
+    </article>
+  </template>
+
+  <!-- Mẫu dòng danh mục chỉ hiện khi người dùng bấm Tạo. -->
+  <template id="mau-category">
+    <article class="settings-item-row" data-category-row>
+      <span class="settings-item-icon">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/wallet.svg" alt="">
+      </span>
+      <div class="settings-item-copy">
+        <strong></strong>
+        <span></span>
+      </div>
+      <div class="settings-item-actions">
+        <button class="settings-item-action" type="button" data-edit-category aria-label="Sửa danh mục">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Actions/pencil.svg" alt="">
+        </button>
+        <button class="settings-item-action is-danger" type="button" data-delete-category aria-label="Xóa danh mục">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Actions/trash-2.svg" alt="">
+        </button>
+      </div>
+    </article>
+  </template>
+  <script src="../js/popup.js"></script>
+  <script src="../js/settings.js"></script>
+  <!-- Thêm khoản chi: chỉ hiển thị một bước tại một thời điểm. -->
+  <dialog class="ledger them-giao-dich" id="them-expense" aria-label="Thêm khoản chi">
+      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
+      <form class="nhap">
+        <header>
+          <h2>Thêm khoản chi</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <section>
+          <label>Số tiền
+            <span class="ledger-money">
+              <input name="amount" inputmode="numeric" pattern="[1-9][0-9]*([.][0-9]{3})*" title="Nhập số tiền dương, ví dụ 45000 hoặc 45.000" value="45.000" maxlength="16" required>
+              <span>VND</span>
+            </span>
+          </label>
+          <label>Ví chi
+            <select name="wallet">
+              <option>Ví cá nhân</option>
+              <option>Ngân hàng</option>
+            </select>
+          </label>
+          <label>Danh mục chi tiêu
+            <select name="category">
+              <option>Ăn uống</option>
+              <option>Di chuyển</option>
+              <option>Nhà ở</option>
+              <option>Giáo dục</option>
+              <option>Mua sắm</option>
+            </select>
+          </label>
+          <label>Tên giao dịch
+            <input name="note" maxlength="100" value="Cà phê sáng" required>
+          </label>
+          <label>Ngày giao dịch
+            <input name="date" type="date" value="2026-12-20" required>
+          </label>
+        </section>
+        <footer>
+          <button type="button" class="dong">Hủy</button>
+          <button type="submit">Tiếp tục</button>
+        </footer>
+      </form>
+
+      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
+      <div class="xac-nhan" hidden>
+        <header>
+          <h2>Xác nhận khoản chi</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="ledger-review">
+          <div><span>Số tiền</span><strong class="so-tien"></strong></div>
+          <div><span>Ví chi</span><strong class="vi"></strong></div>
+          <div><span>Danh mục chi tiêu</span><strong class="phan-loai"></strong></div>
+          <div><span>Ngày</span><strong class="ngay"></strong></div>
+          <div><span>Tên giao dịch</span><strong class="ghi-chu"></strong></div>
+          <p>Khoản chi sẽ được trừ từ ví đã chọn.</p>
+        </div>
+        <footer>
+          <button type="button" class="sua">Sửa</button>
+          <button type="button" class="luu">Lưu giao dịch</button>
+        </footer>
+      </div>
+
+      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
+      <div class="ket-qua" hidden>
+        <header>
+          <h2>Đã ghi nhận khoản chi</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="ledger-review">
+          <p>Thao tác minh họa đã hoàn tất. Số dư và lịch sử mẫu được giữ nguyên.</p>
+        </div>
+        <footer><button type="button" class="dong">Đóng</button></footer>
+      </div>
+  </dialog>
+
+  <!-- Thêm thu nhập: chỉ hiển thị một bước tại một thời điểm. -->
+  <dialog class="ledger them-giao-dich" id="them-income" aria-label="Thêm thu nhập">
+      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
+      <form class="nhap">
+        <header>
+          <h2>Thêm thu nhập</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <section>
+          <label>Số tiền
+            <span class="ledger-money">
+              <input name="amount" inputmode="numeric" pattern="[1-9][0-9]*([.][0-9]{3})*" title="Nhập số tiền dương, ví dụ 45000 hoặc 45.000" value="2.500.000" maxlength="16" required>
+              <span>VND</span>
+            </span>
+          </label>
+          <label>Ví nhận
+            <select name="wallet">
+              <option>Ngân hàng</option>
+              <option>Ví cá nhân</option>
+            </select>
+          </label>
+          <label>Danh mục thu nhập
+            <select name="category">
+              <option>Thưởng</option>
+              <option>Lương</option>
+              <option>Lãi tiết kiệm</option>
+            </select>
+          </label>
+          <label>Ghi chú
+            <input name="note" maxlength="100" value="Thưởng dự án">
+          </label>
+          <label>Ngày giao dịch
+            <input name="date" type="date" value="2026-12-20" required>
+          </label>
+        </section>
+        <footer>
+          <button type="button" class="dong">Hủy</button>
+          <button type="submit">Tiếp tục</button>
+        </footer>
+      </form>
+
+      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
+      <div class="xac-nhan" hidden>
+        <header>
+          <h2>Xác nhận thu nhập</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="ledger-review">
+          <div><span>Số tiền</span><strong class="so-tien"></strong></div>
+          <div><span>Ví nhận</span><strong class="vi"></strong></div>
+          <div><span>Danh mục thu nhập</span><strong class="phan-loai"></strong></div>
+          <div><span>Ngày</span><strong class="ngay"></strong></div>
+          <div><span>Ghi chú</span><strong class="ghi-chu"></strong></div>
+          <p>Khoản thu sẽ được cộng vào ví nhận.</p>
+        </div>
+        <footer>
+          <button type="button" class="sua">Sửa</button>
+          <button type="button" class="luu">Xác nhận</button>
+        </footer>
+      </div>
+
+      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
+      <div class="ket-qua" hidden>
+        <header>
+          <h2>Đã ghi nhận thu nhập</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="ledger-review">
+          <p>Thao tác minh họa đã hoàn tất. Số dư và lịch sử mẫu được giữ nguyên.</p>
+        </div>
+        <footer><button type="button" class="dong">Đóng</button></footer>
+      </div>
+  </dialog>
+
+  <!-- Chuyển tiền: chỉ hiển thị một bước tại một thời điểm. -->
+  <dialog class="ledger them-giao-dich" id="them-transfer" aria-label="Chuyển tiền">
+      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
+      <form class="nhap">
+        <header>
+          <h2>Chuyển tiền</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <section>
+          <label>Số tiền
+            <span class="ledger-money">
+              <input name="amount" inputmode="numeric" pattern="[1-9][0-9]*([.][0-9]{3})*" title="Nhập số tiền dương, ví dụ 45000 hoặc 45.000" value="500.000" maxlength="16" required>
+              <span>VND</span>
+            </span>
+          </label>
+          <label>Ví chuyển
+            <select name="wallet">
+              <option>Ví cá nhân</option>
+              <option>Ngân hàng</option>
+            </select>
+          </label>
+          <label>Ví nhận
+            <select name="category">
+              <option>Ngân hàng</option>
+              <option>Ví cá nhân</option>
+            </select>
+          </label>
+          <label>Ghi chú
+            <input name="note" maxlength="100" value="Chuyển sang ngân hàng">
+          </label>
+          <label>Ngày giao dịch
+            <input name="date" type="date" value="2026-12-20" required>
+          </label>
+        </section>
+        <footer>
+          <button type="button" class="dong">Hủy</button>
+          <button type="submit">Tiếp tục</button>
+        </footer>
+      </form>
+
+      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
+      <div class="xac-nhan" hidden>
+        <header>
+          <h2>Xác nhận chuyển tiền</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="ledger-review">
+          <div><span>Số tiền</span><strong class="so-tien"></strong></div>
+          <div><span>Ví chuyển</span><strong class="vi"></strong></div>
+          <div><span>Ví nhận</span><strong class="phan-loai"></strong></div>
+          <div><span>Ngày</span><strong class="ngay"></strong></div>
+          <div><span>Ghi chú</span><strong class="ghi-chu"></strong></div>
+          <p>Chuyển giữa hai ví không làm thay đổi tổng số dư.</p>
+        </div>
+        <footer>
+          <button type="button" class="sua">Sửa</button>
+          <button type="button" class="luu">Xác nhận</button>
+        </footer>
+      </div>
+
+      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
+      <div class="ket-qua" hidden>
+        <header>
+          <h2>Đã chuyển tiền</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="ledger-review">
+          <p>Thao tác minh họa đã hoàn tất. Số dư và lịch sử mẫu được giữ nguyên.</p>
+        </div>
+        <footer><button type="button" class="dong">Đóng</button></footer>
+      </div>
+  </dialog>
+
+  <script src="../js/ledger.js"></script>
+</body>
+</html>

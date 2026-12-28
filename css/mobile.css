@@ -1,0 +1,540 @@
+/* MOBILE: BỔ SUNG — ẩn các phần tử mới trên Desktop */
+.moni-mobile-header, .moni-mobile-toggle, .moni-mobile-only,
+.moni-mobile-wallet-link, .moni-category-radio, .moni-mobile-category-tabs {
+  display: none;
+}
+
+/* MOBILE: CHỈNH SỬA — giao diện chỉ từ 760px trở xuống */
+@media (max-width: 760px) {
+  .app-shell { --mobile-gutter: 16px; display: block; min-width: 0; }
+
+  /* MOBILE: BỔ SUNG — header, hamburger CSS thuần */
+  .moni-mobile-header {
+    display: flex; align-items: center; gap: 8px;
+    min-height: 60px; padding: 10px var(--mobile-gutter);
+    background: var(--surface); color: var(--ink);
+  }
+  .moni-mobile-brand {
+    display: block; width: clamp(84px, 28vw, 110px); height: 32px;
+    flex: 0 0 auto;
+    background: url("../assets/01%20-%20logo/Primary.svg") left center / contain no-repeat;
+  }
+  .moni-mobile-bell, .moni-mobile-hamburger {
+    position: relative; display: grid; place-items: center;
+    width: 32px; height: 36px; flex: 0 0 32px;
+    padding: 0; border: 0; border-radius: 9px;
+    background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .moni-mobile-bell img { width: 21px; height: 21px; }
+  .moni-mobile-bell::after {
+    content: ""; position: absolute; top: 4px; right: 4px;
+    width: 8px; height: 8px; border-radius: 50%; background: var(--red);
+  }
+  .moni-mobile-add {
+    display: flex; flex: 0 1 auto; min-width: 0;
+    min-height: 36px; align-items: center; justify-content: center;
+    gap: 5px; padding: 0 12px; border-radius: 999px;
+    background: var(--lime); color: var(--ink); font-size: 14px;
+    font-weight: 550; white-space: nowrap;
+  }
+  .moni-mobile-add img { width: 19px; height: 19px; flex: 0 0 auto; }
+  .moni-mobile-hamburger span {
+    width: 18px; height: 2px; border-radius: 1px;
+    background: currentColor; box-shadow: 0 -5px currentColor, 0 5px currentColor;
+  }
+  /* Input ẩn trực quan, vẫn có thể thao tác bằng Tab + Space */
+  .moni-mobile-toggle, .moni-category-radio {
+    display: block; position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  .moni-mobile-toggle:focus-visible ~ .moni-mobile-header .moni-mobile-hamburger,
+  #moni-category-expense:focus-visible ~ .moni-mobile-category-tabs label[for="moni-category-expense"],
+  #moni-category-income:focus-visible ~ .moni-mobile-category-tabs label[for="moni-category-income"] {
+    outline: 2px solid var(--green); outline-offset: 3px;
+  }
+  .app-shell > .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    min-height: 0; padding: 12px 16px; border: 0;
+    background: var(--surface);
+  }
+  .moni-mobile-toggle:checked ~ .sidebar {
+    display: block; border-bottom: 1px solid var(--border);
+  }
+  .app-shell .sidebar .sidebar-brand-row,
+  .app-shell .sidebar .primary-action,
+  .app-shell .sidebar .promo-card { display: none; }
+  .app-shell .sidebar .main-nav, .app-shell .sidebar .system-nav {
+    display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; overflow: visible;
+  }
+  .app-shell .sidebar .nav-link { min-height: 44px; padding: 8px 12px; font-size: 14px; }
+  .app-shell .sidebar .sidebar-bottom { display: grid; gap: 8px; margin: 8px 0 0; }
+  .moni-mobile-wallet-link {
+    display: block; margin-top: 10px; padding: 10px 12px;
+    background: var(--lime-soft); border-radius: 999px; text-align: center;
+  }
+
+  /* MOBILE: CHỈNH SỬA — bố cục chung */
+  .app-shell .main-content {
+    position: relative; min-width: 0; min-height: calc(100dvh - 60px);
+    padding: 0 var(--mobile-gutter);
+  }
+  .app-shell .topbar { min-height: 0; padding: 16px 0 18px; gap: 8px; }
+  .app-shell .topbar h1 { font-size: 25px; line-height: 1.25; font-weight: 550; margin: 0; }
+  .app-shell .topbar-actions, .main-content:has(> .dashboard) > .topbar { display: none; }
+  .surface-card { box-shadow: none; border-color: transparent; }
+  .app-shell .page-footer {
+    display: flex; flex-flow: row wrap; min-height: 90px;
+    align-items: center; justify-content: flex-start;
+    padding: 16px 0 20px; gap: 10px; font-size: 12px;
+  }
+  .page-footer .footer-brand { font-size: 26px; font-weight: 750; }
+  .app-shell .page-footer nav {
+    flex: 1 0 100%; display: flex; justify-content: space-between;
+    gap: 6px; margin: 12px 0 0; font-size: 12px;
+  }
+  .page-footer nav a { font-size: inherit; }
+  .moni-popup {
+    width: min(100%, 520px); max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px); overflow-y: auto;
+  }
+  .moni-popup__footer { flex-wrap: wrap; }
+  .moni-popup input, .moni-popup select, .moni-popup textarea { font-size: 16px; }
+
+  /* MOBILE: CHỈNH SỬA — Tổng quan */
+  .dashboard { padding: 16px 0 0; gap: 16px; }
+  .dashboard-heading { flex-direction: column; align-items: stretch; gap: 16px; }
+  .dashboard-heading h2 { font-size: 25px; margin: 0; }
+  .dashboard-grid { grid-template-columns: minmax(0,1fr); gap: 12px; align-items: start; }
+  .dashboard-grid > *, .dashboard-grid .summary:last-child {
+    grid-column: 1; width: 100%; min-width: 0; margin: 0; border-radius: 20px;
+  }
+  .dashboard .period-button { width: 100%; min-width: 0; min-height: 46px; padding: 10px 14px; font-size: 14px; }
+  .dashboard .balance-card { min-height: 244px; padding: 20px; }
+  .dashboard .balance-card .card-heading h3 { font-size: 15px; }
+  .dashboard .balance-amount { font-size: clamp(25px, 7.5vw, 31px); margin-top: 16px; line-height: 1.15; overflow-wrap: anywhere; }
+  .dashboard .balance-change { font-size: 13px; }
+  /* MOBILE: CHỈNH SỬA SÓNG TỔNG SỐ DƯ — theo mẫu Mobile Light.
+     Flow Lines.svg có viewBox 644x260; đỉnh sóng ở y=8 và đáy
+     đường sáng ở y≈196. Cắt ở y=196 để đáy sóng chạm đáy thẻ.
+     Giữ nguyên đủ chiều rộng SVG, không thu nhỏ theo chiều cao. */
+  .dashboard .balance-art {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 644 / 196;
+    max-height: 115px;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    background-position: center top;
+    transform: none;
+    transform-origin: center bottom;
+    pointer-events: none;
+  }
+  .dashboard .card-heading { gap: 8px; min-width: 0; }
+  .dashboard .card-heading h3 { font-size: 17px; }
+  .dashboard .cashflow-card, .dashboard .savings-card, .dashboard .wallets-card,
+  .dashboard .chart-card, .dashboard .spending-card, .dashboard .recent-card,
+  .dashboard-grid .summary { padding: 16px; min-height: 0; }
+  .dashboard .cashflow-label { flex-wrap: wrap; gap: 4px; justify-content: space-between; }
+  .dashboard .cashflow-label strong { font-size: clamp(12px,3.7vw,15px); }
+  .dashboard .net-cashflow { flex-wrap: wrap; gap: 4px; padding: 10px; }
+  .dashboard .net-cashflow strong { font-size: 16px; }
+  .dashboard .net-cashflow small, .dashboard .savings-card > .progress-track { display: none; }
+  .dashboard .savings-card { gap: 0; }
+  .dashboard .savings-value { margin-top: 12px; }
+  .dashboard .savings-value strong { font-size: 20px; }
+  .dashboard .savings-card .card-heading h3 { display: flex; align-items: center; gap: 7px; }
+  .dashboard .savings-card .card-heading h3::before {
+    content: ""; width: 19px; height: 19px; flex: 0 0 19px;
+    background: url("../assets/Icon/Lucide/Finance/piggy-bank.svg") center / contain no-repeat;
+  }
+  .dashboard .wallet-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .dashboard .wallet-item { min-width: 0; padding: 12px; border-radius: 12px; }
+  .dashboard .wallet-item span { font-size: 13px; gap: 5px; }
+  .dashboard .wallet-item strong { font-size: clamp(12px,3.7vw,16px); overflow-wrap: anywhere; }
+  .dashboard .wallet-list > .add-wallet { display: none; }
+  .dashboard .chart-placeholder { width: 100%; min-height: 145px; }
+  .dashboard .chart-placeholder svg { min-width: 0; max-width: 100%; }
+  .dashboard .chart-months { margin-left: 24px; }
+  .dashboard .donut-chart { width: 170px; height: 170px; margin: 18px auto; }
+  .dashboard .donut-chart::before { width: 128px; height: 128px; }
+  .dashboard .donut-legend { gap: 7px; margin-top: 18px; }
+  .dashboard .recent-card .transaction-list li { gap: 8px; padding: 11px 9px; min-width: 0; }
+  .dashboard .recent-card .transaction-icon { width: 24px; flex: 0 0 24px; }
+  .dashboard .recent-card .transaction-copy { min-width: 0; flex: 1 1 auto; }
+  .dashboard .recent-card .transaction-copy strong { font-size: 13px; white-space: normal; overflow-wrap: anywhere; }
+  .dashboard .recent-card .tx-right strong { font-size: 12px; }
+  .dashboard .recent-card small { font-size: 11px; }
+  .dashboard .summary h3 { margin: 0 0 12px; font-size: 17px; }
+  .dashboard .summary p, .dashboard .summary .alert { font-size: 12px; }
+  .dashboard .summary .metric { font-size: 13px; min-width: 0; }
+  .dashboard .summary .metric > div { min-width: 0; }
+  .dashboard .summary .metric > div > span, .dashboard .summary .alert span { font-size: 11px; }
+
+  /* MOBILE: CHỈNH SỬA — Ngân sách, dùng CSS Grid để đổi vị trí tháng */
+  .budget-page { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 14px 8px; padding: 0 0 14px; }
+  .budget-page .category-budget-section, .budget-page .budget-section-heading,
+  .budget-page .budget-heading-actions { display: contents; }
+  .budget-page .budget-period { grid-area: 1 / 1 / 2 / -1; width: 100%; min-width: 0; height: 48px; }
+  .budget-page .budget-overview-grid { grid-area: 2 / 1 / 3 / -1; }
+  .budget-page #category-budget-title { grid-area: 3 / 1; align-self: center; font-size: 16px; }
+  .budget-page .budget-create-button { grid-area: 3 / 2; justify-self: end; }
+  .budget-page .category-budget-grid { grid-area: 4 / 1 / 5 / -1; }
+
+  /* MOBILE: CHỈNH SỬA — Mục tiêu và thẻ dùng chung với Ngân sách */
+  .goals-page { padding: 0 0 14px; }
+  .goals-list-section { margin-top: 16px; }
+  .goals-section-heading { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  .goals-section-heading h2 { font-size: 16px; white-space: nowrap; }
+  .goals-heading-actions { width: auto; flex-direction: row; }
+  .main-content:has(> .goals-page) .topbar h1 { max-width: calc(100% - 115px); }
+  .goals-page .goals-period {
+    position: absolute; top: 14px; right: var(--mobile-gutter);
+    width: auto; min-width: 0; height: 36px; padding: 0; gap: 2px;
+    border: 0; background: transparent; color: var(--text-secondary);
+  }
+  .goals-period strong { font-size: 12px; font-weight: 400; }
+  .goals-period .goals-calendar-icon { display: none; }
+  .goals-period button { width: 20px; height: 32px; }
+  .budget-create-button, .goals-create-button { min-height: 48px; padding: 0 16px; font-size: 15px; }
+  .budget-overview-grid, .goals-overview, .category-budget-grid, .goals-card-grid {
+    grid-template-columns: minmax(0,1fr); gap: 12px;
+  }
+  .budget-spent-card, .goals-saved-card { min-height: 186px; padding: 24px 20px; border-radius: 20px; }
+  .budget-spent-heading h2, .goals-saved-heading h2 { font-size: 16px; }
+  .goals-saved-heading h2 { color: var(--surface); }
+  .budget-spent-total, .goals-saved-total { font-size: clamp(25px,7.2vw,31px); margin-top: 10px; }
+  .budget-limit, .goals-target-total { font-size: 16px; margin-top: 14px; }
+  .budget-remaining, .goals-remaining { font-size: 16px; }
+  .budget-spent-bars { transform: scale(.85); transform-origin: right bottom; padding-right: 0; }
+  .budget-spent-card > :not(.budget-spent-bars) { position: relative; z-index: 1; }
+  .budget-usage-card, .goals-progress-card { min-height: 186px; padding: 20px 16px; gap: 16px; border-radius: 20px; }
+  .budget-usage-ring, .goals-progress-ring { position: relative; width: clamp(82px,26vw,104px); height: clamp(82px,26vw,104px); }
+  .budget-usage-ring::before, .goals-progress-ring::before { width: 82%; height: 82%; }
+  .budget-usage-ring span, .goals-progress-ring span { font-size: 18px; }
+  .budget-usage-copy h2, .goals-progress-copy h2 { font-size: 16px; }
+  .budget-usage-copy p, .goals-progress-copy p { font-size: 14px; line-height: 1.43; }
+  .budget-transactions-link, .goals-transactions-link { min-height: 44px; font-size: 15px; padding: 0 18px; color: var(--ink); }
+  .category-budget-card, .goal-card { min-height: 198px; padding: 16px; border-radius: 20px; }
+  .category-icon, .goal-icon { width: 44px; height: 44px; }
+  .category-icon .ui-icon, .goal-icon .ui-icon { width: 23px; height: 23px; }
+  .category-budget-title h3, .goal-card-heading h3 { font-size: 16px; }
+  .category-menu, .goal-menu { width: 42px; height: 42px; font-size: 15px; }
+  .category-budget-value strong, .goal-amount-row strong { font-size: 18px; }
+  .category-budget-value span, .goal-amount-row > span { font-size: 14px; }
+  .category-progress, .goal-progress-track { height: 10px; }
+  .category-limit, .category-status, .goal-target, .goal-status { font-size: 14px; }
+
+  /* MOBILE: CHỈNH SỬA — Giao dịch */
+  .transactions-content { padding: 0 0 14px; }
+  .transaction-overview { grid-template-columns: minmax(0,1fr); gap: 12px; margin-bottom: 16px; }
+  .net-flow-card { min-height: 182px; padding: 20px; border-radius: 20px; }
+  .net-flow-title h2 { font-size: 16px; }
+  .net-flow-total { font-size: clamp(24px,7vw,30px); margin: 6px 0; }
+  .flow-details span { font-size: 13px; }
+  .flow-details strong { font-size: 14px; }
+  .moni-pattern { left: 12px; bottom: 7px; }
+  .moni-pattern img { width: 35px; height: 28px; flex: 0 0 35px; }
+  .cashflow-chart { min-height: 164px; padding: 16px; border-radius: 20px; }
+  .chart-heading h2 { font-size: 14px; }
+  .chart-heading > span { font-size: 12px; text-align: right; }
+  .chart-plot { min-height: 87px; padding: 0 4px 3px; }
+  .chart-group { grid-template-columns: repeat(2,8px); gap: 4px; }
+  .chart-bar { width: 8px; }
+  .chart-footer { gap: 4px; font-size: 11px; }
+  .chart-footer .chart-legend { gap: 4px; white-space: nowrap; }
+  .transaction-filters { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin-bottom: 18px; }
+  .transaction-filters .filter-search { grid-column: 1 / -1; padding: 0 16px; }
+  .transaction-filters .filter-select { grid-column: span 2; padding: 0 14px; }
+  .transaction-filters .month-filter { grid-column: span 3; justify-content: space-between; gap: 3px; padding: 0 10px; }
+  .transaction-filters .filter-add-button { grid-column: span 1; }
+  .transaction-filters > * { min-height: 48px; }
+  .filter-search input { font-size: 16px; }
+  .filter-select > .ui-icon { display: none; }
+  .month-filter .ui-icon { width: 15px; height: 15px; }
+  .moni-mobile-history-title { display: block; font-size: 20px; color: var(--text-secondary); margin: 0 0 18px; font-weight: 500; }
+  .transaction-list-card > h2 { display: none; }
+  .transaction-list-card { padding: 18px; border-radius: 20px; }
+  .transaction-list-card .transaction-list { gap: 16px; }
+  .transaction-row {
+    display: grid; grid-template-columns: 24px minmax(0,1fr) auto auto;
+    grid-template-rows: auto auto; min-height: 110px; align-items: start;
+    gap: 4px 8px; padding: 12px; border-radius: 13px;
+  }
+  .transaction-row .row-icon { grid-area: 1 / 1; width: 24px; }
+  .transaction-row .row-description { grid-area: 1 / 2; min-width: 0; overflow-wrap: anywhere; }
+  .transaction-row .row-amount { grid-area: 1 / 3 / 2 / 5; }
+  .transaction-row .row-description strong, .transaction-row .row-amount strong { font-size: 14px; }
+  .transaction-row .row-amount strong { white-space: nowrap; }
+  .transaction-row .row-description span, .transaction-row .row-amount span { font-size: 12px; }
+  .transaction-row .row-action {
+    display: inline-flex; align-items: center; justify-content: center; align-self: end;
+    width: auto; min-width: 48px; min-height: 34px; gap: 4px;
+    padding: 2px 6px; font-size: 14px; color: var(--text-secondary);
+  }
+  .transaction-row .row-action:nth-last-child(2) { grid-area: 2 / 3; }
+  .transaction-row .row-action:nth-last-child(1) { grid-area: 2 / 4; }
+  .transaction-row .row-action:nth-last-child(2)::after { content: "Sửa"; }
+  .transaction-row .row-action:nth-last-child(1)::after { content: "Xóa"; }
+  .transaction-row .row-action .ui-icon { width: 16px; height: 16px; }
+
+  /* MOBILE: CHỈNH SỬA — Cài đặt (4 màn hình) */
+  .settings-page { padding: 0 0 12px; }
+  .settings-layout { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .settings-tabs { display: grid; gap: 8px; padding: 12px 12px 0; overflow: visible; }
+  .settings-tab { width: 100%; min-height: 48px; padding: 0 16px; font-size: 14px; }
+  .settings-panel { padding: 20px 19px; border-radius: 20px; }
+  .settings-panel__title { font-size: 22px; font-weight: 550; }
+  .settings-panel__desc { font-size: 14px; line-height: 1.43; }
+  .settings-panel__header { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .settings-avatar { width: 48px; height: 48px; margin: 16px 0; }
+  .settings-field label { font-size: 14px; }
+  .settings-input-wrap { min-height: 50px; padding: 0 12px; }
+  .settings-input-wrap input, .settings-select-wrap select { font-size: 16px; }
+  .settings-select-wrap select { min-height: 50px; }
+  .settings-btn-primary, .settings-btn-danger { min-height: 48px; font-size: 16px; padding: 0 16px; }
+  .settings-form { gap: 16px; }
+  .settings-profile-actions { gap: 16px; margin-top: 0; }
+  .settings-wallet-action { margin-bottom: 12px; }
+  .settings-item-list { gap: 12px; }
+  .settings-item-row { gap: 8px; padding: 12px; min-height: 72px; }
+  .settings-item-icon { width: 36px; height: 36px; }
+  .settings-item-copy strong { white-space: normal; overflow-wrap: anywhere; font-weight: 500; }
+  .settings-item-copy span { font-size: 13px; }
+  .settings-item-actions { gap: 2px; }
+  .settings-item-action { width: 42px; height: 42px; }
+  .settings-item-action .ui-icon { width: 23px; height: 23px; }
+  .settings-category-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .settings-category-group__title { display: none; }
+  /* MOBILE: BỔ SUNG — hai tab bằng radio, không có JS mới */
+  .moni-mobile-category-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 12px; }
+  .moni-mobile-category-tabs label {
+    display: grid; place-items: center; min-height: 44px; cursor: pointer;
+    border-radius: 12px; background: var(--surface-muted); font-size: 14px; font-weight: 500;
+  }
+  #moni-category-expense:checked ~ .moni-category-income-group,
+  #moni-category-income:checked ~ .moni-category-expense-group { display: none; }
+  #moni-category-expense:checked ~ .moni-mobile-category-tabs label[for="moni-category-expense"],
+  #moni-category-income:checked ~ .moni-mobile-category-tabs label[for="moni-category-income"] { background: var(--lime-soft); }
+  .settings-system-toggle { margin: 24px 0 18px; font-size: 14px; }
+  .settings-select-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+}
+
+/* MOBILE: CHỈNH SỬA — thiết bị hẹp */
+@media (max-width: 360px) {
+  .app-shell { --mobile-gutter: 12px; }
+  .moni-mobile-header { gap: 4px; padding-inline: 10px; }
+  .moni-mobile-brand { width: 88px; }
+  .moni-mobile-add { font-size: 12px; padding: 0 7px; }
+  .moni-mobile-add img { width: 15px; height: 15px; }
+  .moni-mobile-bell, .moni-mobile-hamburger { width: 30px; flex-basis: 30px; }
+  .app-shell .page-footer nav { font-size: 11px; }
+  .app-shell .topbar h1 { font-size: 22px; }
+  .goals-period strong { font-size: 11px; }
+  .dashboard .wallet-item { padding: 10px; }
+  .dashboard .wallet-item span { font-size: 12px; }
+  .dashboard .recent-card .transaction-list li { gap: 5px; padding: 8px; }
+  .budget-spent-bars { opacity: .7; transform: scale(.65); }
+  .transaction-list-card { padding: 12px; }
+  .transaction-row { padding: 10px; gap: 4px 5px; }
+  .transaction-row .row-description strong, .transaction-row .row-amount strong { font-size: 12px; }
+  .transaction-row .row-description span, .transaction-row .row-amount span { font-size: 11px; }
+  .transaction-filters .month-filter { font-size: 12px; padding: 0 6px; }
+  .settings-panel { padding: 16px; }
+  .settings-item-row { padding: 10px; gap: 6px; }
+  .settings-item-action { width: 34px; height: 40px; }
+}
+/* MOBILE: KẾT THÚC */
+
+/* ============================================================
+   MOBILE: CHỈNH SỬA MENU ĐIỀU HƯỚNG TOÀN MÀN HÌNH
+   Theo thiết kế mới: logo + X, 5 mục, nền trắng.
+   HTML checkbox/label đã có; không bổ sung JavaScript.
+   ============================================================ */
+@media (max-width: 760px) {
+  .app-shell { --moni-open-menu-header: 64px; }
+
+  /* Khi mở menu, khóa cuộn nội dung phía sau. */
+  body:has(.app-shell > .moni-mobile-toggle:checked) {
+    overflow: hidden;
+  }
+
+  /* Header riêng của trạng thái menu đang mở. */
+  .moni-mobile-toggle:checked ~ .moni-mobile-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1001;
+    height: var(--moni-open-menu-header);
+    min-height: var(--moni-open-menu-header);
+    width: 100%;
+    padding: 10px 16px;
+    justify-content: space-between;
+    background: var(--surface);
+    color: var(--ink);
+    border: 0;
+    box-shadow: none;
+  }
+
+  /* Ẩn thông báo và Thêm giao dịch CHỈ khi mở menu. */
+  .moni-mobile-toggle:checked ~ .moni-mobile-header .moni-mobile-bell,
+  .moni-mobile-toggle:checked ~ .moni-mobile-header .moni-mobile-add {
+    display: none;
+  }
+
+  /* Giữ đúng kích thước logo của thiết kế Mobile. */
+  .moni-mobile-toggle:checked ~ .moni-mobile-header .moni-mobile-brand {
+    width: clamp(90px, 28vw, 110px);
+    height: 32px;
+  }
+
+  /* Chuyển hamburger thành dấu X bằng pseudo-element CSS. */
+  .moni-mobile-toggle:checked ~ .moni-mobile-header .moni-mobile-hamburger {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    background: transparent;
+  }
+
+  .moni-mobile-toggle:checked ~ .moni-mobile-header .moni-mobile-hamburger span {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 18px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .moni-mobile-toggle:checked ~ .moni-mobile-header .moni-mobile-hamburger span::before,
+  .moni-mobile-toggle:checked ~ .moni-mobile-header .moni-mobile-hamburger span::after {
+    position: absolute;
+    content: "";
+    top: 50%;
+    left: 0;
+    width: 18px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  .moni-mobile-toggle:checked ~ .moni-mobile-header .moni-mobile-hamburger span::before {
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .moni-mobile-toggle:checked ~ .moni-mobile-header .moni-mobile-hamburger span::after {
+    transform: translateY(-50%) rotate(-45deg);
+  }
+
+  /* Fullscreen menu: dùng lại sidebar và toàn bộ link HTML gốc. */
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar {
+    position: fixed;
+    inset: var(--moni-open-menu-header) 0 0;
+    z-index: 1000;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 20px 16px max(20px, env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    background: var(--surface);
+    border: 0;
+    box-shadow: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Giữ lại đúng 5 mục điều hướng; các mục quản lý nằm ở Cài đặt. */
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .nav-caption,
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .sidebar-brand-row,
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .primary-action,
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .sidebar-bottom,
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .moni-mobile-wallet-link {
+    display: none;
+  }
+
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .main-nav,
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .system-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+  }
+
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 12px;
+    gap: 10px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 450;
+    text-decoration: none;
+  }
+
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .nav-link .ui-icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    object-fit: contain;
+  }
+
+  /* Không có nền xanh hoặc vạch đánh dấu mục hiện tại theo ảnh mẫu.
+     aria-current trong HTML gốc vẫn giữ nguyên. */
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .nav-link.is-active {
+    background: transparent;
+    color: var(--ink);
+    font-weight: 450;
+  }
+
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .nav-link::after {
+    display: none;
+  }
+
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .nav-link:active,
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .nav-link:focus-visible {
+    background: var(--surface-muted);
+  }
+
+  /* Không để nội dung trang hiện xuyên qua hoặc nhận focus khi mở menu.
+     Khi bỏ check, giao diện gốc hiện lại. */
+  .app-shell > .moni-mobile-toggle:checked ~ .main-content {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+/* MOBILE: KẾT THÚC MENU TOÀN MÀN HÌNH */
+
+
+/* MOBILE: CHỈNH SỬA SÓNG — màn hình Mobile rộng/đặt ngang.
+   Chỉ giảm chiều cao họa tiết, vẫn phủ đủ hai mép và chạm đáy. */
+@media (min-width: 460px) and (max-width: 619px) {
+  .dashboard .balance-art { transform: scaleY(.65); }
+}
+@media (min-width: 620px) and (max-width: 760px) {
+  .dashboard .balance-art { transform: scaleY(.5); }
+}
+
+@media (max-width: 760px) {
+  .moni-mobile-bell, .moni-mobile-hamburger {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+  }
+  .moni-mobile-header { padding-block: 8px; gap: 6px; }
+  .moni-mobile-bell::after { right: 9px; top: 8px; }
+  .dashboard .balance-art { max-height: 115px; }
+}
+@media (max-width: 389px) {
+  .moni-mobile-header { gap: 3px; padding-inline: 10px; }
+  .moni-mobile-brand { width: 84px; }
+  .moni-mobile-add { padding-inline: 8px; font-size: 12px; }
+}

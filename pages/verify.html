@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>MONI — Xác thực tài khoản</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/01%20-%20logo/Favicon.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/theme.js"></script>
+</head>
+
+
+<body>
+  <div class="auth-shell">
+    <!-- ==================== CỘT TRÁI: THƯƠNG HIỆU ==================== -->
+    <aside class="auth-hero" aria-label="Giới thiệu MONI">
+      <a class="auth-brand" href="../index.html" aria-label="MONI">
+        <img src="../assets/01%20-%20logo/Favicon.svg" alt="Logo MONI">
+        <span>MONI</span>
+      </a>
+
+
+      <div class="auth-hero__copy">
+        <h1>Make money<br>make sense.</h1>
+        <p>Theo dõi thu chi, lên ngân sách và dành dụm cho những điều bạn muốn.</p>
+      </div>
+
+
+      <div class="auth-hero__lines" aria-hidden="true"></div>
+    </aside>
+
+
+    <!-- ==================== CỘT PHẢI: CÁC BƯỚC XÁC THỰC ==================== -->
+    <main class="auth-panel">
+      <!-- 1. XÁC THỰC VÍ TIỀN MẶT (SAU KHI ĐĂNG KÝ) -->
+      <section class="surface-card auth-card" data-verify-step="wallet" aria-labelledby="verify-title">
+        <div class="auth-wallet-badge" aria-hidden="true">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/wallet.svg" alt="">
+        </div>
+
+
+        <h2 class="auth-card__title" id="verify-title">Chào <span id="verify-user-name">Minh An</span>!</h2>
+        <p class="auth-card__subtitle">Tài khoản của bạn đã sẵn sàng. MONI đã tạo ví đầu tiên để bạn ghi lại thu chi.</p>
+
+
+        <article class="auth-wallet-card" aria-label="Ví tiền mặt mặc định">
+          <div class="auth-wallet-card__top">
+            <span class="auth-wallet-card__title">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/wallet.svg" alt="">
+              <span>Ví tiền mặt</span>
+            </span>
+            <span class="auth-wallet-card__more" aria-hidden="true">•••</span>
+          </div>
+
+
+          <strong class="auth-wallet-card__balance">0 VND</strong>
+          <p class="auth-wallet-card__meta">Ví mặc định · VND</p>
+        </article>
+
+
+        <div class="auth-verify-actions">
+          <a class="auth-btn-primary" href="../index.html">
+            Xem tổng quan mẫu
+          </a>
+
+
+          <a class="auth-btn-secondary" href="../index.html">
+            <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/wallet.svg" alt="">
+            <span>Bắt đầu với ví trống</span>
+          </a>
+        </div>
+
+
+        <a class="auth-back-link" href="login.html">Quay lại đăng nhập</a>
+      </section>
+
+
+      <!-- 2. QUÊN MẬT KHẨU? -->
+      <section class="surface-card auth-card" data-verify-step="forgot" aria-labelledby="forgot-title" hidden>
+        <div class="auth-wallet-badge" aria-hidden="true">
+          <img class="ui-icon" src="../assets/Icon/Lucide/User%20%26%20Settings/Outline-1.svg" alt="">
+        </div>
+
+
+        <h2 class="auth-card__title" id="forgot-title">Quên mật khẩu?</h2>
+        <p class="auth-card__subtitle">Nhập email đăng ký để nhận mã xác minh.</p>
+
+
+        <!-- Trình duyệt kiểm tra các ô bắt buộc trước khi chuyển bước. -->
+        <form class="auth-form" id="form-forgot" data-buoc="code">
+          <div class="auth-field">
+            <label for="forgot-email">Email</label>
+            <div class="auth-input-wrap">
+              <img class="ui-icon" src="../assets/Icon/Lucide/Communication/mail.svg" alt="">
+              <input id="forgot-email" type="email" required pattern=".+@.+[.].+" title="Ví dụ: an@example.com" placeholder="Nhập email" autocomplete="email">
+            </div>
+            <p class="auth-error" id="error-forgot-email" hidden></p>
+          </div>
+
+
+          <button class="auth-btn-primary" type="submit">Gửi mã xác minh</button>
+        </form>
+
+
+        <a class="auth-back-link" href="login.html">Quay lại đăng nhập</a>
+      </section>
+
+
+      <!-- 3. XÁC MINH EMAIL -->
+      <section class="surface-card auth-card" data-verify-step="code" aria-labelledby="code-title" hidden>
+        <div class="auth-wallet-badge" aria-hidden="true">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Communication/mail.svg" alt="">
+        </div>
+
+
+        <h2 class="auth-card__title" id="code-title">Xác minh email</h2>
+        <p class="auth-card__subtitle">Nhập mã 6 chữ số đã gửi đến <span id="verify-email-target">an@example.com</span>.</p>
+
+
+        <!-- Trình duyệt kiểm tra các ô bắt buộc trước khi chuyển bước. -->
+        <form class="auth-form" id="form-verify-code" data-buoc="reset">
+          <div class="auth-field">
+            <label for="verify-code-input">Mã xác minh</label>
+            <div class="auth-input-wrap">
+              <input
+                id="verify-code-input" required pattern="[0-9]{6}" title="Nhập 6 chữ số"
+                type="text"
+                inputmode="numeric"
+                placeholder="Nhập mã 6 chữ số"
+              >
+            </div>
+            <p class="auth-error" id="error-verify-code" hidden></p>
+          </div>
+
+
+          <button class="auth-btn-primary" type="submit">Xác minh</button>
+        </form>
+
+
+        <button class="auth-resend-btn" type="button" id="btn-resend-code">Gửi lại mã</button>
+        <p class="auth-resend-note" id="resend-code-note" hidden>Đã gửi lại mã xác minh (mã mẫu: 482016).</p>
+
+
+        <a class="auth-back-link" href="login.html">Quay lại đăng nhập</a>
+      </section>
+
+
+      <!-- 4. ĐẶT LẠI MẬT KHẨU -->
+      <section class="surface-card auth-card" data-verify-step="reset" aria-labelledby="reset-title" hidden>
+        <h2 class="auth-card__title" id="reset-title">Đặt lại mật khẩu</h2>
+        <p class="auth-card__subtitle">Nhập và xác nhận mật khẩu mới.</p>
+
+
+        <!-- Trình duyệt kiểm tra các ô bắt buộc trước khi chuyển bước. -->
+        <form class="auth-form" id="form-reset-password" data-buoc="done">
+          <div class="auth-field">
+            <label for="reset-password">Mật khẩu mới</label>
+            <div class="auth-input-wrap">
+              <img class="ui-icon" src="../assets/Icon/Lucide/User%20%26%20Settings/Outline-1.svg" alt="">
+              <input id="reset-password" type="password" required minlength="6" placeholder="Nhập mật khẩu mới" autocomplete="new-password">
+              <button
+                class="auth-eye-btn"
+                type="button"
+                data-toggle-password="reset-password"
+                aria-label="Hiện mật khẩu"
+                aria-pressed="false"
+              >
+                <img class="ui-icon" src="../assets/Icon/Lucide/User%20%26%20Settings/eye.svg" alt="">
+              </button>
+            </div>
+            <p class="auth-error" id="error-reset-password" hidden></p>
+          </div>
+
+
+          <div class="auth-field">
+            <label for="reset-confirm">Xác nhận mật khẩu</label>
+            <div class="auth-input-wrap">
+              <img class="ui-icon" src="../assets/Icon/Lucide/User%20%26%20Settings/Outline-1.svg" alt="">
+              <input id="reset-confirm" type="password" required minlength="6" placeholder="Nhập lại mật khẩu" autocomplete="new-password">
+              <button
+                class="auth-eye-btn"
+                type="button"
+                data-toggle-password="reset-confirm"
+                aria-label="Hiện mật khẩu"
+                aria-pressed="false"
+              >
+                <img class="ui-icon" src="../assets/Icon/Lucide/User%20%26%20Settings/eye.svg" alt="">
+              </button>
+            </div>
+            <p class="auth-error" id="error-reset-confirm" hidden></p>
+          </div>
+
+
+          <button class="auth-btn-primary" type="submit">Đặt lại mật khẩu</button>
+        </form>
+
+
+        <a class="auth-back-link" href="login.html">Quay lại đăng nhập</a>
+      </section>
+
+
+      <!-- 5. ĐÃ ĐỔI MẬT KHẨU -->
+      <section class="surface-card auth-card" data-verify-step="done" aria-labelledby="done-title" hidden>
+        <div class="auth-wallet-badge" aria-hidden="true">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-check.svg" alt="">
+        </div>
+
+
+        <h2 class="auth-card__title" id="done-title">Đã đổi mật khẩu</h2>
+        <p class="auth-card__subtitle">Bạn có thể đăng nhập bằng mật khẩu mới.</p>
+
+
+        <a class="auth-btn-primary" href="login.html">Đăng nhập</a>
+      </section>
+    </main>
+  </div>
+
+
+  <script src="../js/auth.js"></script>
+</body>
+</html>
+

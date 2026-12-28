@@ -1,0 +1,72 @@
+/* Popup giao dịch dùng cùng biến màu với các màn hình MONI. */
+.ledger {
+  width: min(520px, calc(100% - 32px));
+  max-width: none;
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 32px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  margin: auto;
+  box-shadow: 0 12px 48px #0002;
+  overscroll-behavior: contain;
+  overflow-y: auto;
+}
+.ledger::backdrop { background: rgb(20 23 19 / 45%); }
+@media (prefers-reduced-motion: no-preference) {
+  .ledger[open], .ledger[open]::backdrop { animation: ledger-in .18s ease-out; }
+}
+@keyframes ledger-in { from { opacity: 0 } to { opacity: 1 } }
+.ledger [hidden] { display:none; }
+.ledger header,.ledger footer,.ledger-review div { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.ledger h2 { color:inherit; font-size:30px; font-weight:550; line-height:1.25; margin:0; outline:0; }
+.ledger button { border:0; background:transparent; color:inherit; padding:0 20px; min-height:48px; border-radius:999px; font:inherit; font-weight:550; }
+.ledger button:hover { background:var(--surface-muted); }
+.ledger [data-dismiss] { display:grid; place-items:center; min-width:44px; min-height:44px; padding:0; color:var(--text-secondary); margin-right:-10px; }
+.ledger footer { margin-top:18px; justify-content:flex-end; }
+.ledger [type=submit] { background:var(--lime); color:#17250b; }
+.ledger [type=submit]:hover { background:var(--lime-hover); }
+.ledger section,.ledger-review { display:grid; gap:16px; margin-top:18px; }
+.ledger label { display:grid; min-width:0; gap:8px; font-size:14px; font-weight:500; }
+.ledger :is(input,select) {
+  width:100%; min-width:0; height:50px; padding:0 14px; border-radius:12px;
+  font:inherit; font-size:16px; font-weight:400; color:var(--ink);
+  background-color:var(--surface-muted); border:1px solid var(--border);
+}
+.ledger input[type=date] { appearance:none; text-align:left; }
+.ledger-money { position:relative; }
+.ledger-money input { padding-left:42px; padding-right:62px; background:url("../assets/Icon/Lucide/Finance/banknote.svg") 14px center / 18px no-repeat var(--surface-muted); }
+[data-theme=dark] .ledger-money input { background-image:none; padding-left:14px; }
+.ledger-money span { position:absolute; top:50%; right:14px; transform:translateY(-50%); color:var(--text-secondary); }
+.ledger :is(input,select,button):focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+.ledger [aria-invalid=true] { border-color:var(--red); }
+.ledger [role=alert] { color:var(--red); margin:12px 0 0; }
+.ledger-review { color:var(--text-secondary); font-size:15px; }
+.ledger-review p { margin:0; }
+.ledger-review strong { color:var(--ink); text-align:right; font-weight:550; }
+.ledger-review :is(span,strong) { overflow-wrap:anywhere; min-width:0; }
+#popup-add-transaction .tx-type-option { min-height:46px; border-radius:999px; border:1px solid var(--text-secondary); background:var(--surface); }
+#popup-add-transaction .tx-type-option:hover { background:var(--lime-soft); }
+#popup-add-transaction .moni-popup__footer { display:flex; justify-content:flex-end; }
+#popup-add-transaction .moni-popup__button { width:auto; flex:none; border-radius:999px; }
+@media(max-width:600px){
+  .ledger { padding:20px 16px; }
+  .ledger h2 { font-size:23px; }
+  .ledger section,.ledger-review { gap:12px; margin-top:12px; }
+  .ledger button { min-height:44px; padding-inline:16px; }
+  .ledger .ledger-review { font-size:14px; }
+
+}
+
+/* Các nút chính của bước xác nhận và kết quả có màu xanh MONI. */
+.them-giao-dich .luu, .them-giao-dich .ket-qua footer button {
+  background: var(--lime);
+  color: #17250b;
+}
+.them-giao-dich .luu:hover, .them-giao-dich .ket-qua footer button:hover {
+  background: var(--lime-hover);
+}
+
+

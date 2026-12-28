@@ -1,0 +1,1197 @@
+.dashboard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  padding: 12px 0 24px;
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dashboard-heading h2 {
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.period-button {
+  display: flex;
+  min-width: 280px;
+  height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 500;
+}
+
+.period-button .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+#ky-bao-cao {
+  flex: 1;
+  text-align: center;
+}
+
+.period-button:hover {
+  background: var(--lime-soft);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(33, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.balance-card,
+.cashflow-card {
+  min-height: 300px;
+  padding: 24px;
+}
+
+.balance-card {
+  position: relative;
+  grid-column: span 15;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: var(--page);
+}
+
+
+.balance-card h3 {
+  color: inherit;
+  font-weight: 500;
+}
+
+.balance-card .card-menu {
+  color: var(--surface);
+}
+
+.balance-card .card-menu:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.balance-amount {
+  margin: 12px 0 0;
+  color: var(--page);
+  font-size: clamp(32px, 2.8vw, 40px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+}
+
+.balance-change {
+  margin: 6px 0 0;
+  color: var(--lime);
+  font-size: var(--text-base);
+}
+
+
+.cashflow-card {
+  display: flex;
+  grid-column: span 18;
+  flex-direction: column;
+}
+
+.cashflow-card .card-heading {
+  margin-bottom: 20px;
+}
+
+.cashflow-row {
+  margin-bottom: 18px;
+}
+
+.cashflow-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.cashflow-label > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.cashflow-label strong {
+  font-size: var(--text-lg);
+  font-weight: 550;
+}
+
+.trend-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--lime-soft);
+  color: var(--green);
+  font-size: var(--text-xs);
+  font-weight: 550;
+  line-height: 1.2;
+}
+
+.trend-badge.is-negative {
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+
+.progress-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-muted);
+}
+
+.progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.income-progress {
+  width: 100%;
+  background: var(--lime-chart);
+}
+
+.expense-progress {
+  width: 85%;
+  background: var(--green);
+}
+
+.net-cashflow {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--lime-soft);
+  color: var(--green);
+}
+
+.net-cashflow strong {
+  margin-left: auto;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.net-cashflow small {
+  font-size: var(--text-sm);
+}
+
+.savings-card {
+  display: flex;
+  min-height: 150px;
+  grid-column: span 9;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.savings-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.savings-value strong {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.savings-value span {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.savings-progress {
+  width: 75%;
+  background: var(--green);
+}
+
+.wallets-card {
+  min-height: 150px;
+  grid-column: span 24;
+  padding: 24px;
+}
+
+.wallet-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.wallet-item {
+  display: flex;
+  min-height: 68px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+}
+
+.wallet-item span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+
+.wallet-item .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.wallet-item strong {
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.add-wallet {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-md);
+  background: var(--lime-soft);
+  font-weight: 500;
+}
+
+.add-wallet:hover {
+  background: var(--lime-hover);
+  color: var(--ink);
+}
+
+.chart-card,
+.spending-card,
+.recent-card {
+  min-height: 260px;
+  grid-column: span 11;
+  padding: 24px;
+}
+
+.card-subtitle {
+  margin: 18px 0 14px;
+}
+
+.chart-placeholder {
+  display: flex;
+  height: 140px;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.chart-y-labels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.chart-placeholder > svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.chart-gridline {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--green);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.chart-placeholder circle {
+  fill: var(--green);
+}
+
+.chart-months {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 8px 0 0 28px;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.donut-chart {
+  display: grid;
+  width: 160px;
+  aspect-ratio: 1;
+  place-items: center;
+  margin: 22px auto 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--green) 0 60.4%,
+    var(--lime-chart) 60.4% 89.2%,
+    var(--green-strong) 89.2% 100%
+  );
+}
+
+.donut-chart::before {
+  width: 70%;
+  aspect-ratio: 1;
+  grid-area: 1 / 1;
+  border-radius: 50%;
+  background: var(--surface);
+  content: "";
+}
+
+.donut-chart span {
+  z-index: 1;
+  grid-area: 1 / 1;
+  font-size: 22px;
+  font-weight: 550;
+}
+
+.transaction-list {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transaction-list li {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+
+.transaction-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  font-size: var(--text-lg);
+}
+
+.transaction-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.transaction-copy strong {
+  font-weight: 500;
+}
+
+.transaction-copy small {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.amount-positive,
+.amount-negative {
+  margin-left: auto;
+  white-space: nowrap;
+  font-weight: 550;
+}
+
+.amount-positive {
+  color: var(--blue);
+}
+
+.amount-negative {
+  color: var(--red);
+}
+
+.month-popover {
+  width: min(360px, calc(100vw - 32px));
+  padding: 20px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 16px 50px rgb(20 28 15 / 20%);
+}
+
+.month-popover::backdrop {
+  background: rgb(20 23 19 / 35%);
+}
+
+.month-popover > p {
+  margin: 14px 0 8px;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.month-popover .card-heading > button {
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+}
+
+.month-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.month-options button,
+.popover-back {
+  min-height: 40px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  font-size: var(--text-sm);
+}
+
+.month-options button:hover,
+.popover-back:hover,
+.month-options button.is-selected {
+  background: var(--lime-soft);
+}
+
+.popover-back {
+  width: 100%;
+  margin-top: 8px;
+  padding: 0 12px;
+  text-align: left;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .balance-card,
+  .cashflow-card,
+  .savings-card,
+  .wallets-card,
+  .chart-card,
+  .spending-card,
+  .recent-card {
+    grid-column: span 1;
+  }
+
+  .wallet-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard {
+    gap: 18px;
+    padding-top: 14px;
+  }
+
+  .dashboard-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .period-button {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .balance-card,
+  .cashflow-card,
+  .savings-card,
+  .wallets-card,
+  .chart-card,
+  .spending-card,
+  .recent-card {
+    grid-column: 1;
+  }
+
+  .balance-card,
+  .cashflow-card {
+    min-height: 260px;
+    padding: 18px;
+  }
+
+  .balance-amount {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+
+  .balance-art {
+    height: 54%;
+    background-size: 130% auto;
+  }
+
+  .cashflow-label strong {
+    font-size: var(--text-base);
+  }
+
+  .savings-card,
+  .wallets-card,
+  .chart-card,
+  .spending-card,
+  .recent-card {
+    padding: 18px;
+  }
+
+  .wallet-list {
+    grid-template-columns: 1fr;
+  }
+
+  .net-cashflow {
+    flex-wrap: wrap;
+  }
+
+  .net-cashflow strong {
+    margin-left: 0;
+  }
+
+  .amount-positive,
+  .amount-negative {
+    font-size: var(--text-xs);
+  }
+}
+
+/* ==================== POPUPS TRANG TỔNG QUAN ==================== */
+.moni-popup__close {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.moni-popup__close:hover {
+  background: var(--surface-muted);
+}
+
+/* 1. Popup Kỳ báo cáo */
+.period-popup {
+  width: min(440px, calc(100vw - 32px));
+}
+
+.period-popup__note {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.period-popup__list {
+  display: grid;
+  gap: 8px;
+}
+
+.period-option {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.period-option small {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+.period-option:hover,
+.period-option.is-active {
+  background: var(--lime-soft);
+  color: var(--green);
+}
+
+.period-option.is-active small {
+  color: var(--green);
+}
+
+/* 2. Popup Thêm giao dịch */
+.tx-type-popup {
+  width: min(480px, calc(100vw - 32px));
+}
+
+.tx-type-popup__desc {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.tx-type-popup__list {
+  display: grid;
+  gap: 12px;
+}
+
+.tx-type-option {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tx-type-option:hover {
+  border-color: var(--lime-chart);
+  background: var(--lime-soft);
+}
+
+/* 3. Popup Menu tài khoản */
+.account-popup {
+  width: min(290px, calc(100vw - 32px));
+  padding: 20px;
+}
+
+.account-popup__profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.account-popup__profile strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.account-popup__nav {
+  display: grid;
+  gap: 6px;
+}
+
+.account-popup__item {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-popup__item:hover {
+  background: var(--surface-muted);
+}
+
+.account-popup__item .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* 4. Popup Thêm ví */
+.wallet-popup {
+  width: min(480px, calc(100vw - 32px));
+}
+
+.moni-popup__field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.moni-popup__field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  font: inherit;
+}
+
+.wallet-popup__balance {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.wallet-popup__balance .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* 5. Popup Thông báo */
+.notif-popup {
+  width: min(440px, calc(100vw - 32px));
+}
+
+.notif-list {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface-muted);
+}
+
+.notif-item:not(.is-unread) {
+  opacity: 0.65;
+}
+
+.notif-item__icon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.notif-item__copy {
+  display: grid;
+  gap: 3px;
+}
+
+.notif-item__copy strong {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.notif-item__copy small {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.notif-mark-read {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lime-soft);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.notif-mark-read:hover {
+  background: var(--lime-hover);
+}
+#ring[hidden] {
+  display: none;
+}
+/* ==================== NGÂN SÁCH & MỤC TIÊU TIẾT KIỆM ==================== */
+.dashboard-grid .summary {
+  grid-column: span 16;
+  padding: 24px;
+  border-radius: 20px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.dashboard-grid .summary:last-child {
+  grid-column: span 17;
+}
+
+.summary h3 {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.summary h3 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.summary > strong {
+  font-size: clamp(18px, 1.68vw, 24px);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.summary b {
+  float: right;
+  background: var(--lime-soft);
+  color: var(--green-strong);
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-weight: 500;
+}
+
+.summary p {
+  color: var(--text-secondary);
+  margin: 6px 0 14px;
+  line-height: 1.35;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.metric img {
+  width: 20px;
+}
+
+.metric > div {
+  flex: 1;
+}
+
+.metric span {
+  float: right;
+}
+
+.metric .progress-track {
+  height: 8px;
+  margin-top: 6px;
+  background: var(--surface-muted);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.metric .progress-track span {
+  display: block;
+  float: none;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bar, var(--green));
+}
+
+.metric .progress-track span.is-over {
+  background: var(--red, #e11d48);
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--page);
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 18px;
+  min-height: 52px;
+  text-decoration: none;
+}
+
+a.alert {
+  color: var(--red, #e11d48);
+  background: var(--warn, #fff1f2);
+}
+
+@media (max-width: 1100px) {
+  .dashboard-grid .summary,
+  .dashboard-grid .summary:last-child {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-grid .summary,
+  .dashboard-grid .summary:last-child {
+    grid-column: 1;
+    padding: 16px;
+  }
+
+  .alert {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+/* 1. Sửa thẻ "Tổng số dư": hạ đường sóng xuống dưới dòng chữ, không che chữ */
+.balance-card > *:not(.balance-art) {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* 2. Sửa ô "Số dư cuối tháng": chống tràn viền */
+.chart-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chart-placeholder {
+  width: 100%;
+  min-width: 0;
+}
+
+.chart-placeholder > svg {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.chart-months {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 8px 0 0 28px;
+  text-align: center;
+}
+
+/* 3. Sửa ô "Giao dịch gần đây": căn chỉnh giống thiết kế */
+.recent-card .transaction-list {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-card .transaction-list li {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+
+.recent-card .transaction-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.recent-card .transaction-copy strong {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recent-card .transaction-copy small {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.recent-card .tx-right {
+  display: grid;
+  margin-left: auto;
+  justify-items: end;
+  gap: 3px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.recent-card .tx-right strong {
+  font-size: var(--text-sm);
+  font-weight: 550;
+}
+
+.recent-card .tx-right small {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.recent-card .recent-more {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+}
+/* Sửa thẻ Tổng số dư: hiện lại đường sóng và icon con mắt */
+.balance-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #141713;
+}
+
+
+.balance-art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 60%;
+  pointer-events: none;
+  background-image: url("../assets/02%20-%20Graphics/Flow%20Lines.svg");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% 100%;
+  transform: scale(1.25, 0.81);
+  transform-origin: center bottom;
+}
+
+.balance-eye {
+  display: grid !important;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.balance-eye img,
+.balance-eye .ui-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+
+/* Sửa chú thích biểu đồ Số dư cuối tháng & Cơ cấu chi tiêu */
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.chart-legend strong {
+  font-weight: 500;
+}
+
+.donut-legend {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.donut-legend strong {
+  font-weight: 500;
+}
+
+/* Chấm tròn màu */
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--dot-color, var(--green));
+  flex-shrink: 0;
+}
+@media (min-width: 1200px) {
+  .dashboard .card-heading h3 { font-size: 20px; line-height: 1.3; }
+  .balance-change { font-size: 16px; }
+}
+
+/* Ba thẻ thống kê trên cùng hàng dùng chung mép tiêu đề và dòng cuối. */
+@media (min-width: 1101px) {
+  .dashboard-grid > :is(.chart-card, .spending-card, .recent-card) {
+    display: flex;
+    flex-direction: column;
+    min-height: 416px;
+    padding: 24px;
+    min-width: 0;
+  }
+  :is(.chart-card, .spending-card, .recent-card) > .card-heading {
+    min-height: 44px;
+  }
+  :is(.chart-card, .spending-card) .card-subtitle { margin: 16px 0; line-height: 20px; }
+  .chart-card .chart-placeholder { flex: 1 0 140px; }
+  .chart-card .chart-y-labels { padding-block: 4% 1%; }
+  .chart-card .chart-legend,
+  .spending-card .donut-legend,
+  .recent-card .recent-more { line-height: 20px; }
+  .spending-card .donut-chart { margin-block: auto; }
+  .spending-card .donut-legend { gap: 8px; margin-top: 16px; }
+  .recent-card .transaction-list {
+    flex: 1;
+    grid-auto-rows: 1fr;
+    gap: 14px;
+  }
+  .recent-card .recent-more { margin-top: 16px; align-self: flex-start; }
+}
+.chart-placeholder svg :is(path, circle) { vector-effect: non-scaling-stroke; }
+.chart-placeholder > svg { color: var(--green); }
+@media (min-width: 1101px) {
+  .recent-card .transaction-list li { padding-inline: 10px; gap: 8px; }
+  .recent-card .transaction-copy strong { white-space: normal; }
+  .recent-card .tx-right strong { font-size: 13px; }
+}
+@media (min-width: 1101px) and (max-width: 1340px) {
+  .recent-card .transaction-list li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 4px 8px; }
+  .recent-card .tx-right { grid-column: 1/-1; display: flex; justify-content: space-between; margin: 0; }
+}

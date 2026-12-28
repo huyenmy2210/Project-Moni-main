@@ -1,0 +1,66 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #141713;
+  --surface: #20241f;
+  --surface-muted: #30362e;
+  --ink: #f5f6f3;
+  --text-secondary: #c2cbbb;
+  --text-muted: #acb6a7;
+  --border: #424b3e;
+  --lime-soft: #304b14;
+  --lime-chart: #b4f34d;
+  --green: #97d53e;
+  --green-strong: #d0f69b;
+  --blue: #90c5ff;
+  --red: #ff96ac;
+  --shadow-card: none;
+  --warn: #450c1b;
+}
+
+[data-theme="dark"] :is(.promo-card,.balance-card,.net-flow-card,.auth-hero,.moni-toast) {
+  background-color: #141713;
+  color: #f5f6f3;
+}
+[data-theme="dark"] :is(.balance-amount,.balance-card .card-menu,.net-flow-title h2,.flow-details strong,.auth-brand span,.goals-saved-card,.goals-saved-heading h2,.goals-remaining) {
+  color: #f5f6f3;
+}
+[data-theme="dark"] :is(.budget-spent-card,.net-cashflow,.add-wallet,.category-icon,.goal-icon,.settings-item-icon) {
+  --lime-soft: #17250b;
+}
+[data-theme="dark"] .budget-spent-bars span:nth-child(-n+3) { background: #426d0a; }
+[data-theme="dark"] :is(.search-box,.period-button,.filter-search,.filter-select,.month-filter,.goals-period) { background-color: var(--surface-muted); }
+[data-theme="dark"] :is(.auth-btn-primary,.auth-wallet-card,.budget-create-button,.goals-create-button,.moni-popup__button--primary,.primary-action,.avatar,.topbar-avatar,.moni-mobile-add,.settings-tab.is-active,.settings-btn-primary,.settings-avatar,.settings-popup__lime-btn,.settings-type-btn.is-active,.filter-add-button) {
+  --ink: #17250b;
+  color: #17250b;
+}
+[data-theme="dark"] .auth-wallet-card { --text-secondary: #354526; }
+[data-theme="dark"] .moni-popup__button--danger { color: #430b18; }
+[data-theme="dark"] img[src*="Lucide/"] { filter: brightness(0) invert(.92); }
+[data-theme="dark"] :is(.primary-action,.moni-mobile-add,.settings-tab.is-active,.auth-wallet-card,.settings-btn-primary,.filter-add-button,.moni-popup__button--primary) img { filter: brightness(.2); }
+[data-theme="dark"] :is(.brand,.moni-mobile-brand) {
+  background-image: url("../assets/01%20-%20logo/Reverse.svg");
+}
+[data-theme="dark"] .is-dark .theme-switch { background: var(--lime); border-color: transparent; }
+[data-theme="dark"] .is-dark .theme-switch::before { left: auto; right: 3px; background: #17250b; transform: none; }
+@media (max-width: 760px) {
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .sidebar-bottom {
+    display: block;
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .app-shell > .moni-mobile-toggle:checked ~ .sidebar .sidebar-bottom > :not(.theme-control) { display: none; }
+  .sidebar-bottom .theme-control { min-height: 44px; }
+}
+
+[data-theme="dark"] .auth-remember input:checked::after { background: #17250b; }
+[data-theme="dark"] .auth-shell .auth-brand span { color: #f5f6f3; }
+[data-theme="dark"] .dashboard .expense-progress { background: #649629; }
+[data-theme="dark"] .donut-chart,
+[data-theme="dark"] .donut-legend {
+  --green: #92cf2b;
+  --green-strong: #d3f99d;
+  --lime-chart: #568515;
+}
+[data-theme="dark"] .transaction-row { background: var(--page); }
+[data-theme="dark"] .transaction-row:hover { background: var(--surface-muted); }

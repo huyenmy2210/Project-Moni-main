@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>MONI — Ngân sách</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/01%20-%20logo/Favicon.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/budget.css">
+  <!-- MOBILE: BỔ SUNG — CSS riêng, không cần mobile.js -->
+  <link rel="stylesheet" href="../css/mobile.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/ledger.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- MOBILE: BỔ SUNG — header và menu CSS thuần -->
+    <input type="checkbox" id="moni-mobile-menu" class="moni-mobile-toggle"
+           aria-label="Mở hoặc đóng menu điều hướng" aria-controls="moni-mobile-navigation">
+    <header class="moni-mobile-header">
+      <a class="moni-mobile-brand" href="../index.html" aria-label="MONI, trang Tổng quan"></a>
+      <button class="moni-mobile-bell" type="button" data-open-popup="popup-notifications" aria-label="Thông báo">
+        <img src="../assets/Icon/Lucide/Communication/bell.svg" alt="">
+      </button>
+      <a class="moni-mobile-add" href="transactions.html" data-open-popup="popup-add-transaction">
+        <img src="../assets/Icon/Lucide/Actions/plus.svg" alt="">
+        <span>Thêm giao dịch</span>
+      </a>
+      <label for="moni-mobile-menu" class="moni-mobile-hamburger" title="Menu điều hướng">
+        <span aria-hidden="true"></span>
+      </label>
+    </header>
+    <!-- MOBILE: KẾT THÚC phần header -->
+    <aside class="sidebar" id="moni-mobile-navigation" aria-label="Thanh điều hướng chính">
+      <div class="sidebar-brand-row">
+        <a class="brand" href="../index.html" aria-label="MONI, trang Tổng quan"></a>
+
+        <!-- Checkbox và CSS điều khiển độ rộng thanh bên. -->
+        <input class="sidebar-toggle" type="checkbox" id="thu-gon" aria-label="Thu gọn thanh bên">
+        <label class="sidebar-collapse" for="thu-gon" title="Thu gọn hoặc mở rộng">
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-left.svg"
+            alt=""
+          >
+        </label>
+      </div>
+
+      <a class="primary-action" title="Thêm giao dịch" href="transactions.html" data-open-popup="popup-add-transaction">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Actions/plus.svg" alt="">
+        <span>Thêm giao dịch</span>
+      </a>
+
+      <p class="nav-caption">Quản lý tài chính</p>
+
+      <nav class="main-nav" aria-label="Quản lý tài chính">
+        <a class="nav-link" title="Tổng quan" href="../index.html">
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/Navigation/layout-dashboard.svg"
+            alt=""
+          >
+          <span>Tổng quan</span>
+        </a>
+
+        <a class="nav-link" title="Giao dịch" href="transactions.html">
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/Navigation/arrow-left-right.svg"
+            alt=""
+          >
+          <span>Giao dịch</span>
+        </a>
+
+        <a
+          class="nav-link is-active"
+          href="budget.html"
+          aria-current="page"
+        >
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/Navigation/chart-pie.svg"
+            alt=""
+          >
+          <span>Ngân sách</span>
+        </a>
+
+        <a class="nav-link" title="Mục tiêu tiết kiệm" href="goals.html">
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/Navigation/target.svg"
+            alt=""
+          >
+          <span>Mục tiêu tiết kiệm</span>
+        </a>
+      </nav>
+
+      <p class="nav-caption nav-caption-system">Hệ thống</p>
+
+      <nav class="system-nav" aria-label="Hệ thống">
+        <a class="nav-link" title="Cài đặt" href="settings.html">
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/Navigation/setting.svg"
+            alt=""
+          >
+          <span>Cài đặt</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="promo-card">
+          <p>Small steps.<br>Smart money.</p>
+          <div class="promo-lines" aria-hidden="true"></div>
+        </div>
+
+        <button class="theme-control" type="button" aria-label="Chế độ sáng">
+          <img
+            class="ui-icon"
+            src="../assets/Icon/Lucide/User%20%26%20Settings/sun.svg"
+            alt=""
+          >
+          <span class="theme-switch" aria-hidden="true"></span>
+          <span>Chế độ sáng</span>
+        </button>
+
+        <a class="profile-link" aria-label="Tài khoản" href="settings.html" data-open-popup="popup-account-menu">
+          <span class="avatar">AN</span>
+
+          <span class="profile-copy">
+            <strong>Minh An</strong>
+            <small>Tài khoản</small>
+          </span>
+
+          <span class="profile-chevron">
+            <img
+              class="ui-icon"
+              src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-down.svg"
+              alt=""
+            >
+          </span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h1>Ngân sách</h1>
+
+        <div class="topbar-actions">
+          <label class="search-box">
+            <img
+              class="ui-icon"
+              src="../assets/Icon/Lucide/Actions/search.svg"
+              alt=""
+            >
+            <input type="search" placeholder="Tìm kiếm..." aria-label="Tìm kiếm">
+          </label>
+
+          <button
+            class="icon-button notification-button"
+            type="button"
+            aria-label="Thông báo"
+            data-open-popup="popup-notifications"
+          >
+            <img
+              class="ui-icon"
+              src="../assets/Icon/Lucide/Communication/bell.svg"
+              alt=""
+            >
+          </button>
+
+          <a class="topbar-avatar" href="settings.html" aria-label="Tài khoản Minh An">
+            AN
+          </a>
+
+          <button
+            class="icon-button budget-account-menu"
+            type="button"
+            aria-label="Mở menu tài khoản"
+            data-open-popup="popup-account-menu"
+          >
+            <img
+              class="ui-icon"
+              src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-down.svg"
+              alt=""
+            >
+          </button>
+        </div>
+      </header>
+
+      <section class="budget-page" aria-label="Quản lý ngân sách">
+        <section class="budget-overview-grid" aria-label="Tổng quan ngân sách tháng">
+          <article class="budget-spent-card">
+            <div class="budget-spent-heading">
+              <img
+                class="ui-icon"
+                src="../assets/Icon/Lucide/Wallet/wallet.svg"
+                alt=""
+              >
+              <h2>Đã chi trong tháng</h2>
+            </div>
+
+            <strong class="budget-spent-total">6.950.000 VND</strong>
+
+            <p class="budget-limit">Hạn mức 9.000.000 VND</p>
+            <p class="budget-remaining">
+              Còn lại <strong>2.050.000 VND</strong>
+            </p>
+
+            <div class="budget-spent-bars" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </article>
+
+          <article class="budget-usage-card surface-card">
+            <div
+              class="budget-usage-ring"
+              role="img"
+              aria-label="Đã sử dụng 77,2 phần trăm ngân sách"
+            >
+              <span>77,2%</span>
+            </div>
+
+            <div class="budget-usage-copy">
+              <h2>Mức sử dụng</h2>
+              <p>Chi phí nhà ở đã vượt hạn mức 200.000 VND.</p>
+              <a class="budget-transactions-link" href="transactions.html">
+                Xem giao dịch
+              </a>
+            </div>
+          </article>
+        </section>
+
+        <section class="category-budget-section" aria-labelledby="category-budget-title">
+          <div class="budget-section-heading">
+            <h2 id="category-budget-title">Theo danh mục</h2>
+
+            <div class="budget-heading-actions">
+              <div class="budget-period" aria-label="Kỳ ngân sách">
+
+                <button
+                  class="budget-period-trigger"
+                  type="button"
+                  data-open-popup="popup-budget-month"
+                  aria-label="Chọn tháng"
+                >
+                  <img
+                    class="ui-icon budget-calendar-icon"
+                    src="../assets/Icon/Lucide/Transaction/calendar-days.svg"
+                    alt=""
+                  >
+
+                  <strong id="selected-budget-period">Tháng 12/2026</strong>
+
+                  <img
+                    class="ui-icon"
+                    src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-down.svg"
+                    alt=""
+                  >
+                </button>
+
+
+                </div>
+
+              <button
+                class="budget-create-button"
+                type="button"
+                data-open-popup="popup-create-budget"
+              >
+                Tạo ngân sách
+              </button>
+            </div>
+          </div>
+
+          <div class="category-budget-grid">
+            <article
+              class="category-budget-card surface-card"
+              data-budget-detail
+              data-name="Ăn uống"
+              data-limit="4.000.000 VND"
+              data-edit-limit="4.500.000 VND"
+              data-spent="2.000.000 VND"
+              data-diff-label="Còn lại"
+              data-diff-value="2.000.000 VND"
+              data-diff-over="false"
+              data-period="Tháng 12, 2026"
+            >
+              <div class="category-budget-title">
+                <span class="category-icon">
+                  <img
+                    class="ui-icon"
+                    src="../assets/Icon/Lucide/Category/Outline.svg"
+                    alt=""
+                  >
+                </span>
+                <h3>Ăn uống</h3>
+                <button
+                  class="category-menu"
+                  type="button"
+                  aria-label="Tùy chọn ngân sách Ăn uống"
+                >
+                  <span aria-hidden="true">•••</span>
+                </button>
+              </div>
+
+              <div class="category-budget-value">
+                <strong>2.000.000 VND</strong>
+                <span>50%</span>
+              </div>
+
+              <div class="category-progress">
+                <span class="progress-green" style="width: 50%"></span>
+              </div>
+
+              <p class="category-limit">Hạn mức 4.000.000 VND</p>
+              <p class="category-status status-good">Trong hạn mức</p>
+            </article>
+
+            <article
+              class="category-budget-card surface-card"
+              data-budget-detail
+              data-name="Di chuyển"
+              data-limit="1.000.000 VND"
+              data-edit-limit="1.200.000 VND"
+              data-spent="750.000 VND"
+              data-diff-label="Còn lại"
+              data-diff-value="250.000 VND"
+              data-diff-over="false"
+              data-period="Tháng 12, 2026"
+            >
+              <div class="category-budget-title">
+                <span class="category-icon">
+                  <img
+                    class="ui-icon"
+                    src="../assets/Icon/Lucide/Category/car.svg"
+                    alt=""
+                  >
+                </span>
+                <h3>Di chuyển</h3>
+                <button
+                  class="category-menu"
+                  type="button"
+                  aria-label="Tùy chọn ngân sách Di chuyển"
+                >
+                  <span aria-hidden="true">•••</span>
+                </button>
+              </div>
+
+              <div class="category-budget-value">
+                <strong>750.000 VND</strong>
+                <span class="value-warning">75%</span>
+              </div>
+
+              <div class="category-progress">
+                <span class="progress-warning" style="width: 75%"></span>
+              </div>
+
+              <p class="category-limit">Hạn mức 1.000.000 VND</p>
+              <p class="category-status status-warning">Sắp chạm hạn mức</p>
+            </article>
+
+            <article
+              class="category-budget-card surface-card"
+              data-budget-detail
+              data-name="Nhà ở"
+              data-limit="4.000.000 VND"
+              data-edit-limit="4.500.000 VND"
+              data-spent="4.200.000 VND"
+              data-diff-label="Đã vượt"
+              data-diff-value="200.000 VND"
+              data-diff-over="true"
+              data-period="Tháng 12, 2026"
+            >
+              <div class="category-budget-title">
+                <span class="category-icon">
+                  <img
+                    class="ui-icon"
+                    src="../assets/Icon/Lucide/Category/house.svg"
+                    alt=""
+                  >
+                </span>
+                <h3>Nhà ở</h3>
+                <button
+                  class="category-menu"
+                  type="button"
+                  aria-label="Tùy chọn ngân sách Nhà ở"
+                >
+                  <span aria-hidden="true">•••</span>
+                </button>
+              </div>
+
+              <div class="category-budget-value">
+                <strong>4.200.000 VND</strong>
+                <span class="value-over">105%</span>
+              </div>
+
+              <div class="category-progress">
+                <span class="progress-over" style="width: 100%"></span>
+              </div>
+
+              <p class="category-limit">Hạn mức 4.000.000 VND</p>
+              <p class="category-status status-over">Vượt 200.000 VND</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <footer class="page-footer budget-footer">
+        <div class="budget-footer-brand">
+          <strong class="footer-brand">MONI</strong>
+          <span>© 2026 MONI</span>
+        </div>
+
+        <nav aria-label="Liên kết cuối trang">
+          <a href="#">Trợ giúp</a>
+          <a href="#">Chính sách bảo mật</a>
+          <a href="#">Điều khoản sử dụng</a>
+        </nav>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ==================== 1. POPUP NGÂN SÁCH THEO THÁNG ==================== -->
+  <dialog class="moni-popup budget-month-popup" id="popup-budget-month" aria-labelledby="budget-month-title">
+    <div class="moni-popup__header">
+      <h2 id="budget-month-title">Ngân sách theo tháng</h2>
+      <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+      </button>
+    </div>
+
+    <div class="moni-popup__body">
+      <p class="budget-month-note">Năm 2026 · Tháng 12 là kỳ hiện tại</p>
+
+      <div class="budget-month-grid">
+        <button class="month-option" type="button" data-month="1">Tháng 1</button>
+        <button class="month-option" type="button" data-month="2">Tháng 2</button>
+        <button class="month-option" type="button" data-month="3">Tháng 3</button>
+        <button class="month-option" type="button" data-month="4">Tháng 4</button>
+        <button class="month-option" type="button" data-month="5">Tháng 5</button>
+        <button class="month-option" type="button" data-month="6">Tháng 6</button>
+        <button class="month-option" type="button" data-month="7">Tháng 7</button>
+        <button class="month-option" type="button" data-month="8">Tháng 8</button>
+        <button class="month-option" type="button" data-month="9">Tháng 9</button>
+        <button class="month-option" type="button" data-month="10">Tháng 10</button>
+        <button class="month-option" type="button" data-month="11">Tháng 11</button>
+        <button class="month-option is-active" type="button" data-month="12">Tháng 12</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== 2. POPUP TẠO NGÂN SÁCH ==================== -->
+  <dialog class="moni-popup budget-form-popup" id="popup-create-budget" aria-labelledby="create-budget-title">
+    <form id="form-create-budget">
+      <div class="moni-popup__header">
+        <h2 id="create-budget-title">Tạo ngân sách</h2>
+        <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+        </button>
+      </div>
+
+      <div class="moni-popup__body">
+        <div class="budget-field">
+          <label for="create-category">Danh mục chi tiêu</label>
+          <div class="budget-input-wrap is-select">
+            <img class="ui-icon" src="../assets/Icon/Lucide/Category/Outline.svg" alt="">
+            <select id="create-category">
+              <option value="Giáo dục" selected>Giáo dục</option>
+              <option value="Ăn uống">Ăn uống</option>
+              <option value="Di chuyển">Di chuyển</option>
+              <option value="Nhà ở">Nhà ở</option>
+            </select>
+            <img class="ui-icon budget-select-arrow" src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-down.svg" alt="">
+          </div>
+        </div>
+
+        <div class="budget-field">
+          <label for="create-limit">Hạn mức</label>
+          <div class="budget-input-wrap is-filled">
+            <img class="ui-icon" src="../assets/Icon/Lucide/Finance/banknote.svg" alt="">
+            <input id="create-limit" type="text" value="500.000 VND" placeholder="Nhập hạn mức...">
+          </div>
+        </div>
+
+        <div class="budget-field">
+          <label for="create-period">Kỳ ngân sách</label>
+          <div class="budget-input-wrap is-select">
+            <img class="ui-icon" src="../assets/Icon/Lucide/Transaction/calendar-days.svg" alt="">
+            <select id="create-period">
+              <option value="Tháng 12, 2026" selected>Tháng 12, 2026</option>
+              <option value="Tháng 11, 2026">Tháng 11, 2026</option>
+              <option value="Tháng 10, 2026">Tháng 10, 2026</option>
+            </select>
+            <img class="ui-icon budget-select-arrow" src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-down.svg" alt="">
+          </div>
+        </div>
+      </div>
+
+      <div class="moni-popup__footer">
+        <button class="budget-text-btn" type="button" data-close-popup>Hủy</button>
+        <button class="moni-popup__button moni-popup__button--primary" type="submit">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== 3. POPUP CHI TIẾT NGÂN SÁCH (DÙNG CHUNG ĂN UỐNG / DI CHUYỂN / NHÀ Ở) ==================== -->
+  <dialog class="moni-popup budget-detail-popup" id="popup-budget-detail" aria-labelledby="detail-budget-title">
+    <div class="moni-popup__header">
+      <h2 id="detail-budget-title">Ăn uống</h2>
+      <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+      </button>
+    </div>
+
+    <div class="moni-popup__body">
+      <dl class="budget-detail-list">
+        <div class="budget-detail-row">
+          <dt>Hạn mức</dt>
+          <dd id="detail-budget-limit">4.000.000 VND</dd>
+        </div>
+        <div class="budget-detail-row">
+          <dt>Đã chi</dt>
+          <dd id="detail-budget-spent">2.000.000 VND</dd>
+        </div>
+        <div class="budget-detail-row">
+          <dt id="detail-budget-diff-label">Còn lại</dt>
+          <dd id="detail-budget-diff-value">2.000.000 VND</dd>
+        </div>
+        <div class="budget-detail-row">
+          <dt>Kỳ</dt>
+          <dd id="detail-budget-period">Tháng 12, 2026</dd>
+        </div>
+      </dl>
+
+      <button class="budget-outline-btn" type="button" id="btn-open-edit-budget">Chỉnh sửa</button>
+    </div>
+
+    <div class="moni-popup__footer budget-detail-footer">
+      <button class="budget-text-btn" type="button" data-close-popup>Đóng</button>
+      <button class="budget-danger-outline-btn" type="button" id="btn-open-delete-budget">Xóa</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== 4. POPUP SỬA NGÂN SÁCH ==================== -->
+  <dialog class="moni-popup budget-form-popup" id="popup-edit-budget" aria-labelledby="edit-budget-title">
+    <form id="form-edit-budget">
+      <div class="moni-popup__header">
+        <h2 id="edit-budget-title">Sửa ngân sách</h2>
+        <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+          <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+        </button>
+      </div>
+
+      <div class="moni-popup__body">
+        <div class="budget-field">
+          <label for="edit-category">Danh mục chi tiêu</label>
+          <div class="budget-input-wrap is-select">
+            <img class="ui-icon" src="../assets/Icon/Lucide/Category/Outline.svg" alt="">
+            <select id="edit-category">
+              <option value="Ăn uống">Ăn uống</option>
+              <option value="Di chuyển">Di chuyển</option>
+              <option value="Nhà ở">Nhà ở</option>
+              <option value="Giáo dục">Giáo dục</option>
+            </select>
+            <img class="ui-icon budget-select-arrow" src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-down.svg" alt="">
+          </div>
+        </div>
+
+        <div class="budget-field">
+          <label for="edit-limit">Hạn mức</label>
+          <div class="budget-input-wrap is-filled">
+            <img class="ui-icon" src="../assets/Icon/Lucide/Finance/banknote.svg" alt="">
+            <input id="edit-limit" type="text" value="4.500.000 VND" placeholder="Nhập hạn mức...">
+          </div>
+        </div>
+
+        <div class="budget-field">
+          <label for="edit-period">Kỳ ngân sách</label>
+          <div class="budget-input-wrap is-select">
+            <img class="ui-icon" src="../assets/Icon/Lucide/Transaction/calendar-days.svg" alt="">
+            <select id="edit-period">
+              <option value="Tháng 12, 2026" selected>Tháng 12, 2026</option>
+              <option value="Tháng 11, 2026">Tháng 11, 2026</option>
+              <option value="Tháng 10, 2026">Tháng 10, 2026</option>
+            </select>
+            <img class="ui-icon budget-select-arrow" src="../assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-down.svg" alt="">
+          </div>
+        </div>
+      </div>
+
+      <div class="moni-popup__footer">
+        <button class="budget-text-btn" type="button" data-close-popup>Hủy</button>
+        <button class="moni-popup__button moni-popup__button--primary" type="submit">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== 5. POPUP ĐÃ LƯU THAY ĐỔI ==================== -->
+  <dialog class="moni-popup budget-saved-popup" id="popup-budget-saved" aria-labelledby="budget-saved-title">
+    <div class="moni-popup__header">
+      <h2 id="budget-saved-title">Đã lưu thay đổi</h2>
+      <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+      </button>
+    </div>
+
+    <div class="moni-popup__body">
+      <dl class="budget-detail-list">
+        <div class="budget-detail-row">
+          <dt>Danh mục</dt>
+          <dd id="saved-budget-category">Ăn uống</dd>
+        </div>
+        <div class="budget-detail-row">
+          <dt>Hạn mức</dt>
+          <dd id="saved-budget-limit">4.500.000 VND</dd>
+        </div>
+        <div class="budget-detail-row">
+          <dt>Đã chi</dt>
+          <dd id="saved-budget-spent">2.000.000 VND</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="moni-popup__footer">
+      <button class="moni-popup__button moni-popup__button--primary" type="button" data-close-popup>Đóng</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== 6. POPUP XÁC NHẬN XÓA NGÂN SÁCH ==================== -->
+  <dialog class="moni-popup budget-delete-popup" id="popup-delete-budget" aria-labelledby="delete-budget-title">
+    <div class="moni-popup__header">
+      <h2 id="delete-budget-title">Xóa ngân sách?</h2>
+      <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+      </button>
+    </div>
+
+    <div class="moni-popup__body">
+      <p class="budget-delete-name" id="delete-budget-name">Ăn uống</p>
+      <p class="budget-delete-note">Các giao dịch đã ghi vẫn được giữ lại.</p>
+
+      <dl class="budget-detail-list">
+        <div class="budget-detail-row">
+          <dt>Đã chi</dt>
+          <dd id="delete-budget-spent">2.000.000 VND</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="moni-popup__footer">
+      <button class="budget-text-btn" type="button" data-close-popup>Hủy</button>
+      <button class="budget-danger-outline-btn" type="button" id="btn-confirm-delete-budget">Xác nhận xóa</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== 7. POPUP ĐÃ XÓA NGÂN SÁCH ==================== -->
+  <dialog class="moni-popup budget-deleted-popup" id="popup-budget-deleted" aria-labelledby="budget-deleted-title">
+    <div class="moni-popup__header">
+      <h2 id="budget-deleted-title">Đã xóa ngân sách</h2>
+      <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+      </button>
+    </div>
+
+    <div class="moni-popup__body">
+      <p class="budget-delete-note">Lịch sử giao dịch vẫn được giữ lại.</p>
+    </div>
+
+    <div class="moni-popup__footer">
+      <button class="moni-popup__button moni-popup__button--primary" type="button" data-close-popup>Đóng</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== 8. POPUP CHUNG: THÊM GIAO DỊCH (GIỐNG Y TRANG TỔNG QUAN) ==================== -->
+  <dialog class="moni-popup tx-type-popup" id="popup-add-transaction" aria-labelledby="tx-type-title">
+    <div class="moni-popup__header">
+      <h2 id="tx-type-title">Thêm giao dịch</h2>
+      <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+      </button>
+    </div>
+
+    <div class="moni-popup__body">
+      <p class="tx-type-popup__desc">Chọn loại giao dịch để tiếp tục.</p>
+
+      <div class="tx-type-popup__list">
+        <a class="tx-type-option" data-loai="expense" href="transactions.html?type=expense">Chi tiêu</a>
+        <a class="tx-type-option" data-loai="income" href="transactions.html?type=income">Thu nhập</a>
+        <a class="tx-type-option" data-loai="transfer" href="transactions.html?type=transfer">Chuyển tiền giữa ví</a>
+      </div>
+    </div>
+
+    <div class="moni-popup__footer">
+      <button class="moni-popup__button moni-popup__button--primary" type="button" data-close-popup>Đóng</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== 9. POPUP CHUNG: MENU TÀI KHOẢN (GIỐNG Y TRANG TỔNG QUAN) ==================== -->
+  <dialog class="moni-popup account-popup" id="popup-account-menu" aria-label="Menu tài khoản">
+    <div class="account-popup__profile">
+      <span class="avatar" aria-hidden="true">AN</span>
+      <strong>Minh An</strong>
+    </div>
+
+    <nav class="account-popup__nav">
+      <a class="account-popup__item" href="settings.html#profile">
+        <img class="ui-icon" src="../assets/Icon/Lucide/User%20%26%20Settings/user.svg" alt="">
+        <span>Hồ sơ cá nhân</span>
+      </a>
+      <a class="account-popup__item" href="settings.html#wallets">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/wallet.svg" alt="">
+        <span>Quản lý ví</span>
+      </a>
+      <a class="account-popup__item" href="settings.html">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Navigation/setting.svg" alt="">
+        <span>Cài đặt</span>
+      </a>
+      <a class="account-popup__item account-popup__logout" href="login.html">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Arrows%20%26%20Direction/arrow-right.svg" alt="">
+        <span>Đăng xuất</span>
+      </a>
+    </nav>
+  </dialog>
+
+  <!-- ==================== 10. POPUP CHUNG: THÔNG BÁO (GIỐNG Y TRANG TỔNG QUAN) ==================== -->
+  <dialog class="moni-popup notif-popup" id="popup-notifications" aria-labelledby="notif-title">
+    <div class="moni-popup__header">
+      <h2 id="notif-title">Thông báo</h2>
+      <button class="moni-popup__close" type="button" data-close-popup aria-label="Đóng">
+        <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-x.svg" alt="">
+      </button>
+    </div>
+
+    <div class="moni-popup__body">
+      <ul class="notif-list">
+        <li class="notif-item is-unread">
+          <span class="notif-item__icon is-warning">
+            <img class="ui-icon" src="../assets/Icon/Lucide/Status/triangle-alert.svg" alt="">
+          </span>
+          <div class="notif-item__copy">
+            <strong>Nhà ở vượt hạn mức</strong>
+            <small>Vượt 200.000 VND trong tháng 12</small>
+          </div>
+        </li>
+
+        <li class="notif-item is-unread">
+          <span class="notif-item__icon">
+            <img class="ui-icon" src="../assets/Icon/Lucide/Navigation/target.svg" alt="">
+          </span>
+          <div class="notif-item__copy">
+            <strong>Quỹ dự phòng</strong>
+            <small>Đã đạt mục tiêu tiết kiệm</small>
+          </div>
+        </li>
+
+        <li class="notif-item is-unread">
+          <span class="notif-item__icon">
+            <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/wallet.svg" alt="">
+          </span>
+          <div class="notif-item__copy">
+            <strong>Đã nhận lương tháng 12</strong>
+            <small>+8.200.000 VND vào ví Ngân hàng</small>
+          </div>
+        </li>
+      </ul>
+
+      <button class="notif-mark-read" type="button" id="btn-mark-all-read">
+        Đánh dấu tất cả đã đọc
+      </button>
+    </div>
+  </dialog>
+
+  <script src="../js/popup.js"></script>
+  <script src="../js/budget.js"></script>
+
+  <!-- Thêm khoản chi: chỉ hiển thị một bước tại một thời điểm. -->
+  <dialog class="ledger them-giao-dich" id="them-expense" aria-label="Thêm khoản chi">
+      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
+      <form class="nhap">
+        <header>
+          <h2>Thêm khoản chi</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <section>
+          <label>Số tiền
+            <span class="ledger-money">
+              <input name="amount" inputmode="numeric" pattern="[1-9][0-9]*([.][0-9]{3})*" title="Nhập số tiền dương, ví dụ 45000 hoặc 45.000" value="45.000" maxlength="16" required>
+              <span>VND</span>
+            </span>
+          </label>
+          <label>Ví chi
+            <select name="wallet">
+              <option>Ví cá nhân</option>
+              <option>Ngân hàng</option>
+            </select>
+          </label>
+          <label>Danh mục chi tiêu
+            <select name="category">
+              <option>Ăn uống</option>
+              <option>Di chuyển</option>
+              <option>Nhà ở</option>
+              <option>Giáo dục</option>
+              <option>Mua sắm</option>
+            </select>
+          </label>
+          <label>Tên giao dịch
+            <input name="note" maxlength="100" value="Cà phê sáng" required>
+          </label>
+          <label>Ngày giao dịch
+            <input name="date" type="date" value="2026-12-20" required>
+          </label>
+        </section>
+        <footer>
+          <button type="button" class="dong">Hủy</button>
+          <button type="submit">Tiếp tục</button>
+        </footer>
+      </form>
+
+      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
+      <div class="xac-nhan" hidden>
+        <header>
+          <h2>Xác nhận khoản chi</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="ledger-review">
+          <div><span>Số tiền</span><strong class="so-tien"></strong></div>
+          <div><span>Ví chi</span><strong class="vi"></strong></div>
+          <div><span>Danh mục chi tiêu</span><strong class="phan-loai"></strong></div>
+          <div><span>Ngày</span><strong class="ngay"></strong></div>
+          <div><span>Tên giao dịch</span><strong class="ghi-chu"></strong></div>
+          <p>Khoản chi sẽ được trừ từ ví đã chọn.</p>
+        </div>
+        <footer>
+          <button type="button" class="sua">Sửa</button>
+          <button type="button" class="luu">Lưu giao dịch</button>
+        </footer>
+      </div>
+
+      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
+      <div class="ket-qua" hidden>
+        <header>
+          <h2>Đã ghi nhận khoản chi</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="ledger-review">
+          <p>Thao tác minh họa đã hoàn tất. Số dư và lịch sử mẫu được giữ nguyên.</p>
+        </div>
+        <footer><button type="button" class="dong">Đóng</button></footer>
+      </div>
+  </dialog>
+
+  <!-- Thêm thu nhập: chỉ hiển thị một bước tại một thời điểm. -->
+  <dialog class="ledger them-giao-dich" id="them-income" aria-label="Thêm thu nhập">
+      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
+      <form class="nhap">
+        <header>
+          <h2>Thêm thu nhập</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <section>
+          <label>Số tiền
+            <span class="ledger-money">
+              <input name="amount" inputmode="numeric" pattern="[1-9][0-9]*([.][0-9]{3})*" title="Nhập số tiền dương, ví dụ 45000 hoặc 45.000" value="2.500.000" maxlength="16" required>
+              <span>VND</span>
+            </span>
+          </label>
+          <label>Ví nhận
+            <select name="wallet">
+              <option>Ngân hàng</option>
+              <option>Ví cá nhân</option>
+            </select>
+          </label>
+          <label>Danh mục thu nhập
+            <select name="category">
+              <option>Thưởng</option>
+              <option>Lương</option>
+              <option>Lãi tiết kiệm</option>
+            </select>
+          </label>
+          <label>Ghi chú
+            <input name="note" maxlength="100" value="Thưởng dự án">
+          </label>
+          <label>Ngày giao dịch
+            <input name="date" type="date" value="2026-12-20" required>
+          </label>
+        </section>
+        <footer>
+          <button type="button" class="dong">Hủy</button>
+          <button type="submit">Tiếp tục</button>
+        </footer>
+      </form>
+
+      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
+      <div class="xac-nhan" hidden>
+        <header>
+          <h2>Xác nhận thu nhập</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="ledger-review">
+          <div><span>Số tiền</span><strong class="so-tien"></strong></div>
+          <div><span>Ví nhận</span><strong class="vi"></strong></div>
+          <div><span>Danh mục thu nhập</span><strong class="phan-loai"></strong></div>
+          <div><span>Ngày</span><strong class="ngay"></strong></div>
+          <div><span>Ghi chú</span><strong class="ghi-chu"></strong></div>
+          <p>Khoản thu sẽ được cộng vào ví nhận.</p>
+        </div>
+        <footer>
+          <button type="button" class="sua">Sửa</button>
+          <button type="button" class="luu">Xác nhận</button>
+        </footer>
+      </div>
+
+      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
+      <div class="ket-qua" hidden>
+        <header>
+          <h2>Đã ghi nhận thu nhập</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="ledger-review">
+          <p>Thao tác minh họa đã hoàn tất. Số dư và lịch sử mẫu được giữ nguyên.</p>
+        </div>
+        <footer><button type="button" class="dong">Đóng</button></footer>
+      </div>
+  </dialog>
+
+  <!-- Chuyển tiền: chỉ hiển thị một bước tại một thời điểm. -->
+  <dialog class="ledger them-giao-dich" id="them-transfer" aria-label="Chuyển tiền">
+      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
+      <form class="nhap">
+        <header>
+          <h2>Chuyển tiền</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <section>
+          <label>Số tiền
+            <span class="ledger-money">
+              <input name="amount" inputmode="numeric" pattern="[1-9][0-9]*([.][0-9]{3})*" title="Nhập số tiền dương, ví dụ 45000 hoặc 45.000" value="500.000" maxlength="16" required>
+              <span>VND</span>
+            </span>
+          </label>
+          <label>Ví chuyển
+            <select name="wallet">
+              <option>Ví cá nhân</option>
+              <option>Ngân hàng</option>
+            </select>
+          </label>
+          <label>Ví nhận
+            <select name="category">
+              <option>Ngân hàng</option>
+              <option>Ví cá nhân</option>
+            </select>
+          </label>
+          <label>Ghi chú
+            <input name="note" maxlength="100" value="Chuyển sang ngân hàng">
+          </label>
+          <label>Ngày giao dịch
+            <input name="date" type="date" value="2026-12-20" required>
+          </label>
+        </section>
+        <footer>
+          <button type="button" class="dong">Hủy</button>
+          <button type="submit">Tiếp tục</button>
+        </footer>
+      </form>
+
+      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
+      <div class="xac-nhan" hidden>
+        <header>
+          <h2>Xác nhận chuyển tiền</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="ledger-review">
+          <div><span>Số tiền</span><strong class="so-tien"></strong></div>
+          <div><span>Ví chuyển</span><strong class="vi"></strong></div>
+          <div><span>Ví nhận</span><strong class="phan-loai"></strong></div>
+          <div><span>Ngày</span><strong class="ngay"></strong></div>
+          <div><span>Ghi chú</span><strong class="ghi-chu"></strong></div>
+          <p>Chuyển giữa hai ví không làm thay đổi tổng số dư.</p>
+        </div>
+        <footer>
+          <button type="button" class="sua">Sửa</button>
+          <button type="button" class="luu">Xác nhận</button>
+        </footer>
+      </div>
+
+      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
+      <div class="ket-qua" hidden>
+        <header>
+          <h2>Đã chuyển tiền</h2>
+          <button type="button" class="dong" data-dismiss aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 9 6 6m0-6-6 6"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="ledger-review">
+          <p>Thao tác minh họa đã hoàn tất. Số dư và lịch sử mẫu được giữ nguyên.</p>
+        </div>
+        <footer><button type="button" class="dong">Đóng</button></footer>
+      </div>
+  </dialog>
+
+  <script src="../js/ledger.js"></script>
+</body>
+</html>

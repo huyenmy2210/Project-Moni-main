@@ -1,0 +1,532 @@
+.auth-shell {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: minmax(360px, 41%) minmax(0, 1fr);
+  background: var(--page);
+}
+
+
+/* ==================== CỘT TRÁI (DARK HERO) ==================== */
+.auth-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 40px 0 0;
+  background: var(--ink);
+  color: var(--surface);
+}
+
+
+.auth-brand {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin: 0 64px;
+}
+
+
+.auth-brand img {
+  width: 44px;
+  height: 44px;
+  display: block;
+  flex-shrink: 0;
+}
+
+
+.auth-brand span {
+  color: var(--surface);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+
+.auth-hero__copy {
+  position: relative;
+  z-index: 2;
+  margin: auto 0;
+  padding: 48px 64px 32px;
+}
+
+
+.auth-hero__copy h1 {
+  margin: 0 0 22px;
+  color: var(--lime);
+  font-size: clamp(38px, 4.45vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+
+.auth-hero__copy p {
+  max-width: 340px;
+  margin: 0;
+  color: #e4e8e1;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+
+.auth-hero__lines {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 644 / 260;
+  max-height: 300px;
+  transform: scale(1.32);
+  transform-origin: center bottom;
+  flex: 0 0 auto;
+  margin-top: 12px;
+  background: url("../assets/02%20-%20Graphics/Flow%20Lines.svg") center bottom / 100% auto no-repeat;
+  pointer-events: none;
+}
+
+
+/* ==================== CỘT PHẢI (FORM CARD) ==================== */
+.auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--page);
+}
+
+
+.auth-card {
+  width: min(500px, 100%);
+  padding: 40px;
+  border-radius: var(--radius-lg);
+}
+
+
+.auth-card__title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+
+.auth-card__subtitle {
+  margin: 8px 0 22px;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+
+
+/* ==================== FORM TẠO TÀI KHOẢN ==================== */
+.auth-form {
+  display: grid;
+  gap: 16px;
+}
+
+
+.auth-field {
+  display: grid;
+  gap: 7px;
+}
+
+
+.auth-field label {
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+
+.auth-input-wrap {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+}
+
+
+.auth-input-wrap:focus-within {
+  border-color: var(--green);
+  background: var(--surface);
+}
+
+
+.auth-input-wrap.is-error {
+  border-color: light-dark(#d14361, #ff96ac);
+  background: var(--surface);
+}
+
+
+.auth-input-wrap .ui-icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.78;
+}
+
+
+.auth-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 450;
+}
+
+
+.auth-input-wrap input::placeholder {
+  color: var(--text-muted);
+}
+
+
+.auth-input-wrap input:focus-visible {
+  outline: 0;
+}
+
+
+.auth-eye-btn {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+
+.auth-eye-btn:hover {
+  background: rgb(20 23 19 / 6%);
+}
+
+
+.auth-error {
+  margin: 0;
+  color: light-dark(#d14361, #ff96ac);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+.auth-error[hidden] {
+  display: none;
+}
+
+
+/* ==================== NÚT & LIÊN KẾT ==================== */
+.auth-btn-primary {
+  display: inline-flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+
+.auth-btn-primary:hover {
+  background: var(--lime-hover);
+  color: var(--ink);
+}
+
+
+.auth-btn-secondary {
+  display: inline-flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 550;
+}
+
+
+.auth-btn-secondary:hover {
+  background: var(--lime-soft);
+  color: var(--ink);
+}
+
+
+.auth-btn-secondary .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+
+.auth-back-link {
+  display: block;
+  width: fit-content;
+  margin: 22px auto 0;
+  color: var(--blue);
+  font-size: var(--text-xs);
+  font-weight: 550;
+  text-align: center;
+}
+
+
+.auth-back-link:hover {
+  text-decoration: underline;
+  color: var(--blue);
+}
+
+
+/* ==================== TRANG XÁC THỰC VÍ TIỀN MẶT ==================== */
+.auth-wallet-badge {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--lime-soft);
+}
+
+
+.auth-wallet-badge .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+
+
+.auth-wallet-card {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border-radius: 20px;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+
+.auth-wallet-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+
+.auth-wallet-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  font-weight: 550;
+}
+
+
+.auth-wallet-card__title .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+
+.auth-wallet-card__more {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+
+.auth-wallet-card__balance {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+
+.auth-wallet-card__meta {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+
+.auth-verify-actions {
+  display: grid;
+  gap: 12px;
+}
+
+
+/* ==================== ĐĂNG NHẬP & QUÊN MẬT KHẨU ==================== */
+.auth-card[hidden] {
+  display: none;
+}
+
+
+.auth-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-xs);
+}
+
+
+.auth-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+
+.auth-remember input {
+  appearance: none;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-muted);
+  cursor: pointer;
+}
+
+
+.auth-remember input:checked {
+  border-color: var(--lime);
+  background: var(--lime);
+}
+
+
+.auth-remember input:checked::after {
+  position: absolute;
+  inset: 4px;
+  border-radius: 2px;
+  background: var(--ink);
+  content: "";
+}
+
+
+.auth-inline-link {
+  color: var(--blue);
+  font-size: var(--text-xs);
+  font-weight: 550;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+
+.auth-inline-link:hover {
+  text-decoration: underline;
+  color: var(--blue);
+}
+
+
+.auth-switch-text {
+  margin: 22px 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+
+.auth-switch-text a {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+
+.auth-switch-text a:hover {
+  text-decoration: underline;
+  color: var(--blue);
+}
+
+
+.auth-resend-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+
+.auth-resend-btn:hover {
+  text-decoration: underline;
+}
+
+
+.auth-resend-note {
+  margin: 8px 0 0;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+.auth-resend-note[hidden] {
+  display: none;
+}
+
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+  .auth-shell {
+    grid-template-columns: minmax(0,1fr);
+    align-content: start;
+  }
+  .auth-shell .auth-hero {
+    background: var(--page);
+    padding: 16px 0;
+    align-items: center;
+    min-height: 0;
+  }
+  .auth-hero__copy, .auth-hero__lines { display: none; }
+  .auth-brand { gap: 8px; margin: 0; }
+  .auth-brand img { width: 32px; height: 32px; }
+  .auth-shell .auth-brand span { color: var(--ink); font-size: 26px; }
+  .auth-panel { padding: 0 16px 24px; align-items: flex-start; }
+  .auth-card { padding: 20px 16px; }
+  .auth-card__title { font-size: 24px; }
+  .auth-card input:not([type="checkbox"]) { font-size: 16px; }
+}
+
+@media (min-width: 901px) and (max-width: 1150px) {
+  .auth-hero__copy { padding-inline: 32px; }
+  .auth-brand { margin-inline: 32px; }
+}
+
+/* Liên kết về Tổng quan dùng cùng kiểu với nút trong form. */
+.auth-verify-actions a { display: flex; align-items: center; justify-content: center; text-decoration: none; }

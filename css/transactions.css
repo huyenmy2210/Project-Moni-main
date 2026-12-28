@@ -1,0 +1,982 @@
+.transactions-content {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 14px 0 22px;
+}
+
+/* Thẻ tổng quan */
+.transaction-overview {
+  display: grid;
+  grid-template-columns: minmax(330px, 0.72fr) minmax(420px, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.net-flow-card {
+  position: relative;
+  min-height: 216px;
+  overflow: hidden;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.net-flow-title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.net-flow-title h2 {
+  color: var(--surface);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.trend-arrow {
+  color: var(--lime);
+  font-size: 19px;
+}
+
+.net-flow-total {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin: 10px 0;
+  color: var(--lime);
+  font-size: clamp(27px, 2.5vw, 39px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.flow-details {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.flow-details div,
+.row-description,
+.row-amount {
+  display: grid;
+  gap: 2px;
+}
+
+.flow-details span {
+  color: #c5d0bf;
+  font-size: var(--text-xs);
+}
+
+.flow-details strong {
+  color: var(--surface);
+  font-weight: 550;
+}
+
+.moni-watermark {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 75px;
+  height: 60px;
+  object-fit: contain;
+  opacity: 0.34;
+  filter: brightness(0) saturate(100%) invert(83%) sepia(45%)
+    saturate(680%) hue-rotate(31deg) brightness(104%) contrast(96%);
+
+}
+
+.moni-pattern {
+  position: absolute;
+  right: -8px;
+  bottom: 10px;
+  left: 48px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.cashflow-chart {
+  display: flex;
+  min-height: 216px;
+  flex-direction: column;
+  padding: 20px 24px 16px;
+}
+
+.chart-heading,
+.chart-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chart-heading h2 {
+  font-size: var(--text-lg);
+  font-weight: 550;
+}
+
+.chart-heading > span,
+.chart-footer {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.chart-plot {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 16px 18px 3px;
+}
+
+.chart-group {
+  display: grid;
+  min-width: 40px;
+  height: 100%;
+  grid-template-columns: repeat(2, 13px);
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: end;
+  justify-content: center;
+  gap: 5px 4px;
+}
+
+.chart-bar {
+  display: block;
+  width: 13px;
+  border-radius: 9px;
+}
+
+.expense-bar,
+.legend-expense {
+  background: var(--green);
+}
+
+.income-bar,
+.legend-income {
+  background: var(--lime-chart);
+}
+
+.chart-group small {
+ grid-column: 1 / -1;
+  justify-self: center;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.chart-footer {
+  min-height: 24px;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-income {
+  margin-left: 6px;
+}
+
+/* Bộ lọc giao dịch */
+.transaction-filters {
+  display: grid;
+  grid-template-columns: minmax(185px, 1.05fr) minmax(150px, 1fr) minmax(160px, 1fr) minmax(215px, 1.25fr) 94px;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.filter-search,
+.filter-select,
+.month-filter {
+  display: flex;
+  min-width: 0;
+  height: 48px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+
+.filter-search .ui-icon,
+.filter-select .ui-icon,
+.month-filter .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.filter-search input,
+.filter-select select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: var(--text-sm);
+}
+
+.filter-select select {
+  appearance: none;
+  color: var(--ink);
+}
+
+.select-chevron,
+.month-chevron {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.month-filter {
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+
+
+
+
+.filter-add-button {
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lime);
+  font-weight: 550;
+}
+
+.filter-add-button:hover {
+  background: var(--lime-hover);
+}
+
+/* Danh sách giao dịch */
+.transaction-list-card {
+  padding: 20px;
+}
+
+.transaction-list-card > h2 {
+  margin-bottom: 15px;
+  font-size: var(--text-lg);
+  font-weight: 550;
+}
+
+.transaction-list {
+  display: grid;
+  gap: 14px;
+}
+
+.transaction-row {
+  display: grid;
+  min-height: 65px;
+  grid-template-columns: 30px minmax(150px, 1fr) minmax(130px, 190px) 34px 34px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 13px;
+  background: var(--surface-muted);
+}
+
+.row-icon {
+  display: grid;
+  width: 28px;
+  height: 32px;
+  place-items: center;
+}
+
+.row-icon .ui-icon {
+  width: 21px;
+  height: 21px;
+}
+
+.row-description strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.row-description span,
+.row-amount span {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.row-amount {
+  justify-items: end;
+  text-align: right;
+}
+
+.row-amount strong {
+  font-weight: 550;
+}
+
+.amount-transfer {
+  color: var(--blue);
+}
+
+.amount-expense {
+  color: var(--red);
+}
+
+.amount-income {
+  color: light-dark(#00785c, #75e5b7);
+}
+
+.row-action {
+  display: grid;
+  width: 32px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.row-action:hover {
+  background: light-dark(#e4e9e1, #384034);
+}
+
+.row-action .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+
+@media (max-width: 1120px) {
+
+  .transaction-overview {
+    grid-template-columns: minmax(280px, 0.8fr) minmax(330px, 1fr);
+    gap: 14px;
+  }
+
+  .transaction-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+
+
+
+
+
+
+  .transactions-content {
+    padding-top: 8px;
+  }
+
+  .transaction-overview {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .net-flow-card,
+  .cashflow-chart {
+    min-height: 190px;
+  }
+
+  .transaction-filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .filter-search,
+  .month-filter,
+  .filter-add-button {
+    grid-column: 1 / -1;
+  }
+
+  .filter-search,
+  .filter-select,
+  .month-filter {
+    height: 43px;
+    padding: 0 10px;
+  }
+
+  .month-filter {
+    justify-content: center;
+  }
+
+  .filter-add-button {
+    height: 43px;
+  }
+
+  .transaction-list-card {
+    padding: 16px 12px;
+  }
+
+  .transaction-list {
+    gap: 9px;
+  }
+
+  .transaction-row {
+    grid-template-columns: 27px minmax(0, 1fr) auto 30px 30px;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .row-amount strong,
+  .row-description strong {
+    font-size: var(--text-xs);
+  }
+
+  .row-amount span,
+  .row-description span {
+    font-size: 11px;
+  }
+
+  .row-action {
+    width: 28px;
+  }
+}
+
+@media (max-width: 420px) {
+
+
+
+  .transaction-row {
+    grid-template-columns: 25px minmax(0, 1fr) auto 25px 25px;
+    gap: 3px;
+    padding: 7px 5px;
+  }
+
+  .row-action {
+    width: 25px;
+  }
+}
+/* Cho phép nút bộ lọc & tháng hiển thị đúng như select cũ */
+button.filter-select {
+  width: 100%;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+button.filter-select > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button.month-filter {
+  width: 100%;
+  cursor: pointer;
+}
+
+
+
+.transaction-row {
+  cursor: pointer;
+}
+
+/* ==================== POPUP DÙNG CHUNG TRANG GIAO DỊCH ==================== */
+.moni-popup {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 24px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(21, 25, 22, 0.16);
+}
+
+.moni-popup::backdrop {
+  background: rgba(21, 25, 22, 0.28);
+  backdrop-filter: blur(2px);
+}
+
+.moni-popup__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.moni-popup__header h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.moni-popup__close {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.moni-popup__close:hover {
+  background: var(--surface-muted);
+}
+
+.moni-popup__close .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.moni-popup__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.moni-popup__button {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.moni-popup__button--primary {
+  border: 0;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.moni-popup__button--primary:hover {
+  background: var(--lime-hover);
+}
+
+/* ==================== 1 & 2. POPUP LỌC VÍ / DANH MỤC ==================== */
+.filter-popup {
+  width: min(390px, calc(100vw - 32px));
+  padding: 20px;
+}
+
+.filter-popup__list {
+  display: grid;
+  gap: 8px;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.filter-option:hover {
+  background: light-dark(#ebeee7, #353c32);
+}
+
+.filter-option.is-active {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.filter-option .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.filter-option span {
+  flex: 1;
+}
+
+.filter-check {
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+}
+
+.filter-option.is-active .filter-check {
+  opacity: 1;
+}
+
+.filter-reset-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-reset-btn:hover {
+  background: var(--surface-muted);
+}
+
+.filter-reset-btn .ui-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* ==================== 3. POPUP KỲ BÁO CÁO ==================== */
+.period-popup {
+  width: min(400px, calc(100vw - 32px));
+}
+
+.period-popup__note {
+  margin: -4px 0 14px;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.period-popup__list {
+  display: grid;
+  gap: 8px;
+}
+
+.period-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.period-option .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.period-option span {
+  flex: 1;
+}
+
+.period-option small {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+.period-option.is-active {
+  background: light-dark(#edf8c9, #304b14);
+}
+
+/* ==================== 4. POPUP CHI TIẾT GIAO DỊCH ==================== */
+.tx-detail-popup {
+  width: min(460px, calc(100vw - 32px));
+  padding: 26px 28px;
+}
+
+.tx-detail-list {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.tx-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: var(--text-sm);
+}
+
+.tx-detail-row dt {
+  color: var(--text-secondary);
+}
+
+.tx-detail-row dd {
+  color: var(--ink);
+  font-weight: 500;
+  text-align: right;
+}
+
+.tx-detail-edit-btn {
+  display: grid;
+  width: 100%;
+  height: 46px;
+  place-items: center;
+  border: 1px solid #d2d6ce;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tx-detail-edit-btn:hover {
+  background: var(--surface-muted);
+}
+
+.tx-detail-footer {
+  margin-top: 16px;
+}
+
+.tx-detail-close-text {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.tx-detail-delete-btn {
+  height: 44px;
+  padding: 0 28px;
+  border: 1px solid #c94b6b;
+  border-radius: 999px;
+  background: transparent;
+  color: light-dark(#b12046, #ff96ac);
+  font-size: var(--text-sm);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.tx-detail-delete-btn:hover {
+  background: light-dark(#fdf2f5, #450c1b);
+}
+
+/* ==================== 5. POPUP THÊM GIAO DỊCH ==================== */
+.tx-type-popup {
+  width: min(460px, calc(100vw - 32px));
+}
+
+.tx-type-popup__desc {
+  margin: -4px 0 16px;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.tx-type-popup__list {
+  display: grid;
+  gap: 10px;
+}
+
+.tx-type-option {
+  display: grid;
+  height: 46px;
+  place-items: center;
+  border: 1px solid #d2d6ce;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tx-type-option:hover {
+  background: var(--surface-muted);
+}
+
+/* ==================== 6. POPUP MENU TÀI KHOẢN ==================== */
+.account-popup {
+  width: min(290px, calc(100vw - 32px));
+  padding: 20px;
+}
+
+.account-popup__profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.account-popup__profile strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.account-popup__nav {
+  display: grid;
+  gap: 6px;
+}
+
+.account-popup__item {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-popup__item:hover {
+  background: var(--surface-muted);
+}
+
+.account-popup__item .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==================== 7. POPUP THÔNG BÁO ==================== */
+.notif-popup {
+  width: min(440px, calc(100vw - 32px));
+}
+
+.notif-list {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface-muted);
+}
+
+.notif-item:not(.is-unread) {
+  opacity: 0.65;
+}
+
+.notif-item__icon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.notif-item__copy {
+  display: grid;
+  gap: 3px;
+}
+
+.notif-item__copy strong {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.notif-item__copy small {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.notif-mark-read {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lime-soft);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.notif-mark-read:hover {
+  background: var(--lime-hover);
+}
+.moni-pattern img { width: 11%; flex: 0 0 11%; height: auto; }
+.moni-pattern { justify-content: space-between; gap: 0; opacity: .76; }
+@media (min-width: 1121px) {
+  .transaction-overview { gap: 20px; }
+  .net-flow-card, .cashflow-chart { min-height: 222px; }
+  .net-flow-total { font-size: clamp(28px,2.7vw,40px); }
+}
+
+/* Máy tính bảng còn thanh điều hướng bên trái. */
+@media (min-width: 761px) and (max-width: 960px) {
+  .transaction-overview { grid-template-columns: minmax(0, 1fr); }
+  .transaction-row {
+    grid-template-columns: 24px minmax(0, 1fr) auto 32px 32px;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .filter-search { grid-column: 1 / -1; }
+}
+@media (min-width: 961px) and (max-width: 1120px) {
+  .filter-search { grid-column: 1 / -1; }
+}
+@media (min-width: 1121px) and (max-width: 1230px) {
+  .transaction-filters {
+    grid-template-columns: minmax(150px,1fr) 145px 160px 195px 82px;
+    gap: 10px;
+  }
+}
+
+#tx-action footer button:last-child { min-width: 104px; }
+#tx-action .delete-action {
+  color: var(--red);
+  border: 1px solid currentColor;
+  background: transparent;
+}
+#tx-action .delete-action:hover { background: var(--surface-muted); }
+#tx-action #tx-result { margin: 16px 0; color: var(--text-secondary); }
+#tx-action #tx-delete-name { overflow-wrap: anywhere; }
+
+/* Khi tất cả các dòng đều bị ẩn, hiện thông báo thay cho danh sách. */
+.transaction-list .transaction-row[hidden],
+.transaction-list-card:has(.transaction-row:not([hidden])) .khong-co-giao-dich {
+  display: none;
+}
+.khong-co-giao-dich {
+  text-align: center;
+  padding: 24px 0;
+  color: var(--text-secondary);
+}
