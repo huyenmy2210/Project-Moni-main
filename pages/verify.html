@@ -16,7 +16,6 @@
 
 <body>
   <div class="auth-shell">
-    <!-- ==================== CỘT TRÁI: THƯƠNG HIỆU ==================== -->
     <aside class="auth-hero" aria-label="Giới thiệu MONI">
       <a class="auth-brand" href="../index.html" aria-label="MONI">
         <img src="../assets/01%20-%20logo/Favicon.svg" alt="Logo MONI">
@@ -33,10 +32,7 @@
       <div class="auth-hero__lines" aria-hidden="true"></div>
     </aside>
 
-
-    <!-- ==================== CỘT PHẢI: CÁC BƯỚC XÁC THỰC ==================== -->
     <main class="auth-panel">
-      <!-- 1. XÁC THỰC VÍ TIỀN MẶT (SAU KHI ĐĂNG KÝ) -->
       <section class="surface-card auth-card" data-verify-step="wallet" aria-labelledby="verify-title">
         <div class="auth-wallet-badge" aria-hidden="true">
           <img class="ui-icon" src="../assets/Icon/Lucide/Wallet/wallet.svg" alt="">
@@ -79,7 +75,6 @@
       </section>
 
 
-      <!-- 2. QUÊN MẬT KHẨU? -->
       <section class="surface-card auth-card" data-verify-step="forgot" aria-labelledby="forgot-title" hidden>
         <div class="auth-wallet-badge" aria-hidden="true">
           <img class="ui-icon" src="../assets/Icon/Lucide/User%20%26%20Settings/Outline-1.svg" alt="">
@@ -89,8 +84,6 @@
         <h2 class="auth-card__title" id="forgot-title">Quên mật khẩu?</h2>
         <p class="auth-card__subtitle">Nhập email đăng ký để nhận mã xác minh.</p>
 
-
-        <!-- Trình duyệt kiểm tra các ô bắt buộc trước khi chuyển bước. -->
         <form class="auth-form" id="form-forgot" data-buoc="code">
           <div class="auth-field">
             <label for="forgot-email">Email</label>
@@ -110,7 +103,6 @@
       </section>
 
 
-      <!-- 3. XÁC MINH EMAIL -->
       <section class="surface-card auth-card" data-verify-step="code" aria-labelledby="code-title" hidden>
         <div class="auth-wallet-badge" aria-hidden="true">
           <img class="ui-icon" src="../assets/Icon/Lucide/Communication/mail.svg" alt="">
@@ -121,7 +113,6 @@
         <p class="auth-card__subtitle">Nhập mã 6 chữ số đã gửi đến <span id="verify-email-target">an@example.com</span>.</p>
 
 
-        <!-- Trình duyệt kiểm tra các ô bắt buộc trước khi chuyển bước. -->
         <form class="auth-form" id="form-verify-code" data-buoc="reset">
           <div class="auth-field">
             <label for="verify-code-input">Mã xác minh</label>
@@ -149,13 +140,10 @@
       </section>
 
 
-      <!-- 4. ĐẶT LẠI MẬT KHẨU -->
-      <section class="surface-card auth-card" data-verify-step="reset" aria-labelledby="reset-title" hidden>
+     <section class="surface-card auth-card" data-verify-step="reset" aria-labelledby="reset-title" hidden>
         <h2 class="auth-card__title" id="reset-title">Đặt lại mật khẩu</h2>
         <p class="auth-card__subtitle">Nhập và xác nhận mật khẩu mới.</p>
 
-
-        <!-- Trình duyệt kiểm tra các ô bắt buộc trước khi chuyển bước. -->
         <form class="auth-form" id="form-reset-password" data-buoc="done">
           <div class="auth-field">
             <label for="reset-password">Mật khẩu mới</label>
@@ -203,7 +191,6 @@
       </section>
 
 
-      <!-- 5. ĐÃ ĐỔI MẬT KHẨU -->
       <section class="surface-card auth-card" data-verify-step="done" aria-labelledby="done-title" hidden>
         <div class="auth-wallet-badge" aria-hidden="true">
           <img class="ui-icon" src="../assets/Icon/Lucide/Status/circle-check.svg" alt="">
