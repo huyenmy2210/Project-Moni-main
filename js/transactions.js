@@ -1,6 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Mỗi dòng đã có tên, ví và danh mục trong các thuộc tính data-* của HTML.
-  // Chỉ ẩn những dòng không khớp, không thay đổi dữ liệu mẫu.
   const timKiem = document.querySelector(".filter-search input");
   const vi = document.getElementById("selected-wallet-label");
   const danhMuc = document.getElementById("selected-category-label");
@@ -17,7 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   timKiem.oninput = locGiaoDich;
 
-  // Cập nhật nhãn trên nút và dấu tích trong popup.
   function chonBoLoc(nut) {
     const nhom = nut.closest("[data-filter-group]");
     const nhan = nhom.dataset.filterGroup === "wallet" ? vi : danhMuc;
@@ -42,7 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   });
 
-  // Chọn Kỳ báo cáo
   const periodLabel = document.getElementById("selected-period-label");
   document.querySelectorAll(".period-option").forEach((option) => {
     option.addEventListener("click", () => {
@@ -56,7 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Bấm vào từng dòng giao dịch để mở popup Chi tiết giao dịch (dùng chung 1 dialog, tự điền dữ liệu)
   const txDetailDialog = document.getElementById("popup-tx-detail");
   const detailTitle = document.getElementById("tx-detail-title");
   const detailAmount = document.getElementById("tx-detail-amount");
@@ -66,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("[data-tx-detail]").forEach((row) => {
     row.addEventListener("click", (e) => {
-      if (e.target.closest(".row-action")) return; // Không mở nếu bấm nút sửa/xóa
+      if (e.target.closest(".row-action")) return;
       if (!txDetailDialog) return;
 
       detailTitle.textContent = row.dataset.title || "";
@@ -79,7 +74,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Chỉ minh họa thao tác. Không thay đổi danh sách và số dư.
   const action = document.getElementById("tx-action");
   const title = document.getElementById("tx-action-title");
   const edit = document.getElementById("tx-edit-fields");
@@ -142,7 +136,6 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
 
-  // Đánh dấu tất cả thông báo đã đọc
   const markReadBtn = document.getElementById("btn-mark-all-read");
   if (markReadBtn) {
     markReadBtn.addEventListener("click", () => {
