@@ -1,0 +1,8 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12C0 5.37258 5.37258 0 12 0H36C42.6274 0 48 5.37258 48 12V36C48 42.6274 42.6274 48 36 48H12C5.37258 48 0 42.6274 0 36V12Z" fill="#EAFDCA"/>
+<path d="M16 15H21C21.5523 15 22 15.4477 22 16V23C22 23.5523 21.5523 24 21 24H16C15.4477 24 15 23.5523 15 23V16C15 15.4477 15.4477 15 16 15Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141713"/>
+<path d="M27 15H32C32.5523 15 33 15.4477 33 16V19C33 19.5523 32.5523 20 32 20H27C26.4477 20 26 19.5523 26 19V16C26 15.4477 26.4477 15 27 15Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141713"/>
+<path d="M27 24H32C32.5523 24 33 24.4477 33 25V32C33 32.5523 32.5523 33 32 33H27C26.4477 33 26 32.5523 26 32V25C26 24.4477 26.4477 24 27 24Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141713"/>
+<path d="M16 28H21C21.5523 28 22 28.4477 22 29V32C22 32.5523 21.5523 33 21 33H16C15.4477 33 15 32.5523 15 32V29C15 28.4477 15.4477 28 16 28Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141713"/>
+<path d="M34 24C34 22.3431 35.3431 21 37 21V21C38.6569 21 40 22.3431 40 24V24C40 25.6569 38.6569 27 37 27V27C35.3431 27 34 25.6569 34 24V24Z" fill="#395D10"/>
+</svg>
