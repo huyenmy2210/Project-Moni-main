@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/home.css?v=round2">
-  <!-- MOBILE: BỔ SUNG — CSS riêng, không cần mobile.js -->
   <link rel="stylesheet" href="css/mobile.css">
   <link rel="stylesheet" href="css/theme.css">
   <script src="js/theme.js"></script>
@@ -18,7 +17,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- MOBILE: BỔ SUNG — header và menu CSS thuần -->
     <input type="checkbox" id="moni-mobile-menu" class="moni-mobile-toggle"
            aria-label="Mở hoặc đóng menu điều hướng" aria-controls="moni-mobile-navigation">
     <header class="moni-mobile-header">
@@ -34,11 +32,9 @@
         <span aria-hidden="true"></span>
       </label>
     </header>
-    <!-- MOBILE: KẾT THÚC phần header -->
     <aside class="sidebar" id="moni-mobile-navigation" aria-label="Thanh điều hướng chính">
       <div class="sidebar-brand-row">
         <a class="brand" href="index.html" aria-label="MONI, trang Tổng quan"></a>
-        <!-- Checkbox và CSS điều khiển độ rộng thanh bên. -->
         <input class="sidebar-toggle" type="checkbox" id="thu-gon" aria-label="Thu gọn thanh bên">
         <label class="sidebar-collapse" for="thu-gon" title="Thu gọn hoặc mở rộng">
           <img class="ui-icon" src="assets/Icon/Lucide/Arrows%20%26%20Direction/chevron-left.svg" alt="">
@@ -101,7 +97,7 @@
           </span>
         </a>
       </div>
-      <!-- MOBILE: BỔ SUNG — giữ thao tác thêm ví trong menu -->
+    
       <a class="moni-mobile-wallet-link" href="pages/settings.html#wallets" data-open-popup="popup-add-wallet">+ Thêm ví</a>
     </aside>
 
@@ -136,7 +132,6 @@
         </div>
 
         <div class="dashboard-grid">
-          <!-- Thẻ Tổng số dư -->
           <article class="balance-card">
             <div class="card-heading">
               <h3>Tổng số dư</h3>
@@ -149,7 +144,6 @@
             <div class="balance-art" aria-hidden="true"></div>
           </article>
 
-          <!-- Thẻ Thu và chi -->
           <article class="cashflow-card surface-card">
             <div class="card-heading">
               <h3>Thu và chi</h3>
@@ -187,7 +181,6 @@
             </div>
           </article>
 
-          <!-- Thẻ Tổng tiền tích lũy -->
           <article class="savings-card surface-card">
             <div class="card-heading">
               <h3>Tổng tiền tích lũy</h3>
@@ -200,7 +193,6 @@
             <div class="progress-track"><span class="savings-progress"></span></div>
           </article>
 
-          <!-- Thẻ Ví của tôi -->
           <section class="wallets-card surface-card" aria-labelledby="wallets-title">
             <div class="card-heading">
               <h3 id="wallets-title">Ví của tôi</h3>
@@ -231,7 +223,6 @@
             </div>
           </section>
 
-          <!-- Thẻ Số dư cuối tháng -->
           <article class="chart-card surface-card">
             <div class="card-heading">
               <h3>Số dư cuối tháng</h3>
@@ -270,7 +261,6 @@
             </p>
           </article>
 
-          <!-- Thẻ Cơ cấu chi tiêu -->
           <article class="spending-card surface-card">
             <div class="card-heading">
               <h3>Cơ cấu chi tiêu</h3>
@@ -296,7 +286,6 @@
             </ul>
           </article>
 
-          <!-- Thẻ Giao dịch gần đây -->
           <section class="recent-card surface-card" aria-labelledby="recent-title">
             <div class="card-heading">
               <h3 id="recent-title">Giao dịch gần đây</h3>
@@ -345,7 +334,6 @@
             <a class="recent-more" href="pages/transactions.html">Xem tất cả</a>
           </section>
 
-          <!-- Thẻ Ngân sách -->
           <article class="surface-card summary">
             <h3><a href="pages/budget.html">Ngân sách <span>↗</span></a></h3>
             <strong>6.950.000 VND</strong><b>77,2%</b>
@@ -385,7 +373,6 @@
             </a>
           </article>
 
-          <!-- Thẻ Mục tiêu tiết kiệm -->
           <article class="surface-card summary">
             <h3><a href="pages/goals.html">Mục tiêu tiết kiệm <span>↗</span></a></h3>
             <strong>45.000.000 VND</strong><b>75%</b>
@@ -437,7 +424,6 @@
     </main>
   </div>
 
-  <!-- ==================== 1. POPUP KỲ BÁO CÁO ==================== -->
   <dialog class="moni-popup period-popup" id="popup-period" aria-labelledby="period-title">
     <div class="moni-popup__header">
       <h2 id="period-title">Kỳ báo cáo</h2>
@@ -495,7 +481,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== 2. POPUP THÊM GIAO DỊCH ==================== -->
   <dialog class="moni-popup tx-type-popup" id="popup-add-transaction" aria-labelledby="tx-type-title">
     <div class="moni-popup__header">
       <h2 id="tx-type-title">Thêm giao dịch</h2>
@@ -519,7 +504,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== 3. POPUP MENU TÀI KHOẢN ==================== -->
   <dialog class="moni-popup account-popup" id="popup-account-menu" aria-label="Menu tài khoản">
     <div class="account-popup__profile">
       <span class="avatar" aria-hidden="true">AN</span>
@@ -546,9 +530,7 @@
     </nav>
   </dialog>
 
-  <!-- ==================== 4. POPUP THÊM VÍ ==================== -->
   <dialog class="moni-popup wallet-popup" id="popup-add-wallet" aria-labelledby="wallet-title">
-    <!-- method="dialog" đóng hộp thoại mà không gửi dữ liệu lên máy chủ. -->
     <form id="form-add-wallet" method="dialog">
       <div class="moni-popup__header">
         <h2 id="wallet-title">Thêm ví</h2>
@@ -576,7 +558,6 @@
     </form>
   </dialog>
 
-  <!-- ==================== 5. POPUP THÔNG BÁO ==================== -->
   <dialog class="moni-popup notif-popup" id="popup-notifications" aria-labelledby="notif-title">
     <div class="moni-popup__header">
       <h2 id="notif-title">Thông báo</h2>
@@ -626,9 +607,7 @@
 
   <script src="js/popup.js"></script>
   <script src="js/home.js"></script>
-  <!-- Thêm khoản chi: chỉ hiển thị một bước tại một thời điểm. -->
   <dialog class="ledger them-giao-dich" id="them-expense" aria-label="Thêm khoản chi">
-      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
       <form class="nhap">
         <header>
           <h2>Thêm khoản chi</h2>
@@ -674,7 +653,6 @@
         </footer>
       </form>
 
-      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
       <div class="xac-nhan" hidden>
         <header>
           <h2>Xác nhận khoản chi</h2>
@@ -699,7 +677,6 @@
         </footer>
       </div>
 
-      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
       <div class="ket-qua" hidden>
         <header>
           <h2>Đã ghi nhận khoản chi</h2>
@@ -717,9 +694,7 @@
       </div>
   </dialog>
 
-  <!-- Thêm thu nhập: chỉ hiển thị một bước tại một thời điểm. -->
   <dialog class="ledger them-giao-dich" id="them-income" aria-label="Thêm thu nhập">
-      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
       <form class="nhap">
         <header>
           <h2>Thêm thu nhập</h2>
@@ -762,8 +737,6 @@
           <button type="submit">Tiếp tục</button>
         </footer>
       </form>
-
-      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
       <div class="xac-nhan" hidden>
         <header>
           <h2>Xác nhận thu nhập</h2>
@@ -788,7 +761,6 @@
         </footer>
       </div>
 
-      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
       <div class="ket-qua" hidden>
         <header>
           <h2>Đã ghi nhận thu nhập</h2>
@@ -806,9 +778,7 @@
       </div>
   </dialog>
 
-  <!-- Chuyển tiền: chỉ hiển thị một bước tại một thời điểm. -->
   <dialog class="ledger them-giao-dich" id="them-transfer" aria-label="Chuyển tiền">
-      <!-- Bước 1: Các ô có giá trị mẫu để bấm thử, có thể nhập lại. -->
       <form class="nhap">
         <header>
           <h2>Chuyển tiền</h2>
@@ -851,7 +821,6 @@
         </footer>
       </form>
 
-      <!-- Bước 2: JavaScript điền lại thông tin người dùng vừa nhập. -->
       <div class="xac-nhan" hidden>
         <header>
           <h2>Xác nhận chuyển tiền</h2>
@@ -876,7 +845,6 @@
         </footer>
       </div>
 
-      <!-- Bước 3: Số liệu cố định, không cập nhật ví thật. -->
       <div class="ket-qua" hidden>
         <header>
           <h2>Đã chuyển tiền</h2>
