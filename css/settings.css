@@ -10,7 +10,6 @@
   gap: 28px;
 }
 
-/* ==================== MENU TAB BÊN TRÁI ==================== */
 .settings-tabs {
   display: grid;
   gap: 10px;
@@ -47,7 +46,6 @@
   font-weight: 600;
 }
 
-/* ==================== CARD NỘI DUNG BÊN PHẢI ==================== */
 .settings-panel {
   padding: 26px 28px;
 }
@@ -78,7 +76,6 @@
   font-size: var(--text-sm);
 }
 
-/* ==================== NÚT DÙNG CHUNG TRONG CÀI ĐẶT ==================== */
 .settings-btn-primary {
   display: inline-flex;
   min-height: 42px;
@@ -142,7 +139,6 @@
   background: var(--surface-muted);
 }
 
-/* ==================== TAB 1: HỒ SƠ CÁ NHÂN ==================== */
 .settings-avatar {
   display: grid;
   width: 44px;
@@ -228,7 +224,6 @@
   gap: 10px;
 }
 
-/* ==================== TAB 2: QUẢN LÝ VÍ & ITEM DÙNG CHUNG ==================== */
 .settings-wallet-action {
   margin-bottom: 16px;
 }
@@ -325,7 +320,6 @@
   text-align: center;
 }
 
-/* ==================== TAB 3: QUẢN LÝ DANH MỤC ==================== */
 .settings-category-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -340,7 +334,6 @@
   font-weight: 600;
 }
 
-/* ==================== TAB 4: TÙY CHỈNH HỆ THỐNG ==================== */
 .settings-system-toggle {
   display: inline-flex;
   min-height: 36px;
@@ -417,7 +410,6 @@
   pointer-events: none;
 }
 
-/* ==================== FOOTER ==================== */
 .settings-footer-brand {
   display: flex;
   align-items: center;
@@ -429,7 +421,6 @@
   font-size: var(--text-xs);
 }
 
-/* ==================== POPUP DÙNG CHUNG ==================== */
 .settings-account-btn {
   display: inline-grid;
 }
@@ -585,7 +576,6 @@
   font-size: var(--text-sm);
 }
 
-/* ==================== POPUP HỒ SƠ & ĐĂNG XUẤT ==================== */
 .settings-popup {
   width: min(460px, calc(100vw - 32px));
 }
@@ -738,7 +728,6 @@
   font-weight: 600;
 }
 
-/* ==================== POPUP DANH MỤC ==================== */
 .settings-type-toggle {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -792,7 +781,6 @@
   box-shadow: inset 0 0 0 1.5px var(--lime);
 }
 
-/* ==================== RESPONSIVE ==================== */
 @media (max-width: 1040px) {
   .settings-layout {
     grid-template-columns: 204px minmax(0, 1fr);
