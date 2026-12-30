@@ -13,36 +13,27 @@
   <script src="../js/theme.js"></script>
   <link rel="stylesheet" href="../admin/login.css">
 </head>
-
-
 <body>
   <div class="auth-shell">
-    <!-- ==================== CỘT TRÁI: THƯƠNG HIỆU ==================== -->
     <aside class="auth-hero" aria-label="Giới thiệu MONI">
       <a class="auth-brand" href="../index.html" aria-label="MONI">
         <img src="../assets/01%20-%20logo/Favicon.svg" alt="Logo MONI">
         <span>MONI</span>
       </a>
 
-
       <div class="auth-hero__copy">
         <h1>Make money<br>make sense.</h1>
         <p>Theo dõi thu chi, lên ngân sách và dành dụm cho những điều bạn muốn.</p>
       </div>
 
-
       <div class="auth-hero__lines" aria-hidden="true"></div>
     </aside>
 
-
-    <!-- ==================== CỘT PHẢI: FORM ĐĂNG NHẬP ==================== -->
     <main class="auth-panel">
       <section class="surface-card auth-card" aria-labelledby="login-title">
         <h2 class="auth-card__title" id="login-title">Đăng nhập</h2>
         <p class="auth-card__subtitle">Chào bạn trở lại với MONI.</p>
 
-
-        <!-- Trình duyệt kiểm tra các ô bắt buộc trước khi chuyển bước. -->
         <form class="auth-form" id="form-login" action="../index.html">
           <div class="auth-field">
             <label for="login-email">Email</label>
@@ -58,7 +49,6 @@
                 placeholder="Nhập email"
                 autocomplete="email"
               >
-              <!-- Chọn tài khoản để trình diễn hai giao diện. -->
               <button type="button" id="demo-open" aria-label="Chọn tài khoản mẫu" aria-expanded="false" aria-controls="demo-list">⌄</button>
               <div id="demo-list" hidden>
                 <strong>Tài khoản mẫu</strong>
@@ -68,7 +58,6 @@
             </div>
             <p class="auth-error" id="error-login-email" hidden></p>
           </div>
-
 
           <div class="auth-field">
             <label for="login-password">Mật khẩu</label>
@@ -100,9 +89,7 @@
             </div>
           </div>
 
-
           <p class="auth-error" id="error-login" hidden></p>
-
 
           <div class="auth-options-row">
             <label class="auth-remember" for="login-remember">
@@ -110,14 +97,11 @@
               <span>Ghi nhớ đăng nhập</span>
             </label>
 
-
             <a class="auth-inline-link" href="verify.html#forgot">Quên mật khẩu?</a>
           </div>
 
-
           <button class="auth-btn-primary" type="submit">Đăng nhập</button>
         </form>
-
 
         <p class="auth-switch-text">
           Chưa có tài khoản? <a href="register.html">Đăng ký</a>
@@ -126,9 +110,7 @@
     </main>
   </div>
 
-
   <script src="../js/auth.js"></script>
   <script src="../admin/login.js"></script>
 </body>
 </html>
-
