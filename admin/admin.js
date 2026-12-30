@@ -1,4 +1,3 @@
-// Hai trang dùng chung một hộp thoại xác nhận. Chỉ minh họa, không ghi dữ liệu.
 const confirmBox = document.querySelector("#confirm");
 
 function hoiLai(tieuDe, noiDung, nut, canhBao) {
@@ -10,7 +9,6 @@ function hoiLai(tieuDe, noiDung, nut, canhBao) {
   confirmBox.showModal();
 }
 
-// Tìm theo tên hoặc email và lọc theo trạng thái hiển thị trên bảng.
 const boLoc = document.querySelector("#filters");
 if (boLoc) {
   const tim = boLoc.querySelector("input");
@@ -44,7 +42,6 @@ if (boLoc) {
   }
 }
 
-// Dùng chung biểu mẫu cho Thêm và Sửa. method="dialog" giúp đóng khi bấm nút.
 const sua = document.querySelector("#editor");
 if (sua) {
   const ten = sua.querySelector("#name");
