@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Người dùng | MONI Admin</title>
+  <link rel="icon" href="../assets/01%20-%20logo/Favicon.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <aside>
+    <a href="index.html"><img width="152" src="../assets/01%20-%20logo/Primary.svg" alt="MONI"></a>
+    <small>QUẢN TRỊ HỆ THỐNG</small>
+    <nav>
+        <a href="index.html"><img src="../assets/Icon/Lucide/Navigation/layout-dashboard.svg" alt="" width="20" height="20">Tổng quan</a>
+        <a href="users.html" aria-current="page"><img src="../assets/Icon/Lucide/User%20%26%20Settings/user.svg" alt="" width="20" height="20">Người dùng</a>
+        <a href="categories.html"><img src="../assets/Icon/Lucide/Navigation/chart-pie.svg" alt="" width="20" height="20">Danh mục mặc định</a>
+    </nav>
+    <a class="logout" href="../pages/login.html">Đăng xuất</a>
+    <div class="brand">Make money<br>make sense.</div>
+    <div class="profile"><b>QT</b><div>Quản trị viên<small>MONI Admin</small></div></div>
+  </aside>
+  <main>
+    <header><h1>Người dùng</h1><span><img src="../assets/Icon/Lucide/User%20%26%20Settings/Outline-1.svg" alt="" width="20" height="20">Không gian quản trị</span></header>
+    <div class="title">
+      <div><h2>Danh sách tài khoản</h2><small>6 tài khoản mẫu</small></div>
+      <form id="filters">
+        <label><img src="../assets/Icon/Lucide/Actions/search.svg" alt="" width="20" height="20"><input type="search" placeholder="Tìm người dùng" aria-label="Tên hoặc email"></label>
+        <select aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option><option value="active">Đang hoạt động</option><option value="locked">Đã khóa</option></select>
+        <button type="reset" aria-label="Đặt lại bộ lọc"><img src="../assets/Icon/Lucide/Transaction/repeat-2.svg" alt="" width="20" height="20"></button>
+      </form>
+    </div>
+    <article class="table">
+      <table>
+        <thead><tr><th>Người dùng</th><th>Ngày đăng ký</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+        <tbody>
+        <tr class="active">
+          <td><div class="profile"><b>AN</b><div>Nguyễn Minh An<small>an@example.com</small></div></div></td>
+          <td>20/12/2026</td><td><span class="badge">Đang hoạt động</span></td>
+          <td><button type="button" class="access"><img src="../assets/Icon/Lucide/User%20%26%20Settings/Outline-1.svg" alt="" width="20" height="20"><span>Khóa</span></button></td>
+        </tr>
+        <tr class="active">
+          <td><div class="profile"><b>HÀ</b><div>Trần Thu Hà<small>ha@example.com</small></div></div></td>
+          <td>19/12/2026</td><td><span class="badge">Đang hoạt động</span></td>
+          <td><button type="button" class="access"><img src="../assets/Icon/Lucide/User%20%26%20Settings/Outline-1.svg" alt="" width="20" height="20"><span>Khóa</span></button></td>
+        </tr>
+        <tr class="active">
+          <td><div class="profile"><b>GB</b><div>Phan Gia Bảo<small>bao@example.com</small></div></div></td>
+          <td>18/12/2026</td><td><span class="badge">Đang hoạt động</span></td>
+          <td><button type="button" class="access"><img src="../assets/Icon/Lucide/User%20%26%20Settings/Outline-1.svg" alt="" width="20" height="20"><span>Khóa</span></button></td>
+        </tr>
+        <tr class="locked">
+          <td><div class="profile"><b>HN</b><div>Đỗ Hoàng Nam<small>nam@example.com</small></div></div></td>
+          <td>17/12/2026</td><td><span class="badge">Đã khóa</span></td>
+          <td><button type="button" class="access"><img src="../assets/Icon/Lucide/Status/circle-check.svg" alt="" width="20" height="20"><span>Mở khóa</span></button></td>
+        </tr>
+        <tr class="active">
+          <td><div class="profile"><b>ML</b><div>Lê Mai Linh<small>linh@example.com</small></div></div></td>
+          <td>16/12/2026</td><td><span class="badge">Đang hoạt động</span></td>
+          <td><button type="button" class="access"><img src="../assets/Icon/Lucide/User%20%26%20Settings/Outline-1.svg" alt="" width="20" height="20"><span>Khóa</span></button></td>
+        </tr>
+        <tr class="active">
+          <td><div class="profile"><b>TV</b><div>Vũ Thanh Vy<small>vy@example.com</small></div></div></td>
+          <td>15/12/2026</td><td><span class="badge">Đang hoạt động</span></td>
+          <td><button type="button" class="access"><img src="../assets/Icon/Lucide/User%20%26%20Settings/Outline-1.svg" alt="" width="20" height="20"><span>Khóa</span></button></td>
+        </tr>
+        </tbody>
+      </table>
+      <p id="empty" hidden>Không tìm thấy tài khoản phù hợp.</p>
+    </article>
+    <dialog id="confirm" aria-labelledby="question">
+      <form method="dialog">
+        <h2 id="question"></h2><p id="message"></p>
+        <footer><button autofocus>Hủy</button><button id="agree"></button></footer>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

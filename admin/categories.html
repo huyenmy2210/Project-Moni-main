@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danh mục mặc định | MONI Admin</title>
+  <link rel="icon" href="../assets/01%20-%20logo/Favicon.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <aside>
+    <a href="index.html"><img width="152" src="../assets/01%20-%20logo/Primary.svg" alt="MONI"></a>
+    <small>QUẢN TRỊ HỆ THỐNG</small>
+    <nav>
+        <a href="index.html"><img src="../assets/Icon/Lucide/Navigation/layout-dashboard.svg" alt="" width="20" height="20">Tổng quan</a>
+        <a href="users.html"><img src="../assets/Icon/Lucide/User%20%26%20Settings/user.svg" alt="" width="20" height="20">Người dùng</a>
+        <a href="categories.html" aria-current="page"><img src="../assets/Icon/Lucide/Navigation/chart-pie.svg" alt="" width="20" height="20">Danh mục mặc định</a>
+    </nav>
+    <a class="logout" href="../pages/login.html">Đăng xuất</a>
+    <div class="brand">Make money<br>make sense.</div>
+    <div class="profile"><b>QT</b><div>Quản trị viên<small>MONI Admin</small></div></div>
+  </aside>
+  <main>
+    <header><h1>Danh mục mặc định</h1><span><img src="../assets/Icon/Lucide/User%20%26%20Settings/Outline-1.svg" alt="" width="20" height="20">Không gian quản trị</span></header>
+    <div class="title">
+      <div><h2>Danh mục cho tài khoản mới</h2><small>Thay đổi tại đây chỉ áp dụng cho tài khoản tạo sau này.</small></div>
+      <button class="primary" id="add"><img src="../assets/Icon/Lucide/Actions/plus.svg" alt="" width="20" height="20">Thêm danh mục</button>
+    </div>
+    <section class="columns">
+      <article>
+        <h3><i><img src="../assets/Icon/Lucide/Transaction/arrow-up-right.svg" alt="" width="20" height="20"></i>Chi tiêu</h3>
+        <div class="item"><i><img src="../assets/Icon/Lucide/Category/Outline.svg" alt="" width="20" height="20"></i><span>Ăn uống</span>
+          <button class="edit" aria-label="Sửa Ăn uống"><img src="../assets/Icon/Lucide/Actions/pencil.svg" alt="" width="20" height="20"></button>
+          <button class="delete" aria-label="Xóa Ăn uống"><img src="../assets/Icon/Lucide/Actions/trash-2.svg" alt="" width="20" height="20"></button>
+        </div>
+        <div class="item"><i><img src="../assets/Icon/Lucide/Category/car.svg" alt="" width="20" height="20"></i><span>Di chuyển</span>
+          <button class="edit" aria-label="Sửa Di chuyển"><img src="../assets/Icon/Lucide/Actions/pencil.svg" alt="" width="20" height="20"></button>
+          <button class="delete" aria-label="Xóa Di chuyển"><img src="../assets/Icon/Lucide/Actions/trash-2.svg" alt="" width="20" height="20"></button>
+        </div>
+        <div class="item"><i><img src="../assets/Icon/Lucide/Category/house.svg" alt="" width="20" height="20"></i><span>Nhà ở</span>
+          <button class="edit" aria-label="Sửa Nhà ở"><img src="../assets/Icon/Lucide/Actions/pencil.svg" alt="" width="20" height="20"></button>
+          <button class="delete" aria-label="Xóa Nhà ở"><img src="../assets/Icon/Lucide/Actions/trash-2.svg" alt="" width="20" height="20"></button>
+        </div>
+        <div class="item"><i><img src="../assets/Icon/Lucide/Category/graduation-cap.svg" alt="" width="20" height="20"></i><span>Giáo dục</span>
+          <button class="edit" aria-label="Sửa Giáo dục"><img src="../assets/Icon/Lucide/Actions/pencil.svg" alt="" width="20" height="20"></button>
+          <button class="delete" aria-label="Xóa Giáo dục"><img src="../assets/Icon/Lucide/Actions/trash-2.svg" alt="" width="20" height="20"></button>
+        </div>
+        <div class="item"><i><img src="../assets/Icon/Lucide/Category/shopping-bag.svg" alt="" width="20" height="20"></i><span>Mua sắm</span>
+          <button class="edit" aria-label="Sửa Mua sắm"><img src="../assets/Icon/Lucide/Actions/pencil.svg" alt="" width="20" height="20"></button>
+          <button class="delete" aria-label="Xóa Mua sắm"><img src="../assets/Icon/Lucide/Actions/trash-2.svg" alt="" width="20" height="20"></button>
+        </div>
+      </article>
+      <article>
+        <h3><i><img src="../assets/Icon/Lucide/Transaction/arrow-down-left.svg" alt="" width="20" height="20"></i>Thu nhập</h3>
+        <div class="item"><i><img src="../assets/Icon/Lucide/Finance/banknote.svg" alt="" width="20" height="20"></i><span>Lương</span>
+          <button class="edit" aria-label="Sửa Lương"><img src="../assets/Icon/Lucide/Actions/pencil.svg" alt="" width="20" height="20"></button>
+          <button class="delete" aria-label="Xóa Lương"><img src="../assets/Icon/Lucide/Actions/trash-2.svg" alt="" width="20" height="20"></button>
+        </div>
+        <div class="item"><i><img src="../assets/Icon/Lucide/Finance/coins.svg" alt="" width="20" height="20"></i><span>Thưởng</span>
+          <button class="edit" aria-label="Sửa Thưởng"><img src="../assets/Icon/Lucide/Actions/pencil.svg" alt="" width="20" height="20"></button>
+          <button class="delete" aria-label="Xóa Thưởng"><img src="../assets/Icon/Lucide/Actions/trash-2.svg" alt="" width="20" height="20"></button>
+        </div>
+        <div class="item"><i><img src="../assets/Icon/Lucide/Finance/trending%20-%20up.svg" alt="" width="20" height="20"></i><span>Đầu tư</span>
+          <button class="edit" aria-label="Sửa Đầu tư"><img src="../assets/Icon/Lucide/Actions/pencil.svg" alt="" width="20" height="20"></button>
+          <button class="delete" aria-label="Xóa Đầu tư"><img src="../assets/Icon/Lucide/Actions/trash-2.svg" alt="" width="20" height="20"></button>
+        </div>
+        <div class="item"><i><img src="../assets/Icon/Lucide/Wallet/hand-coins.svg" alt="" width="20" height="20"></i><span>Trợ cấp</span>
+          <button class="edit" aria-label="Sửa Trợ cấp"><img src="../assets/Icon/Lucide/Actions/pencil.svg" alt="" width="20" height="20"></button>
+          <button class="delete" aria-label="Xóa Trợ cấp"><img src="../assets/Icon/Lucide/Actions/trash-2.svg" alt="" width="20" height="20"></button>
+        </div>
+        <div class="item"><i><img src="../assets/Icon/Lucide/Transaction/receipt-text.svg" alt="" width="20" height="20"></i><span>Kinh doanh</span>
+          <button class="edit" aria-label="Sửa Kinh doanh"><img src="../assets/Icon/Lucide/Actions/pencil.svg" alt="" width="20" height="20"></button>
+          <button class="delete" aria-label="Xóa Kinh doanh"><img src="../assets/Icon/Lucide/Actions/trash-2.svg" alt="" width="20" height="20"></button>
+        </div>
+      </article>
+    </section>
+    <dialog id="editor" aria-labelledby="form-title">
+      <form method="dialog">
+        <h2 id="form-title"></h2>
+        <label>Tên danh mục<input id="name" maxlength="30" required pattern=".*\S.*" placeholder="Ví dụ, Sức khỏe"></label>
+        <label>Loại<select id="type"><option>Chi tiêu</option><option>Thu nhập</option></select></label>
+        <label>Biểu tượng<select><option>Ăn uống</option><option>Di chuyển</option><option>Nhà ở</option><option>Giáo dục</option><option>Mua sắm</option><option>Lương</option><option>Thưởng</option><option>Đầu tư</option><option>Trợ cấp</option><option>Kinh doanh</option><option>Sức khỏe</option></select></label>
+        <footer><button formnovalidate>Hủy</button><button class="primary">Lưu</button></footer>
+      </form>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="question">
+      <form method="dialog">
+        <h2 id="question"></h2><p id="message"></p>
+        <footer><button autofocus>Hủy</button><button id="agree"></button></footer>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
+
