@@ -28,7 +28,6 @@ document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") hienTaiKhoan(false);
 });
 
-// Giữ nguyên phần ghi nhớ email trong auth.js.
 document.querySelector("#form-login").addEventListener("submit", function (e) {
   if (oEmail.value.trim().toLowerCase() === "admin@moni.vn") {
     e.preventDefault();
